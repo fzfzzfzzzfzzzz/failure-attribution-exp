@@ -1,0 +1,26 @@
+{
+  "status": "input_audit_only_not_model_predictions",
+  "n": 184,
+  "errors": [],
+  "length_buckets": {
+    "full_within_8k": 134,
+    "long_over_8k": 50
+  },
+  "full_input_tokens": {
+    "min": 969,
+    "median": 3373,
+    "p95": 40864,
+    "max": 83734
+  },
+  "used_input_tokens": {
+    "min": 969,
+    "median": 3373,
+    "p95": 8101,
+    "max": 8177
+  },
+  "compressed": 50,
+  "selection_strategies": {
+    "direct": 184
+  },
+  "excluded": 0
+}

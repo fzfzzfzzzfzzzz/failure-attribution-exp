@@ -1,0 +1,137 @@
+{
+  "who_when": {
+    "total": 184,
+    "subsets": {
+      "handcrafted": 58,
+      "algorithm_generated": 126
+    },
+    "public_eligible": 184,
+    "skip_reasons": {},
+    "unmapped_labels": [],
+    "inconsistent_gold_pairs": [
+      "ww-handcrafted-0006",
+      "ww-handcrafted-0009",
+      "ww-handcrafted-0010",
+      "ww-handcrafted-0014",
+      "ww-handcrafted-0016",
+      "ww-handcrafted-0019",
+      "ww-handcrafted-0020",
+      "ww-handcrafted-0022",
+      "ww-handcrafted-0024",
+      "ww-handcrafted-0025",
+      "ww-handcrafted-0031",
+      "ww-handcrafted-0032",
+      "ww-handcrafted-0036",
+      "ww-handcrafted-0038",
+      "ww-handcrafted-0039",
+      "ww-handcrafted-0042",
+      "ww-handcrafted-0045",
+      "ww-handcrafted-0047",
+      "ww-handcrafted-0049",
+      "ww-handcrafted-0055",
+      "ww-handcrafted-0058",
+      "ww-algorithm_generated-0014",
+      "ww-algorithm_generated-0015",
+      "ww-algorithm_generated-0059"
+    ],
+    "step_counts": {
+      "min": 5,
+      "median": 10,
+      "p95": 106,
+      "max": 130
+    },
+    "agent_counts": {
+      "3": 49,
+      "5": 9,
+      "4": 101,
+      "6": 13,
+      "8": 3,
+      "2": 5,
+      "10": 2,
+      "1": 2
+    },
+    "benchmarks": {
+      "who_when": 184
+    },
+    "query_non_ascii": 21,
+    "missing_query": 0,
+    "empty_step_content": 2
+  },
+  "who_when_pro": {
+    "total": 6257,
+    "subsets": {
+      "alfagent": 311,
+      "macnet": 261,
+      "metagpt": 81,
+      "smolagents": 3276,
+      "magentic-one": 811,
+      "debate": 445,
+      "dylan": 152,
+      "mathchat": 920
+    },
+    "public_eligible": 2668,
+    "skip_reasons": {
+      "single_agent_auxiliary": 3589
+    },
+    "unmapped_labels": [],
+    "inconsistent_gold_pairs": [],
+    "step_counts": {
+      "min": 1,
+      "median": 5,
+      "p95": 30,
+      "max": 31
+    },
+    "agent_counts": {
+      "1": 3589,
+      "3": 1103,
+      "4": 182,
+      "2": 1376,
+      "5": 7
+    },
+    "benchmarks": {
+      "alfworld": 311,
+      "bigcodebench": 195,
+      "dabench": 327,
+      "dacode": 306,
+      "databench": 818,
+      "dsqa": 830,
+      "gaia": 302,
+      "gpqa": 143,
+      "humaneval": 18,
+      "kramabench": 82,
+      "livecodebench_pro": 129,
+      "math": 448,
+      "mmlu_pro": 371,
+      "scibench": 555,
+      "simpleqa_verified": 509,
+      "tablebench": 913
+    },
+    "query_non_ascii": 500,
+    "missing_query": 0,
+    "empty_step_content": 11
+  },
+  "splits": {
+    "train": 1914,
+    "dev": 229,
+    "test": 234,
+    "framework_holdout": 279,
+    "quarantine_ww_overlap": 12,
+    "auxiliary_single_agent": 3589,
+    "invalid_mapping": 0,
+    "ww_locked": 184
+  },
+  "licenses": {
+    "who_when": "MIT (repository LICENSE)",
+    "pro_data": "CC-BY-4.0 (HF card)",
+    "pro_harness": "no LICENSE file at pinned revision; not redistributed",
+    "kev": "Apache-2.0"
+  },
+  "split_policy": {
+    "holdout_framework": "macnet",
+    "query_normalization": "NFKC + casefold + word tokens",
+    "exact_grouping": true,
+    "near_duplicate": "64-bit SimHash, four 16-bit bands; 5-word-shingle Jaccard >= 0.85",
+    "residual_risk": "Approximate fuzzy retrieval may miss paraphrases; missing original successful-rollout IDs prevent a proof of source-disjointness.",
+    "ratio": "80/10/10 deterministic group hash after overlap quarantine and framework holdout"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "status": "static_storage_only",
+  "parameter_counts": {
+    "text": 4205751296,
+    "mtp.layers": 107484672,
+    "model.visual": 333514240,
+    "mtp.fc": 13107200,
+    "mtp.norm": 2560,
+    "mtp.pre_fc_norm_embedding": 2560,
+    "mtp.pre_fc_norm_hidden": 2560
+  },
+  "serialized_bytes": {
+    "text": 8411510272,
+    "mtp.layers": 214969344,
+    "model.visual": 667028480,
+    "mtp.fc": 26214400,
+    "mtp.norm": 5120,
+    "mtp.pre_fc_norm_embedding": 5120,
+    "mtp.pre_fc_norm_hidden": 5120
+  },
+  "note": "This is stored tensor size, not measured GPU memory. Kev drops the vision/LM heads and adds its decision head and adapter."
+}

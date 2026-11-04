@@ -1,0 +1,4 @@
+stage: P3
+status: not_started
+training_enabled: false
+todo: Review actual P1 results, then approve training budget and use only frozen Pro train groups.

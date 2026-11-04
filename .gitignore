@@ -1,0 +1,12 @@
+.venv*/
+.cache/
+vendor/
+models/
+data/raw/
+data/private_labels/
+data/processed/
+results/**/requests/
+results/**/scored_predictions.jsonl
+__pycache__/
+.pytest_cache/
+*.egg-info/

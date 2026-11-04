@@ -1,0 +1,17 @@
+method: kev_choice_zs
+model_revision: 6cfce5c2fa4b4bd64026336ab649c5ca78857d52
+base_revision: 1001bb4d826a52d1f399e183466143f4da7b741b
+kev_commit: 2074cc44256200bb37540103fa4572901faa10f3
+api_model: kev-4b
+seed: 42
+prompt_version: v1
+base_url: http://127.0.0.1:8009
+timeout_seconds: 180
+dtype: bf16
+max_input_tokens: 8192
+max_candidates: 255
+candidate_snippet_tokens: 12
+query_cap_tokens: 768
+initial_step_cap_tokens: 2048
+retry_policy: 0
+tokenizer_json: .cache/huggingface/hub/models--Qwen--Qwen3.5-4B-Base/snapshots/1001bb4d826a52d1f399e183466143f4da7b741b/tokenizer.json

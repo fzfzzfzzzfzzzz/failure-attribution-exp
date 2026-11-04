@@ -1,0 +1,5 @@
+stage: P2
+status: deferred_until_p1_review
+model: Qwen/Qwen3.5-4B
+predictor: DeferredPredictor
+todo: Pin revision and implement constrained JSON generation with identical public input and candidate policy.
