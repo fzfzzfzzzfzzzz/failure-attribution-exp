@@ -95,16 +95,17 @@ def build_request(trace, enc, config, candidate_ids=None, order_seed=None):
 
     request, cuts = render()
     full_tokens = enc.count_request(request)
+    used = full_tokens
     budget = config.get("max_input_tokens",8192)
     cap = config.get("initial_step_cap_tokens",2048)
-    while enc.count_request(request)>budget:
+    while used>budget:
         request, cuts = render(cap)
-        if cap==16:
-            if enc.count_request(request)>budget:
-                raise ValueError("all step IDs plus minimum content cannot fit fixed budget")
+        used=enc.count_request(request)
+        if used<=budget:
             break
-        cap=max(16,min(cap-1,int(cap*budget/enc.count_request(request)*.90)))
-    used = enc.count_request(request)
+        if cap==16:
+            raise ValueError("all step IDs plus minimum content cannot fit fixed budget")
+        cap=max(16,min(cap-1,int(cap*budget/used*.90)))
     return request, dict(full_input_tokens=full_tokens, input_tokens=used, truncated=bool(cuts),
                          truncation=cuts, length_bucket="full_within_8k" if full_tokens<=8192 else "long_over_8k",
                          prompt_version=version, prompt_hash=digest(request), candidate_count=len(candidates),

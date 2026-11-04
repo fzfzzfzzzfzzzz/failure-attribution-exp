@@ -50,6 +50,16 @@
       "10": 2,
       "1": 2
     },
+    "observed_actor_counts": {
+      "3": 49,
+      "5": 9,
+      "4": 101,
+      "6": 13,
+      "8": 3,
+      "2": 5,
+      "10": 2,
+      "1": 2
+    },
     "benchmarks": {
       "who_when": 184
     },
@@ -69,9 +79,9 @@
       "dylan": 152,
       "mathchat": 920
     },
-    "public_eligible": 2668,
+    "public_eligible": 1748,
     "skip_reasons": {
-      "single_agent_auxiliary": 3589
+      "single_agent_auxiliary": 4509
     },
     "unmapped_labels": [],
     "inconsistent_gold_pairs": [],
@@ -82,6 +92,13 @@
       "max": 31
     },
     "agent_counts": {
+      "1": 4509,
+      "3": 1103,
+      "4": 182,
+      "2": 456,
+      "5": 7
+    },
+    "observed_actor_counts": {
       "1": 3589,
       "3": 1103,
       "4": 182,
@@ -111,12 +128,12 @@
     "empty_step_content": 11
   },
   "splits": {
-    "train": 1914,
-    "dev": 229,
-    "test": 234,
+    "train": 1185,
+    "dev": 140,
+    "test": 132,
     "framework_holdout": 279,
     "quarantine_ww_overlap": 12,
-    "auxiliary_single_agent": 3589,
+    "auxiliary_single_agent": 4509,
     "invalid_mapping": 0,
     "ww_locked": 184
   },

@@ -1,0 +1,92 @@
+{
+  "scope": "full public P1 representation before compression; no model forwards",
+  "n": 6257,
+  "overall": {
+    "min": 275,
+    "median": 1953,
+    "p95": 10174,
+    "max": 24105
+  },
+  "by_framework": {
+    "alfagent": {
+      "n": 311,
+      "tokens": {
+        "min": 2000,
+        "median": 2693,
+        "p95": 3943,
+        "max": 4626
+      },
+      "over_8192": 0
+    },
+    "macnet": {
+      "n": 261,
+      "tokens": {
+        "min": 856,
+        "median": 3572,
+        "p95": 6858,
+        "max": 9485
+      },
+      "over_8192": 8
+    },
+    "metagpt": {
+      "n": 81,
+      "tokens": {
+        "min": 1486,
+        "median": 5085,
+        "p95": 7644,
+        "max": 8314
+      },
+      "over_8192": 2
+    },
+    "smolagents": {
+      "n": 3276,
+      "tokens": {
+        "min": 463,
+        "median": 1558,
+        "p95": 9401,
+        "max": 22622
+      },
+      "over_8192": 216
+    },
+    "magentic-one": {
+      "n": 811,
+      "tokens": {
+        "min": 275,
+        "median": 1458,
+        "p95": 5265,
+        "max": 22067
+      },
+      "over_8192": 8
+    },
+    "debate": {
+      "n": 445,
+      "tokens": {
+        "min": 2010,
+        "median": 6242,
+        "p95": 11211,
+        "max": 14763
+      },
+      "over_8192": 128
+    },
+    "dylan": {
+      "n": 152,
+      "tokens": {
+        "min": 6275,
+        "median": 12086,
+        "p95": 19144,
+        "max": 24105
+      },
+      "over_8192": 144
+    },
+    "mathchat": {
+      "n": 920,
+      "tokens": {
+        "min": 814,
+        "median": 1749,
+        "p95": 3168,
+        "max": 10798
+      },
+      "over_8192": 7
+    }
+  }
+}

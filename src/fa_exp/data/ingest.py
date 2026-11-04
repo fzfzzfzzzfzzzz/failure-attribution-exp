@@ -4,6 +4,7 @@ from pathlib import Path
 from .sanitize import observable_text
 
 ADAPTER_VERSION = "canonical-v1"
+OFFICIAL_SINGLE_AGENT_TEXT = {"smolagents", "alfagent", "mathchat"}
 
 
 def decode(v):
@@ -84,13 +85,16 @@ def pro_public(row):
             add(e, loc, "agent", cursor)
             cursor += 1
     agents = sorted({s["agent_id"] for s in steps if s["candidate"] and s["agent_id"]})
-    skip = "single_agent_auxiliary" if len(agents) < 2 else None
+    official_single = framework in OFFICIAL_SINGLE_AGENT_TEXT
+    num_agents = 1 if official_single else len(agents)
+    skip = "single_agent_auxiliary" if official_single or len(agents) < 2 else None
     if not steps:
         skip = "no_supported_steps"
     public = dict(trace_id=row["id"], dataset="who_when_pro", subset=framework,
                   task_query=task.get("query", ""), steps=steps, skip_reason=skip,
                   metadata_public=dict(source_benchmark=row["benchmark"], framework=framework,
-                                       num_agents=len(agents), adapter_version=ADAPTER_VERSION))
+                                       num_agents=num_agents, observed_actor_ids=len(agents),
+                                       official_single_agent_framework=official_single,adapter_version=ADAPTER_VERSION))
     return public, mapping
 
 

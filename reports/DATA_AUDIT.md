@@ -5,7 +5,7 @@
 |数据|下载总量（条）|多 Agent 主数据|辅助/跳过|
 |---|---:|---:|---:|
 |原版 Who&When|184|184（锁定测试全量保留）|0|
-|Pro text|6257|2668|3589 单 Agent，单列 auxiliary|
+|Pro text|6257|1748|4509 单 Agent/单执行者，单列 auxiliary|
 
 原版保留全部 184 条，包括公开轨迹中只有一个执行 Agent 的 2 条；Pro 的多 Agent 研究划分严格要求至少两个执行 Agent。没有因为测试难度、长度或结果而删行。
 
@@ -35,9 +35,15 @@ Pro 的 text 是模态，不是训练划分。未下载 image（6,792,962,340 �
 
 参与多 Agent 划分的 Pro 标签均能映射，未发生无对应步骤的跳过。原版所有 gold step 均在公开候选范围内。
 
-### 原版固有的 Agent/Step 冲突
+### 原版 Agent 身份与 Step 归属审计
 
-24 条（Hand-Crafted 21、Algorithm-Generated 3）的单独 Agent 标签与标注步骤执行者不同。原始两轴标签均保留，step 不做按标签修正的 ±1 移位。对于本次由 step 派生 Agent 的方案，这些记录可能出现 Step 对而 Joint 错，必须披露。
+冻结的原始 role 字符串比较发现 24 条表面不一致（Hand-Crafted 21、Algorithm-Generated 3）。P1 结束后的公开身份审计进一步发现，其中 18 条是 Orchestrator 的 `(thought)` / `(-> receiver)` 日志装饰；将它们统一为发送者 Orchestrator 后，仍有 6 条 Agent 标签与标注步骤执行者不一致。因此不能把原来的 24 条全部称为数据集固有冲突。
+
+原始两轴标签、全部步骤及冻结评分均保留，step 不做按标签修正的 ±1 移位。身份规则只应用于明确标记的离线派生预测；接收者不能被当作执行者。它是在模型运行结束后补充的评测映射修正，不是预注册规则。`data_audit.json` 保留冻结的 raw-role 计数，最终解释见 `results/p1_agent_identity_audit.json`、`data/processed/step_actor_mapping.jsonl` 与 `P1_ZERO_SHOT.md`。
+
+规范化后仍不一致的 6 条：ww-handcrafted-0020、ww-handcrafted-0022、ww-handcrafted-0049、ww-algorithm_generated-0014、ww-algorithm_generated-0015、ww-algorithm_generated-0059。均未修改或排除。
+
+以下为原始 raw-role 审计的 24 条记录，保留以便追踪：
 
 ww-handcrafted-0006, ww-handcrafted-0009, ww-handcrafted-0010, ww-handcrafted-0014, ww-handcrafted-0016, ww-handcrafted-0019, ww-handcrafted-0020, ww-handcrafted-0022, ww-handcrafted-0024, ww-handcrafted-0025, ww-handcrafted-0031, ww-handcrafted-0032, ww-handcrafted-0036, ww-handcrafted-0038, ww-handcrafted-0039, ww-handcrafted-0042, ww-handcrafted-0045, ww-handcrafted-0047, ww-handcrafted-0049, ww-handcrafted-0055, ww-handcrafted-0058, ww-algorithm_generated-0014, ww-algorithm_generated-0015, ww-algorithm_generated-0059
 
@@ -45,14 +51,14 @@ ww-handcrafted-0006, ww-handcrafted-0009, ww-handcrafted-0010, ww-handcrafted-00
 
 |划分|多 Agent 条数|
 |---|---:|
-|train|1914|
-|dev|229|
-|test|234|
+|train|1185|
+|dev|140|
+|test|132|
 |framework_holdout|279|
 |quarantine_ww_overlap|12|
 |invalid_mapping|0|
 
-先对 NFKC/casefold/word-token 规范化任务文本进行精确哈希归组，再按 5-word shingles 做 SimHash 四段召回，对 Jaccard≥0.85 的候选近重复归并。组级哈希（seed 42）用于 80/10/10 划分。与原版任务共享组的 12 条隔离；所有 MacNet 及其同组任务留出，共 279 条。模型选择只允许使用 229 条 dev。
+先对 NFKC/casefold/word-token 规范化任务文本进行精确哈希归组，再按 5-word shingles 做 SimHash 四段召回，对 Jaccard≥0.85 的候选近重复归并。组级哈希（seed 42）用于 80/10/10 划分。与原版任务共享组的 12 条隔离；所有 MacNet 及其同组任务留出，共 279 条。模型选择只允许使用 140 条 dev。
 
 并非所有框架都提供 source task / original successful trajectory ID，因此没有声称已经证明原始成功轨迹完全不重叠。模糊召回为近似检索，可能漏掉改写文本；这一风险必须在后续微调前继续审查。冻结文件 `data/splits/frozen_manifest.json` 包含公开数据哈希、组哈希和原版逐文件 SHA256；重跑不得改变它。
 
@@ -72,3 +78,24 @@ ww-handcrafted-0006, ww-handcrafted-0009, ww-handcrafted-0010, ww-handcrafted-00
 ## 已执行的检查与未执行项
 
 已完成原始文件校验、数据适配、分组冻结、mapping 检查、字段白名单和 184 条预算审计。Python 单元测试与 WSL 原生文件读取拒绝探测有实际日志。20 条模型 smoke、100-dev prompt 选择和正式 184 条推理的状态以 PROGRESS/P1 报告为准；数据审计成功不代表这些实验完成。
+
+## Pro 全量公开输入 token 审计
+
+实际处理 6257 条（包含单 Agent 辅助数据），未调用模型。完整输入的分布：{'min': 275, 'median': 1953, 'p95': 10174, 'max': 24105}。
+
+|框架|条数|tokens min / median / p95 / max|超过 8192|
+|---|---:|---|---:|
+|alfagent|311|2000 / 2693 / 3943 / 4626|0|
+|macnet|261|856 / 3572 / 6858 / 9485|8|
+|metagpt|81|1486 / 5085 / 7644 / 8314|2|
+|smolagents|3276|463 / 1558 / 9401 / 22622|216|
+|magentic-one|811|275 / 1458 / 5265 / 22067|8|
+|debate|445|2010 / 6242 / 11211 / 14763|128|
+|dylan|152|6275 / 12086 / 19144 / 24105|144|
+|mathchat|920|814 / 1749 / 3168 / 10798|7|
+
+## 开发口径修正与版本归档
+
+v2 按固定官方评分仓库 leaderboard.py 的 SINGLE_AGENT_FRAMEWORKS 排除 MathChat、smolagents、alfagent；其中 MathChat 的 user_proxy 是工具执行角色，不能据两个角色 ID 把它计成多 Agent。另有 2 条多 Agent 框架轨迹仅观察到一个执行者，也只留在辅助数据。
+
+旧角色计数版本的 frozen manifest / 公开轨迹保存在 data/versions/canonical-v1；远端此前包含 MathChat 的 dev 推理保存在 results/development_v1_includes_aux_mathchat，均不参与 Prompt 选择或主表。修正在原版测试开始之前完成。原版 184 条全部公开内容、全部数据的 task/steps 以及全部私有标签均通过前后哈希相等检查；原版文件和标签没有更改。保留下来的多 Agent 任务组的 split 指派也不变。

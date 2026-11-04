@@ -13,6 +13,7 @@ ap=argparse.ArgumentParser();ap.add_argument("--device",choices=["cuda","cpu"],r
 ap.add_argument("--timeout",type=int,default=300);ap.add_argument("--keep",action="store_true")
 a=ap.parse_args()
 port=8009
+opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
 with socket.socket() as check:
     check.bind(("127.0.0.1",port))  # fail if an existing service owns this port
 log_path=ROOT/f"results/environment/native_{a.device}_startup.log"
@@ -20,7 +21,8 @@ started=time.perf_counter()
 record=dict(device=a.device,status="starting",model_requests=0,benchmark_requests=0,
             timeout_seconds=a.timeout,command=[sys.executable,"scripts/serve_kev.py","--device",a.device,"--port",str(port)])
 with log_path.open("w",encoding="utf-8") as log:
-    proc=subprocess.Popen([sys.executable,str(ROOT/"scripts/serve_kev.py"),"--device",a.device,"--port",str(port)],cwd=ROOT,stdout=log,stderr=subprocess.STDOUT)
+    proc=subprocess.Popen([sys.executable,str(ROOT/"scripts/serve_kev.py"),"--device",a.device,"--port",str(port)],cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,
+                          creationflags=subprocess.CREATE_NO_WINDOW if sys.platform=="win32" else 0)
     record["server_pid"]=proc.pid
     try:
         ready=False
@@ -29,7 +31,7 @@ with log_path.open("w",encoding="utf-8") as log:
                 record.update(status="startup_failed",exit_code=proc.returncode)
                 break
             try:
-                with urllib.request.urlopen(f"http://127.0.0.1:{port}/v1/models",timeout=1) as r:
+                with opener.open(f"http://127.0.0.1:{port}/v1/models",timeout=1) as r:
                     metadata=json.load(r)
                 ready=True;record.update(status="ready",metadata=metadata);break
             except Exception:
@@ -41,7 +43,7 @@ with log_path.open("w",encoding="utf-8") as log:
             req=urllib.request.Request(f"http://127.0.0.1:{port}/v1/systemone",data=json.dumps(request).encode(),headers={"Content-Type":"application/json"})
             record["model_requests"]=1
             try:
-                with urllib.request.urlopen(req,timeout=180) as r:body=json.load(r)
+                with opener.open(req,timeout=180) as r:body=json.load(r)
                 record.update(status="synthetic_request_succeeded",response=body,request_wall_ms=(time.perf_counter()-t)*1000)
             except Exception as e:record.update(status="synthetic_request_failed",error=repr(e),request_wall_ms=(time.perf_counter()-t)*1000)
         elif proc.poll() is None:

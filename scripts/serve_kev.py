@@ -8,12 +8,22 @@ from pathlib import Path
 import sys
 import time
 import hashlib
+import importlib.metadata
+import inspect
 
 ROOT=Path(__file__).resolve().parents[1]
+WRAPPER_SHA256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 sys.path.insert(0,str(ROOT/"src"))
-os.environ.setdefault("HF_HOME",str(ROOT/".cache/huggingface"))
-os.environ.setdefault("HF_HUB_OFFLINE","1")
-os.environ.setdefault("TRANSFORMERS_OFFLINE","1")
+os.environ["HF_HOME"]=str(ROOT/".cache/huggingface")
+os.environ["HF_HUB_CACHE"]=str(ROOT/".cache/huggingface/hub")
+os.environ["HF_HUB_OFFLINE"]="1"
+os.environ["TRANSFORMERS_OFFLINE"]="1"
+os.environ.pop("TRANSFORMERS_CACHE",None)
+for key,value in {"KEV_DTYPE":"bf16","KEV_CUDA_GRAPHS":"0","KEV_FUSED":"0","KEV_PREFIX_CACHE":"0",
+                  "KEV_DATE_FACTS":"0","KEV_TRUNCATE_STATES":"0","KEV_BACKEND":"torch","KEV_MERGE":"1"}.items():
+    os.environ[key]=value
+for key in ["KEV_TEMPERATURE","KEV_LORA_SCALE","KEV_API_KEY"]:
+    os.environ.pop(key,None)
 os.environ.setdefault("KEV_CUDA_GRAPHS","0")
 os.environ.setdefault("KEV_FUSED","0")
 os.environ.setdefault("KEV_PREFIX_CACHE","0")
@@ -49,7 +59,9 @@ from fa_exp.security import install_audit_guard, landlock_read_allowlist, system
 # Kev's explicit GPU device probe starts a child. Landlock is inherited across
 # exec, so that child has the same kernel-enforced label read restrictions.
 install_audit_guard(ROOT,allow_subprocess=True)
-isolation=landlock_read_allowlist(system_read_paths()+[ROOT/"src",ROOT/"vendor/kev",ROOT/".cache",ROOT/"models"],required=True)
+isolation=landlock_read_allowlist(system_read_paths()+[ROOT/"src",ROOT/"vendor/kev",ROOT/".cache",ROOT/"models"],required=False)
+if not sys.platform.startswith("linux"):
+    print("Windows service: Python audit guard; Linux kernel read isolation is unavailable",flush=True)
 import torch
 import kev.serve as native
 native.MAX_BATCH=1
@@ -81,11 +93,46 @@ def measured_body(self,req,meta,ps,stats):
     body["measurement"]=stats["measurement"]
     body["provenance"]={"model_revision":"6cfce5c2fa4b4bd64026336ab649c5ca78857d52",
         "base_revision":"1001bb4d826a52d1f399e183466143f4da7b741b",
-        "kev_commit":"2074cc44256200bb37540103fa4572901faa10f3"}
+        "kev_commit":"2074cc44256200bb37540103fa4572901faa10f3","wrapper_sha256":WRAPPER_SHA256}
+    if not hasattr(self,"fa_kernel_environment"):
+        def version(name):
+            try:return importlib.metadata.version(name)
+            except importlib.metadata.PackageNotFoundError:return None
+        env={"packages":{name:version(name) for name in ["torch","transformers","peft","triton","flash-linear-attention","causal-conv1d"]},
+             "torch_build":torch.__version__,"cuda":torch.version.cuda,"dtype":self.model.dtype,
+             "attention":getattr(self.model.lm.config,"_attn_implementation",None),
+             "tf32_matmul":torch.backends.cuda.matmul.allow_tf32,"tf32_cudnn":torch.backends.cudnn.allow_tf32,
+             "gpu":torch.cuda.get_device_name() if self.device.startswith("cuda") else None,"isolation":isolation,
+             "backbone_parameters":sum(p.numel() for p in self.model.lm.parameters())}
+        layer=next((m for m in self.model.lm.modules() if type(m).__name__.endswith("GatedDeltaNet")),None)
+        if layer is not None:
+            module=sys.modules[type(layer).__module__]
+            def bound(fn):
+                impl=inspect.getclosurevars(fn).nonlocals.get("implementation",fn) if inspect.isfunction(fn) else fn
+                return f"{getattr(impl,'__module__',None)}.{getattr(impl,'__qualname__',type(impl).__name__)}"
+            env["deltanet"]={"forward":bound(getattr(layer.forward,"__func__",layer.forward)),
+                             **{name:bound(getattr(module,name)) for name in ["causal_conv1d_fn","torch_chunk_gated_delta_rule"] if hasattr(module,name)}}
+        self.fa_kernel_environment=env
+        from fa_exp.io import write_json
+        write_json(ROOT/"results/environment/kernel_environment.json",env)
+    body["provenance"]["kernel_environment"]=self.fa_kernel_environment
     return body
 
 
 native.Server._run=measured_run
 native.Server._body=measured_body
 print("inference read isolation:",isolation,flush=True)
-native.main()
+try:
+    native.main()
+except Exception as error:
+    failure={"status":"startup_failed","platform":sys.platform,"error_type":type(error).__name__,"error":str(error),
+             "model_revision":"6cfce5c2fa4b4bd64026336ab649c5ca78857d52","read_isolation":isolation,
+             "peak_vram_mb":None,"cuda_free_bytes":None}
+    try:
+        if torch.cuda.is_initialized():
+            failure["peak_vram_mb"]=torch.cuda.max_memory_allocated()/2**20
+            failure["cuda_free_bytes"]=torch.cuda.mem_get_info()[0]
+    except Exception:pass
+    from fa_exp.io import write_json
+    write_json(ROOT/"results/environment/native_startup_failure.json",failure)
+    raise

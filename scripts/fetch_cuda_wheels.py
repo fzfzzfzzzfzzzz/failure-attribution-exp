@@ -10,8 +10,12 @@ import urllib.request
 ROOT=Path(__file__).resolve().parents[1]
 WHEELS=ROOT/".cache/cuda-wheels"
 WHEELS.mkdir(parents=True,exist_ok=True)
-metadata=next((ROOT/".cache/uv-wsl/archive-v0").glob("*/torch-2.6.0+cu124.dist-info/METADATA")).read_text(encoding="utf-8")
-packages=re.findall(r"Requires-Dist: (nvidia-[\w-]+) \(==([^\)]+)\)",metadata)+[("triton","3.2.0")]
+dependency_record=ROOT/"results/environment/torch_cuda_dependencies.json"
+if dependency_record.exists():
+    packages=[tuple(x) for x in json.loads(dependency_record.read_text(encoding="utf-8"))["packages"]]
+else:
+    metadata=next((ROOT/".cache/uv-wsl/archive-v0").glob("*/torch-2.6.0+cu124.dist-info/METADATA")).read_text(encoding="utf-8")
+    packages=re.findall(r"Requires-Dist: (nvidia-[\w-]+) \(==([^\)]+)\)",metadata)+[("triton","3.2.0")]
 
 
 def fetch(package):

@@ -46,6 +46,9 @@ def test_inference_audit_guard_denies_actual_file_read(tmp_path):
 
 def test_linux_landlock_denies_native_read(tmp_path):
     if not sys.platform.startswith("linux"):pytest.skip("kernel enforcement is tested in WSL")
+    import ctypes
+    if ctypes.CDLL(None,use_errno=True).syscall(444,0,0,1)<1:
+        pytest.skip("optional Landlock is unavailable; mandatory Python file-read denial test still runs")
     denied=tmp_path/"private.txt";denied.write_text("SECRET")
     code="""from fa_exp.security import landlock_read_allowlist,system_read_paths
 import ctypes,os,sys

@@ -1,0 +1,8 @@
+{
+  "reason": "correct official single-agent MathChat eligibility before locked test",
+  "who_public_identical": true,
+  "all_observable_task_steps_identical": true,
+  "labels_identical": true,
+  "who_source_manifests_identical": true,
+  "group_assignments_identical": true
+}

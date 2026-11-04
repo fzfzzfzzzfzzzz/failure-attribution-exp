@@ -46,3 +46,13 @@ def test_dylan_noncontiguous_position():
         dict(kind="round",round=2,turns=[dict(agent_id="a",position=0,output="x"),dict(agent_id="b",position=3,output="y")])])
     _,mapping=pro_public(row)
     assert [m["benchmark_step"] for m in mapping]==["2.0","2.3"]
+
+
+def test_mathchat_tool_executor_is_not_a_second_acting_agent():
+    row=dict(id="syn-mathchat",framework="mathchat",benchmark="unit",task={"query":"test"},trajectory=[
+        dict(agent_id="assistant",round=0,position=1,output="code"),
+        dict(agent_id="user_proxy",round=1,position=0,output="tool result")])
+    trace,_=pro_public(row)
+    assert trace["metadata_public"]["observed_actor_ids"]==2
+    assert trace["metadata_public"]["num_agents"]==1
+    assert trace["skip_reason"]=="single_agent_auxiliary"

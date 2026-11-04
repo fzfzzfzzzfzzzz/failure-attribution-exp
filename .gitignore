@@ -5,8 +5,9 @@ models/
 data/raw/
 data/private_labels/
 data/processed/
-results/**/requests/
-results/**/scored_predictions.jsonl
+data/versions/
+results/
+p1-delivery.tar.gz
 __pycache__/
 .pytest_cache/
 *.egg-info/

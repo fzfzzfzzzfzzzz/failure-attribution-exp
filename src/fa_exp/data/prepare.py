@@ -118,7 +118,7 @@ def prepare(root):
             splits[assignment[t["trace_id"]]].append(t["trace_id"])
     splits["ww_locked"] = [t["trace_id"] for t in ww]
     # A frozen manifest is immutable, including on prepare-data reruns.
-    frozen = dict(adapter="canonical-v1", seed=42, splits={k: sorted(v) for k,v in splits.items()},
+    frozen = dict(adapter="canonical-v1", eligibility_policy="official-pro-framework-topology-v2", seed=42, splits={k: sorted(v) for k,v in splits.items()},
                   public_hash=digest(ww+pro), groups_hash=digest(group_records),
                   ww_files=raw_manifest, sources=read_json(root/"data/raw/sources.json"))
     dest = root/"data/splits/frozen_manifest.json"
@@ -162,7 +162,8 @@ def audit(root):
             skip_reasons=dict(collections.Counter(t.get("skip_reason") for t in rows if t.get("skip_reason"))),
             unmapped_labels=unmapped, inconsistent_gold_pairs=inconsistent,
             step_counts=distribution([len(t["steps"]) for t in rows]),
-            agent_counts=dict(collections.Counter(len({s["agent_id"] for s in t["steps"] if s["candidate"]}) for t in rows)),
+            agent_counts=dict(collections.Counter(t["metadata_public"].get("num_agents",len({s["agent_id"] for s in t["steps"] if s["candidate"]})) for t in rows)),
+            observed_actor_counts=dict(collections.Counter(len({s["agent_id"] for s in t["steps"] if s["candidate"]}) for t in rows)),
             benchmarks=dict(collections.Counter(t["metadata_public"]["source_benchmark"] for t in rows)),
             query_non_ascii=sum(any(ord(c)>127 for c in t["task_query"]) for t in rows),
             missing_query=sum(not t["task_query"] for t in rows),

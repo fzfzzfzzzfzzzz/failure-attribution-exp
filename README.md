@@ -1,106 +1,117 @@
-# Multi-Agent Failure Attribution — P0 / P1
+# Multi-Agent Failure Attribution：P0 / P1
 
-This independent experiment directory implements public trajectory ingestion,
-private offline labels, native Kev System One `choice` inference, and scoring.
-The parent task document and all upstream data are preserved. P2–P5 are deferred;
-no fine-tuning command is enabled. Actual status is in `reports/PROGRESS.md`.
+**已实际完成 P0、Kev-4B Zero-shot P1；P2–P5 未运行，没有微调。**
+在用户指定的 lab151，独立目录 /home/fangc/failure-attribution-exp-20261104，
+单张 RTX 3090 GPU 0 / BF16 / 单并发完成原版 Who&When 184 条及两组排列补充。
+服务已停止，GPU 已释放。父目录任务书与上游原始数据保持原样。
 
-## Reproduce data preparation (PowerShell)
+冻结 raw-role 评分 Agent / Step / Joint：35.33% / 14.67% / 14.13%。
+**后验公开发送者身份映射修正**后：42.93% / 14.67% / 14.67%。
+两套结果必须同时披露；修正仅解码 Orchestrator 日志装饰，无新推理或测试数据修改。
+完整说明见 [P1 报告](reports/P1_ZERO_SHOT.md)、[案例](reports/FAILURE_CASES.md)、
+[进度](reports/PROGRESS.md)、[数据审计](reports/DATA_AUDIT.md)。
 
-```powershell
-cd 'E:\科研\Failure Attribution\failure-attribution-exp'
-uv venv .venv --python D:\Python\python.exe
-uv pip install --python .venv/Scripts/python.exe -e '.[test]' huggingface-hub==0.36.0
-.venv/Scripts/python.exe scripts/fetch_sources.py
-.venv/Scripts/python.exe -m fa_exp.cli prepare-data --config configs/data.yaml
-.venv/Scripts/python.exe -m fa_exp.cli validate-data --config configs/data.yaml
-.venv/Scripts/python.exe -m pytest -q
+## 已保存的运行环境
+
+上游 Kev commit 2074cc44256200bb37540103fa4572901faa10f3，
+Kev-4B revision 6cfce5c2fa4b4bd64026336ab649c5ca78857d52，
+Qwen3.5-4B-Base revision 1001bb4d826a52d1f399e183466143f4da7b741b。
+远端隔离 .venv-kev：Python 3.13.18、Torch 2.6.0+cu124、transformers 5.22.1、
+peft 0.21.2；完整依赖见 results/environment/requirements-kev-remote.lock.txt。
+未安装无关的 PyPI kev；源码来自固定官方归档。
+
+首次在新机器准备时，先安装本工程数据依赖和固定上游源码：
+
+```bash
+uv venv .venv-kev --python 3.13
+uv pip install --python .venv-kev/bin/python -e '.[test]' huggingface-hub==0.36.0
+.venv-kev/bin/python scripts/fetch_sources.py
+.venv-kev/bin/python scripts/fetch_models.py
+# CUDA wheel 和依赖须匹配机器；本次实测精确版本及下载日志保存在 results/environment。
+uv pip install --python .venv-kev/bin/python 'torch==2.6.0' --index-url https://download.pytorch.org/whl/cu124
+uv pip install --python .venv-kev/bin/python -e './vendor/kev[serve]' 'transformers==5.22.1' 'peft==0.21.2'
 ```
 
-`fetch_sources.py` records immutable upstream revisions, sizes and SHA256. Git HTTPS
-failed on this machine; pinned codeload archives were used instead. Source archives
-are extracted only into `vendor/`, never installed globally. The Pro text file is
-75,566,568 bytes; embedded-image splits are deliberately not downloaded.
+本次实际离线 wheel / uv 准备脚本为 scripts/setup_remote.sh 和 scripts/finish_remote.sh。
+它们包含本次下载路径；移植环境应按依赖锁定文件校核，不能假设其他 CUDA/内核等价。
+本地 Windows/WSL 的下载和 HCS/0x800705aa 失败日志保留在 results/environment/；
+这些失败没有被计为实际模型实验。
 
-`prepare-data` refuses changes to an existing frozen manifest. Single-agent Pro
-traces remain in an auxiliary split. Query groups shared with Who&When are
-quarantined. All MacNet groups, including overlapping tasks from other frameworks,
-are reserved as a framework holdout. No test label is used to make candidates,
-compress context, select a prompt, or order options. Pro round-only annotations
-remain sets of acceptable canonical steps; they are not invented exact turns.
+## 数据准备与测试
 
-## Runtime (WSL2 Debian, isolated Python 3.13)
-
-The system CUDA driver is left unchanged. CUDA 12.4 Torch 2.6.0 was selected for
-driver 551.61. `scripts/setup_kev_wsl.sh` installs upstream Kev into `.venv-kev-wsl`.
-The exact successful package versions are saved in
-`results/environment/requirements-kev-wsl.lock.txt` when setup succeeds.
-
-```powershell
-.venv/Scripts/python.exe scripts/fetch_models.py
-# If full-file transfers stall, the verified range fallback can resume weights:
-.venv/Scripts/python.exe scripts/download_ranges.py
-wsl -d Debian -- bash '/mnt/e/科研/Failure Attribution/failure-attribution-exp/scripts/setup_kev_wsl.sh'
-wsl -d Debian -- '/mnt/e/科研/Failure Attribution/failure-attribution-exp/.venv-kev-wsl/bin/python' '/mnt/e/科研/Failure Attribution/failure-attribution-exp/scripts/serve_kev.py' --device cuda --port 8009
+```bash
+.venv-kev/bin/python -m fa_exp.cli prepare-data --config configs/data.yaml
+.venv-kev/bin/python -m fa_exp.cli validate-data --config configs/data.yaml
+.venv-kev/bin/python -m pytest -q
 ```
 
-The serving wrapper calls the unmodified pinned `kev.serve` implementation. It adds
-single-request timing, CUDA synchronization, peak allocated/reserved VRAM, checksum
-checks and a Linux Landlock file-read policy. It does not replace the native pointer
-head with chat generation. Default BF16, no CUDA graphs, no fused optional kernels,
-no prefix cache, single concurrency. These choices are recorded and do not claim
-parity with a different kernel/precision environment.
+Windows 数据环境可使用 .venv/Scripts/python.exe 执行相同命令。
+Pro text 是模态，共 6,257 条，不是 train split；未下载图像/视频资产。
+多 Agent 1,748 条按任务组冻结：train 1,185、dev 140、test 132、MacNet 框架整组留出 279、
+原版任务近重复隔离 12；另有 4,509 条单 Agent/单执行者辅助数据。
+MathChat 的 user_proxy 是工具角色，按官方框架定义归入辅助数据。
+早期开发口径和记录留档，不用于最终 Prompt 选择。
 
-The read allowlist denies native-code as well as Python reads of raw benchmark
-files and private labels in the inference worker/server. Windows dry runs use a
-Python audit guard; actual P1 requires the WSL kernel policy. Ingestion and report
-commands are separate processes and may read labels for offline validation/scoring.
+prepare-data 拒绝改变已有 frozen manifest。公开 task/steps 递归字段白名单重建，
+不含 task.answer/reference_answer、ground_truth、extras、注入信息或标注解释。
+私有标签独立于推理进程；Python audit guard 拒绝读取 raw/private_labels/reports。
+lab151 旧内核无 Landlock，不声称 Python guard 是内核沙箱。
+最终测试实际为 **40 passed, 1 optional Landlock skipped**。
 
-## Actual inference commands (requires a running service)
+原版消息 index 为 0-based，canonical s0001 对应 history[0]。
+Pro 严格适配各框架官方坐标；只有 round 标签时保留可接受的 step 集合，不伪造唯一 turn。
+原版 184 条、标签、步骤均未增删或根据标签移位。
 
-```powershell
-.venv/Scripts/python.exe -m fa_exp.cli run --config configs/p1_kev_zeroshot.yaml --split dev --limit 20
-.venv/Scripts/python.exe -m fa_exp.cli report --results results/p1_dev_v1_n20
-.venv/Scripts/python.exe -m fa_exp.cli run --config configs/p1_kev_zeroshot.yaml --split dev --limit 100
-.venv/Scripts/python.exe -m fa_exp.cli run --config configs/p1_dev_v2.yaml --split dev --limit 100
-.venv/Scripts/python.exe -m fa_exp.cli run --config configs/p1_dev_v3.yaml --split dev --limit 100
-# Score each of the three dev100 result directories before freeze-prompt.
-.venv/Scripts/python.exe -m fa_exp.cli freeze-prompt --config configs/p1_kev_zeroshot.yaml --smoke-results results/p1_dev_v1_n20 --dev-results results/p1_dev_v1_n100 results/p1_dev_v2_n100 results/p1_dev_v3_n100
-# If v2/v3 wins, use that exact config in freeze-prompt and the commands below.
-.venv/Scripts/python.exe -m fa_exp.cli run --config configs/p1_kev_zeroshot.yaml --split ww_locked --resume
-.venv/Scripts/python.exe -m fa_exp.cli report --results results/p1_ww_locked_v1
-.venv/Scripts/python.exe -m fa_exp.cli run --config configs/p1_kev_zeroshot.yaml --split ww_locked --order-seed 42
-.venv/Scripts/python.exe -m fa_exp.cli run --config configs/p1_kev_zeroshot.yaml --split ww_locked --order-seed 43
+## 实际推理接口与复跑
+
+在 lab151 的项目目录，第一个终端启动原生服务（会实际占用 GPU）：
+
+```bash
+CUDA_VISIBLE_DEVICES=0 .venv-kev/bin/python scripts/serve_kev.py --device cuda --port 8009
 ```
 
-Dev sampling is deterministic framework round-robin, ordered within each framework
-by a seed-42 hash. The 20-trace set is a prefix of the 100-trace set. Only Pro-dev
-joint accuracy selects among three predeclared prompts; ties select v1, then v2,
-then v3. The test command refuses to run until the smoke, all three 100-dev runs,
-and an immutable prompt freeze exist. A failed environment startup produces no
-fabricated per-trace predictions. Resume rejects changed configs, trace data or
-option order and never recounts prior IDs. Inference errors are not silently retried.
+wrapper 复用固定上游 /v1/systemone 的 choice 指针决策与概率，未改成生成式聊天。
+记录 CUDA 同步时间、allocated/reserved 峰值；关闭 CUDA graphs、可选 fused kernels、prefix cache。
+每条选择一个 step，由该 step 的发送者派生 Agent。超长采用预先固定且与标签无关的
+head/tail/error-line 压缩，保留全部 step ID / Agent / 顺序；无隐藏 gold 窗口。
 
-Use `--dry-run` to check token budgets without calling Kev. This writes
-`input_audit.jsonl`, never `predictions.jsonl`, and the scorer refuses to treat it
-as a model experiment. Dry-run latency is preprocessing time only.
+第二个终端可用一条 CLI 对指定子集真实运行；已有记录用 --resume 校验并保留：
 
-## Outputs and interpretation
+```bash
+.venv-kev/bin/python -m fa_exp.cli run --config configs/p1_selected.yaml --split ww_locked --resume
+.venv-kev/bin/python -m fa_exp.cli report --results results/p1_ww_locked_v3
+```
 
-- Public: `data/processed/traces.jsonl` and `step_mapping.jsonl`.
-- Private: `data/private_labels/labels.jsonl`, never passed to a model.
-- Frozen splits and provenance: `data/splits/`.
-- Actual model results: `results/p1_*/predictions.jsonl`, requests and full native
-  responses; offline `metrics.json`, `runtime.csv`, `cases_top_errors.csv`, report.
-- Data and blockers: `reports/DATA_AUDIT.md`, `P1_ZERO_SHOT.md`, `FAILURE_CASES.md`.
+上述 report 重现冻结 raw-role 口径。后验身份修正由独立离线脚本完成并明确标记：
 
-The main prediction is one step and its actual executing agent. The original
-dataset has some separately annotated agent/step pairs that conflict with that
-association. Original labels, messages and denominators are preserved; this can
-make Step correct while Agent/Joint is wrong. Original benchmark indices are
-zero-based; canonical IDs are one-based `s0001` etc. No per-label index shift is made.
+```bash
+.venv-kev/bin/python scripts/audit_request_provenance.py
+.venv-kev/bin/python scripts/audit_agent_identity.py
+.venv-kev/bin/python scripts/analyze_order_robustness.py
+.venv-kev/bin/python scripts/export_p1_results.py
+.venv-kev/bin/python scripts/verify_p1_delivery.py
+```
 
-All accuracy claims must come from actual `predictions.jsonl` scored against the
-frozen labels. Literature results, transport tests, synthetic unit tests and dry
-runs are not Kev accuracy results. No task-recovery improvement is inferred from
-localization accuracy.
+完整预定流程为 scripts/run_p1.py：20-dev smoke、三个相同 100-dev、按 Joint 选择并冻结、
+184 原序、固定 seed 42/43 排列，各轮独立进程离线评分。v3 实际胜出，配置保存为
+configs/p1_selected.yaml。锁定测试 gate 要求 smoke、三组 dev、配置和源码哈希均匹配。
+同数据重跑不得改冻结参数；更改源码需要新实验身份，不得覆盖现有预测。
+推理失败不自动重试，缺失/非法输出均计入分母。
+--dry-run 只写 input_audit，不能当作真实准确率或推理耗时。
+
+## 产物说明
+
+最终导出在 results/p1_kev_zeroshot_final/：
+
+- inference_predictions_original.jsonl：原生推理原始记录，逐字节保留。
+- predictions.jsonl：明确标记 derived_offline 的公开身份解码，选步、概率与时间不变。
+- scored_predictions.jsonl：离线加入标签与正确性；不供模型读取。
+- metrics.json / metrics.csv 与 metrics_frozen_raw_roles.json：两套评分。
+- cases_top_errors.csv、runtime.csv、完整 requests/、顺序敏感 request_manifest.jsonl。
+- config.yaml、prompt_template.txt、inference_run_manifest.json、experiment_manifest.json。
+
+其余 results/p1_dev_* 和 p1_ww_locked_v3* 保留所有实际轮次。
+data/processed/step_mapping.jsonl 保存原始坐标；step_actor_mapping.jsonl 单列后验公开身份规则。
+模型、原始数据、私有标签和大型逐条输入/预测均不入 Git，但本地与服务器保留。
+代码冻结 commit、运行源码哈希与后续报告修改 commit 分开记录。
+文献 EMFA 数值仅为引用，未同机复现；定位准确率不代表任务恢复率。

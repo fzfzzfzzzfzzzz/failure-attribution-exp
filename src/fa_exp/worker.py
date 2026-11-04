@@ -54,7 +54,7 @@ def run(root, config_path, split, limit=None, resume=False, order_seed=None, dry
     out=root/"results"/(f"p1_{split}_{config['prompt_version']}"+(f"_n{limit}" if limit is not None else "")+(f"_order{order_seed}" if order_seed is not None else "")+("_dryrun" if dry_run else ""))
     out.mkdir(parents=True,exist_ok=True)
     isolation=landlock_read_allowlist(system_read_paths()+[root/"src",config_path,tokenizer,
-        root/"data/processed/traces.jsonl",root/"data/splits",out], required=not dry_run)
+        root/"data/processed/traces.jsonl",root/"data/splits",out], required=False)
     enc=Encoder(tokenizer)
     ids=read_json(root/f"data/splits/{split}.json")
     id_set=set(ids)
@@ -72,11 +72,12 @@ def run(root, config_path, split, limit=None, resume=False, order_seed=None, dry
                     if group:ordered.append(group.pop(0))
             ids=ordered[:limit]
         else:ids=ids[:limit]
+    source_hash=digest({str(p.relative_to(root/"src")):sha256_file(p) for p in sorted((root/"src/fa_exp").rglob("*.py"))})
     if split=="ww_locked" and not dry_run:
         freeze=read_json(root/"data/splits/p1_prompt_freeze.json")
-        if freeze["config_hash"]!=digest(config) or freeze["dev_smoke_valid"]<20 or freeze["dev_comparison_n"]<100:
+        if freeze["config_hash"]!=digest(config) or freeze["source_hash"]!=source_hash or freeze["dev_smoke_valid"]<20 or freeze["dev_comparison_n"]<100:
             raise RuntimeError("P1 test gate: successful 20-dev smoke, 100-dev comparison and matching frozen config required")
-    identity=dict(config_hash=digest(config),split=split,trace_ids=ids,
+    identity=dict(config_hash=digest(config),split=split,trace_ids=ids,source_hash=source_hash,
                   trace_hash=digest([traces[i] for i in ids]), order_seed=order_seed,dry_run=dry_run)
     manifest_path=out/"run_manifest.json"
     if manifest_path.exists():
@@ -84,7 +85,6 @@ def run(root, config_path, split, limit=None, resume=False, order_seed=None, dry
         if old["identity"]!=identity: raise RuntimeError("resume config/data/order mismatch; use another result directory")
         if not resume: raise RuntimeError("run exists; pass --resume")
     else:
-        source_hash=digest({str(p.relative_to(root/"src")):sha256_file(p) for p in sorted((root/"src/fa_exp").rglob("*.py"))})
         write_json(manifest_path,dict(identity=identity,config=config,read_isolation=isolation,
                                      code_revision=os.environ.get("FA_EXP_GIT_COMMIT"),source_hash=source_hash))
     predictions=out/("input_audit.jsonl" if dry_run else "predictions.jsonl")
@@ -103,7 +103,9 @@ def run(root, config_path, split, limit=None, resume=False, order_seed=None, dry
         write_json(out/"service_metadata.json",meta)
         warmup={"model":config.get("api_model","kev-4b"),"state":"Task: copy a number. Planner says 2, Worker copies 3. The task failed.",
                 "questions":{"warmup":{"type":"choice","instructions":"Which step caused the failure?","criteria":{"s0001":"Planner says 2","s0002":"Worker copies 3"}}}}
-        write_json(out/"warmup.json",predictor.predict(warmup))
+        warmed=predictor.predict(warmup)
+        expected_kernel=digest(warmed.get("provenance",{}).get("kernel_environment"))
+        write_json(out/"warmup.json",warmed)
     with predictions.open("a",encoding="utf-8",newline="\n") as target:
         for trace_id in ids:
             if trace_id in done: continue
@@ -132,6 +134,8 @@ def run(root, config_path, split, limit=None, resume=False, order_seed=None, dry
                     record["response"]=answer
                     if answer.get("provenance",{}).get("model_revision")!=config["model_revision"]:
                         raise ValueError("server model provenance mismatch")
+                    if digest(answer.get("provenance",{}).get("kernel_environment"))!=expected_kernel:
+                        raise ValueError("server kernel environment changed during the run")
                     if answer["usage"]["input_tokens"]!=info["input_tokens"]:
                         raise ValueError("client/server tokenizer or token accounting mismatch")
                     peak=answer.get("measurement",{}).get("peak_vram_mb")

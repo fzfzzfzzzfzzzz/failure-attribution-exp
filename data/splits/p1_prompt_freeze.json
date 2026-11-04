@@ -1,0 +1,32 @@
+{
+  "config_hash": "040998556a48a0e5bcb80798c1c13debcf570bc69eb85c2cfe8011045f0489eb",
+  "source_hash": "77cb308474627785a795802995fa434def367db2de2b4ddd4c3872be56a9333a",
+  "dev_smoke_valid": 20,
+  "dev_comparison_n": 100,
+  "comparisons": [
+    {
+      "directory": "results/p1_dev_v1_n100",
+      "config_hash": "dfd5a037375855bd96ac194f10d4f84723b0c960ac787a6917f544eaa42f197e",
+      "source_hash": "77cb308474627785a795802995fa434def367db2de2b4ddd4c3872be56a9333a",
+      "version": "v1",
+      "joint": 0.31,
+      "n": 100
+    },
+    {
+      "directory": "results/p1_dev_v2_n100",
+      "config_hash": "c9a5aec868b0a89e96aecb22f9b9cade3e66caf876a6ad31dce9536f81c06f83",
+      "source_hash": "77cb308474627785a795802995fa434def367db2de2b4ddd4c3872be56a9333a",
+      "version": "v2",
+      "joint": 0.25,
+      "n": 100
+    },
+    {
+      "directory": "results/p1_dev_v3_n100",
+      "config_hash": "040998556a48a0e5bcb80798c1c13debcf570bc69eb85c2cfe8011045f0489eb",
+      "source_hash": "77cb308474627785a795802995fa434def367db2de2b4ddd4c3872be56a9333a",
+      "version": "v3",
+      "joint": 0.34,
+      "n": 100
+    }
+  ]
+}

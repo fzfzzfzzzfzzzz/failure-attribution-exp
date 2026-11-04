@@ -12,7 +12,7 @@ lines=["# P0 数据审计（实际已执行）","","日期：2026-11-04，Asia/S
        "|数据|下载总量（条）|多 Agent 主数据|辅助/跳过|",
        "|---|---:|---:|---:|",
        f"|原版 Who&When|184|184（锁定测试全量保留）|0|",
-       f"|Pro text|6257|2668|3589 单 Agent，单列 auxiliary|","",
+       f"|Pro text|6257|{a['who_when_pro']['public_eligible']}|{a['splits']['auxiliary_single_agent']} 单 Agent/单执行者，单列 auxiliary|","",
        "原版保留全部 184 条，包括公开轨迹中只有一个执行 Agent 的 2 条；Pro 的多 Agent 研究划分严格要求至少两个执行 Agent。没有因为测试难度、长度或结果而删行。","",
        "## 来源、大小与版本","",
        "|来源|不可变 revision|字节数|SHA256|","|---|---|---:|---|"]
@@ -35,7 +35,7 @@ lines += ["", "原版仓库包含 MIT LICENSE；Pro 数据集卡为 CC-BY-4.0；
           "|划分|多 Agent 条数|","|---|---:|"]
 for k in ["train","dev","test","framework_holdout","quarantine_ww_overlap","invalid_mapping"]:
     lines.append(f"|{k}|{a['splits'][k]}|")
-lines += ["", "先对 NFKC/casefold/word-token 规范化任务文本进行精确哈希归组，再按 5-word shingles 做 SimHash 四段召回，对 Jaccard≥0.85 的候选近重复归并。组级哈希（seed 42）用于 80/10/10 划分。与原版任务共享组的 12 条隔离；所有 MacNet 及其同组任务留出，共 279 条。模型选择只允许使用 229 条 dev。", "",
+lines += ["", f"先对 NFKC/casefold/word-token 规范化任务文本进行精确哈希归组，再按 5-word shingles 做 SimHash 四段召回，对 Jaccard≥0.85 的候选近重复归并。组级哈希（seed 42）用于 80/10/10 划分。与原版任务共享组的 12 条隔离；所有 MacNet 及其同组任务留出，共 279 条。模型选择只允许使用 {a['splits']['dev']} 条 dev。", "",
           "并非所有框架都提供 source task / original successful trajectory ID，因此没有声称已经证明原始成功轨迹完全不重叠。模糊召回为近似检索，可能漏掉改写文本；这一风险必须在后续微调前继续审查。冻结文件 `data/splits/frozen_manifest.json` 包含公开数据哈希、组哈希和原版逐文件 SHA256；重跑不得改变它。","",
           "## 轨迹结构与实际 token 分布","",
           "|数据|步骤 min / median / p95 / max|缺任务|空步骤内容|","|---|---|---:|---:|"]
@@ -47,6 +47,17 @@ lines += ["", "语言：数据卡声明 English。任务 query 存在非 ASCII �
           "压缩以每步统一 token cap 保留 head/tail 和有限错误行，任务 query 上限固定 768；所有 step ID、Agent、顺序均保留。每个被裁切字段及原始/保留 token 数保存在 input_audit.jsonl。不存在基于 gold 的窗口。","",
           "## 已执行的检查与未执行项","",
           "已完成原始文件校验、数据适配、分组冻结、mapping 检查、字段白名单和 184 条预算审计。Python 单元测试与 WSL 原生文件读取拒绝探测有实际日志。20 条模型 smoke、100-dev prompt 选择和正式 184 条推理的状态以 PROGRESS/P1 报告为准；数据审计成功不代表这些实验完成。"]
+pro_tokens=ROOT/"reports/pro_token_audit.json"
+if pro_tokens.exists():
+    pt=read_json(pro_tokens)
+    lines += ["","## Pro 全量公开输入 token 审计","",f"实际处理 {pt['n']} 条（包含单 Agent 辅助数据），未调用模型。完整输入的分布：{pt['overall']}。","",
+              "|框架|条数|tokens min / median / p95 / max|超过 8192|","|---|---:|---|---:|"]
+    for key,v in pt["by_framework"].items():
+        t=v["tokens"]
+        lines.append(f"|{key}|{v['n']}|{t['min']} / {t['median']} / {t['p95']} / {t['max']}|{v['over_8192']}|")
+lines += ["","## 开发口径修正与版本归档","",
+          "v2 按固定官方评分仓库 leaderboard.py 的 SINGLE_AGENT_FRAMEWORKS 排除 MathChat、smolagents、alfagent；其中 MathChat 的 user_proxy 是工具执行角色，不能据两个角色 ID 把它计成多 Agent。另有 2 条多 Agent 框架轨迹仅观察到一个执行者，也只留在辅助数据。","",
+          "旧角色计数版本的 frozen manifest / 公开轨迹保存在 data/versions/canonical-v1；远端此前包含 MathChat 的 dev 推理保存在 results/development_v1_includes_aux_mathchat，均不参与 Prompt 选择或主表。修正在原版测试开始之前完成。原版 184 条全部公开内容、全部数据的 task/steps 以及全部私有标签均通过前后哈希相等检查；原版文件和标签没有更改。保留下来的多 Agent 任务组的 split 指派也不变。"]
 (ROOT/"reports/DATA_AUDIT.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
 write_json(ROOT/"results/environment/data_sources.json",sources)
 if (ROOT/"models/manifest.json").exists():

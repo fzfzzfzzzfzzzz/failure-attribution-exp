@@ -20,7 +20,7 @@ def summary(rows):
     for axis in ("agent","step","joint"):
         result[f"{axis}_accuracy"]=sum(r[f"{axis}_correct"] for r in rows)/n if n else None
     latencies=sorted(r["latency_ms"] for r in rows if r.get("valid_output") and r.get("latency_ms") is not None)
-    result["latency_ms"]={"p50":latencies[len(latencies)//2],"p95":latencies[min(len(latencies)-1,int(.95*len(latencies)))],"sum_all_attempts":sum(r.get("latency_ms") or 0 for r in rows)} if latencies else None
+    result["latency_ms"]={"p50":latencies[len(latencies)//2] if latencies else None,"p95":latencies[min(len(latencies)-1,int(.95*len(latencies)))] if latencies else None,"sum_all_attempts":sum(r.get("latency_ms") or 0 for r in rows)}
     vram=[r["peak_vram_mb"] for r in rows if r.get("peak_vram_mb") is not None]
     result["peak_vram_mb"]=max(vram) if vram else None
     result["accuracy_scope"]="all scheduled traces; missing predictions and invalid outputs count as misses"
