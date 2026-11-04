@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "protocol_hash": "8201c13f86d93b479fbe9dbbaeff8ded944d708175a85fe8ea14e254e55db2da",
+  "prediction_hashes": {
+    "qwen": "07d4eddd3c9900c708f4c6d921f40533dcf10492671641f5bd78a2870b4556eb",
+    "kev": "53d8b36782add63259c1b7920208b5263332a1cfa8afaf10f07952ae44261513"
+  },
+  "n_per_model": 20
+}

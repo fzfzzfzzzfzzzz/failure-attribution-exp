@@ -1,6 +1,6 @@
-# P0 / P1 实际进度
+# P0 / P1 / P2 实际进度
 
-更新：2026-11-04，Asia/Shanghai。**P0 与 P1 的实际推理已完成；P2–P5 未运行，没有微调。**
+更新：2026-11-05，Asia/Shanghai。**P0、P1、P2 已实际完成；P3–P5 未运行，没有微调。**
 
 ## 已完成
 
@@ -16,10 +16,15 @@
 - 三种预声明 Prompt 各 100-dev，Joint v1=31%、v2=25%、v3=34%；依 dev 冻结 v3。
 - 原版 184 条原序主实验，以及 seed 42、43 两组候选排列：552/552 合法；零排除、零 OOM/超时。
 - 保存完整原生响应、概率、请求、配置、源码/模型/数据哈希、实际 tokens、压缩记录、时间、显存。
-- 最终自动测试：40 passed，1 项可选 Landlock 测试因旧内核不支持跳过；必需防泄漏测试通过。
+- P1 结束时自动测试：40 passed，1 项可选 Landlock 测试因旧内核不支持跳过；必需防泄漏测试通过。
 - 模型服务已停止；postrun_gpu.csv 验证 GPU 0 已释放至 10 MiB。
+- P2 在 lab158 的独立目录、单张 RTX 3090 GPU 0 上完成两模型各 20-dev smoke，离线验证后各跑完整 184。
+- P2 使用 Qwen3.5-4B 固定 revision，关闭 thinking，贪心有限 JSON 候选语法；Kev 使用原生 System One 同卡补测。
+- 两模型 184 条公开请求、候选、原序和压缩完全一致；实际最多 Qwen 8,188 / Kev 8,189 tokens。
+- P2 自动测试 49 项全部通过；408 条实际样本记录独立核验通过，原版 184 原文件与私有标签哈希不变。
+- P2 smoke 与正式结束均自动关闭本实验进程组；p2_gpu_after*.json 记录 own_live_children=[]，显存恢复基线。
 
-## 结果与必须披露的修正
+## P1 结果与必须披露的修正
 
 原序冻结 raw-role 评分 Agent / Step / Joint = **35.33% / 14.67% / 14.13%**。
 结束后离线发现 Orchestrator 的 thought/routing 日志装饰被当成不同 Agent。
@@ -32,6 +37,19 @@
 134 条完整输入的 Step 为 18.66%；50 条超长压缩输入的 Step 为 4.00%。
 两次候选打乱使约三分之一选步改变。成功、失败各 5 例及传播链见 FAILURE_CASES.md。
 
+## P2 实际对照结果
+
+|方法（统一公开发送者身份）|Agent|Step|Joint|端到端 p50 / p95|
+|---|---:|---:|---:|---:|
+|Kev 同卡补测|42.93%|14.67%|14.67%|0.832s / 2.809s|
+|Qwen 无 thinking|47.83%|27.17%|26.63%|1.164s / 2.946s|
+
+Qwen − Kev 的 Step 差为 +12.50pp，配对 95% CI [+5.43,+19.57]；Joint 为 +11.96pp，
+CI [+4.89,+19.02]；Agent CI 跨零。Qwen / Kev 峰值 allocated 为 10.079 / 10.029 GiB，
+reserved 为 17.391 / 15.934 GiB。本次 Kev 的 184 个选步与历史 P1 完全一致，原记录未覆盖。
+两者都对 15、仅 Qwen 对 34、仅 Kev 对 12、都错 123。完整结果与各 5 个命中/错误案例
+见 P2_QWEN_COMPARE.md、P2_FAILURE_CASES.md。Qwen 长轨迹 Step 仍只有 12%，不能据此认定定位可靠。
+
 ## 已解决的环境问题与保留限制
 
 - 本地 RTX 3070 Laptop 仅 8 GiB、初始约 5.5 GiB 可用；WSL2 后续持续报
@@ -42,16 +60,19 @@
 - 一次远端安装脚本替换发生运行竞态，保留失败日志并原子部署恢复；当时尚无模型预测。
 - 初次 dev 错误包含 MathChat，在原版测试开始前归档、修正 eligibility 并重跑全部开发选择；
   前后任务/步骤/私有标签哈希不变，保留任务组划分不变。旧记录不参与选择。
-- 旧内核无 Landlock，使用 Python 文件 API 读取拒绝和公开字段白名单；不声称内核隔离。
+- P1 lab151 旧内核无 Landlock，使用 Python 文件 API 读取拒绝和公开字段白名单；不声称该机有内核隔离。
+- P2 lab151 的卡被他人占用，未停止或修改这些作业；用户改为授权 lab158。新主机支持 Landlock，相关测试通过。
+- P2 首次加载因临时目录读取权限退出，尚无样本预测；自动清理成功。改用项目缓存临时目录后在首次预测前重新冻结，旧日志和协议留档。
+- P2 外网不稳，使用公共依赖/权重内网传输及 ModelScope 权重传输，完整匹配固定 HF revision 的文件 SHA256 后才加载。
 - 历史 prompt_hash 排序字典键，不能区分候选顺序；补充实际 HTTP 序列化请求体 SHA256
   和 candidate_order，保留旧字段，验证三组 state 一致。
 - Pro 缺部分原始成功轨迹 ID；文本分组与近重复筛查不能证明绝对无语义泄漏。
 
 ## 未完成 / 下一步
 
-P2 Qwen 对照、P3 微调、P4 EMFA 同机复现和 P5 深化实验均未运行。
-已有禁用配置、接口和 TODO，不把占位作为实验结果。
-建议先评审 P1，预注册公开身份规则及顺序/上下文诊断，再决定是否启动同输入 Qwen 对照。
+P3 微调、P4 EMFA 同机复现和 P5 深化实验均未运行，配置仍禁用。
+P2 允许 thinking、Qwen Base 评分和候选打乱补充也未运行；不把占位或引用当作结果。
+先评审本次同输入对照与长轨迹/共同失败，再由用户决定后续阶段。
 不能在已分析过的原版标签上反复调 Prompt 后将结果称为新的锁定测试。
 
 ## 复核与复跑
@@ -66,3 +87,11 @@ cd /home/fangc/failure-attribution-exp-20261104
 
 正式导出 results/p1_kev_zeroshot_final/ 同时提供 metrics.json / metrics.csv、
 原始与派生预测、所有请求、错误 CSV、runtime.csv、配置和实验清单。
+
+P2 原始预测与逐条运行信息在 results/p2_qwen_ww_locked/、p2_kev_ww_locked/；
+统一指标、配对检验、案例与验收在 results/p2_comparison/。复核：
+
+```bash
+cd /home/fangc/failure-attribution-p2-20261104
+.venv-p2/bin/python scripts/verify_p2_results.py
+```

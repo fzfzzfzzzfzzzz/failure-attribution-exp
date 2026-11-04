@@ -1,5 +1,24 @@
 stage: P2
-status: deferred_until_p1_review
 model: Qwen/Qwen3.5-4B
-predictor: DeferredPredictor
-todo: Pin revision and implement constrained JSON generation with identical public input and candidate policy.
+model_revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+predictor: scripts/serve_qwen_p2.py
+host: lab158
+seed: 42
+dtype: bf16
+attention: sdpa
+thinking: false
+do_sample: false
+num_beams: 1
+max_new_tokens: 32
+max_input_tokens: 8192
+timeout_seconds: 180
+retry_policy: 0
+candidate_order: p1_original
+public_inputs: exact_p1_v3_requests
+compression_policy: frozen_p1_uniform_head_tail_errors_v1
+agent_identity_rule: magentic_public_sender_v1
+concurrency: 1
+kev_url: http://127.0.0.1:8009
+qwen_url: http://127.0.0.1:8010
+pipeline_timeout_seconds: 10800
+fine_tuning: false

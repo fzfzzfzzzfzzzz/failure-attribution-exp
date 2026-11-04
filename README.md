@@ -1,6 +1,6 @@
-# Multi-Agent Failure Attribution：P0 / P1
+# Multi-Agent Failure Attribution：P0 / P1 / P2
 
-**已实际完成 P0、Kev-4B Zero-shot P1；P2–P5 未运行，没有微调。**
+**已实际完成 P0、Kev-4B Zero-shot P1 与 Qwen3.5-4B 对照 P2；P3–P5 未运行，没有微调。**
 在用户指定的 lab151，独立目录 /home/fangc/failure-attribution-exp-20261104，
 单张 RTX 3090 GPU 0 / BF16 / 单并发完成原版 Who&When 184 条及两组排列补充。
 服务已停止，GPU 已释放。父目录任务书与上游原始数据保持原样。
@@ -10,6 +10,40 @@
 两套结果必须同时披露；修正仅解码 Orchestrator 日志装饰，无新推理或测试数据修改。
 完整说明见 [P1 报告](reports/P1_ZERO_SHOT.md)、[案例](reports/FAILURE_CASES.md)、
 [进度](reports/PROGRESS.md)、[数据审计](reports/DATA_AUDIT.md)。
+
+P2 在用户授权的 lab158 单张 RTX 3090 GPU 0 完成，同机补测的 Kev 与 P1 184 个选步完全相同。
+Qwen Agent / Step / Joint 为 47.83% / 27.17% / 26.63%；Kev 为 42.93% / 14.67% / 14.67%。
+P2 在推理前已固定统一公开发送者规则，不再作新的后验身份修正。
+见 [P2 实际报告](reports/P2_QWEN_COMPARE.md) 与 [P2 对照案例](reports/P2_FAILURE_CASES.md)。
+
+## P2 运行与复核（lab158）
+
+独立目录 /home/fangc/failure-attribution-p2-20261104，隔离 .venv-p2 采用 P1 实际依赖锁定版本，
+不改系统环境。Qwen revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a；无 thinking，
+do_sample=False，有限 JSON 候选语法，max_new_tokens=32。184 条全部沿用 P1 v3 的 state、
+指令、候选原序、描述和压缩，实际输入均 ≤ 8,192；无额外证据或参考答案。
+源码放在 scripts/p2_* 等独立入口，保持 src/fa_exp 的 P1 冻结源码哈希不变。
+
+以下是无 P2 预测记录的新实验目录的执行顺序，要求已保存模型和 P1 产物。已完成目录只需直接运行 verify_p2_results。
+监督进程会检查空闲卡，只回收自身进程组，
+异常/超时/信号/父进程退出均清理。已有预测以 resume 保留；新实验使用独立目录，不能覆盖原记录。
+
+```bash
+cd /home/fangc/failure-attribution-p2-20261104
+.venv-p2/bin/python scripts/run_p2.py --gpu 0 --phase smoke
+.venv-p2/bin/python scripts/validate_p2_smoke.py
+.venv-p2/bin/python scripts/run_p2.py --gpu 0 --phase full
+.venv-p2/bin/python scripts/score_p2.py
+.venv-p2/bin/python scripts/verify_p2_results.py
+.venv-p2/bin/python scripts/write_p2_report.py
+```
+
+validate_p2_smoke 是首次 20-dev 后、锁定测试前的检查；已有完整预测时不重复执行该前置阶段。
+只复核交付数据时直接运行 verify_p2_results。原始主机的阶段先后时间另存 original_file_timeline.json，
+文件搬运后的本地 mtime 不能当作原推理时间。
+P2 已完成 49 项测试和 408 条实际样本记录核验；两轮结束均确认 GPU 释放。
+结果为 results/p2_{qwen,kev}_ww_locked/，统一比较为 results/p2_comparison/，
+包含原始预测、生成 token/约束 log-prob 或原生概率、完整请求/渲染 Prompt、指标 CSV/JSON、错误案例与 runtime.csv。
 
 ## 已保存的运行环境
 

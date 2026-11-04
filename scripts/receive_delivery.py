@@ -10,15 +10,16 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('archive');parser.add_argument('--sha256',required=True)
+    parser.add_argument('--manifest',default='results/delivery_files.json')
     args=parser.parse_args();archive=Path(args.archive)
     assert hashlib.sha256(archive.read_bytes()).hexdigest()==args.sha256,'transport checksum mismatch'
     with tarfile.open(archive,'r:gz') as tar:
-        manifest=json.load(tar.extractfile('results/delivery_files.json'))
+        manifest=json.load(tar.extractfile(args.manifest))
         expected={f['path']:f for f in manifest['files']}
         assert len(expected)==len(manifest['files'])
         members=tar.getmembers()
         assert len({m.name for m in members})==len(members)
-        assert {m.name for m in members}==set(expected)|{'results/delivery_files.json'}
+        assert {m.name for m in members}==set(expected)|{args.manifest}
         for m in members:
             p=PurePosixPath(m.name)
             assert m.isfile() and not p.is_absolute() and '..' not in p.parts and ':' not in m.name
