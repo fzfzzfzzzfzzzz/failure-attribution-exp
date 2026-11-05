@@ -84,6 +84,7 @@ def main():
         for a in ARMS:
             identity=scored[a][i]['response']['provenance']['checkpoint_identity']
             assert identity['merge']==(a==ARMS[0]) and identity['temperature']==1.
+        assert digest(base[i]['response']['provenance']['kernel_environment'])==digest(ft[i]['response']['provenance']['kernel_environment'])
         pairs.append(dict(trace_id=i,subset=ft[i]['subset'],group_id=groups[i],baseline_correct=base[i]['joint_correct'],ft_correct=ft[i]['joint_correct'],
             transition='improved' if ft[i]['joint_correct'] and not base[i]['joint_correct'] else 'regressed' if base[i]['joint_correct'] and not ft[i]['joint_correct'] else 'both_correct' if ft[i]['joint_correct'] else 'both_wrong'))
     write_jsonl(out/'paired_dev_cases.jsonl',pairs)
@@ -95,11 +96,18 @@ def main():
     train={k:read_json(out/f'{k}_training.json') for k in ['smoke','pilot']}
     for kind,n in [('smoke',8),('pilot',128)]:
         assert train[kind]['status']=='completed_actual_native_training' and train[kind]['records_seen']==n
+        assert train[kind]['isolation'].startswith('landlock_abi_')
         assert train[kind]['adapter_sha256']!='90e817356246e7f18bfa7ca3d31794cd4fbeb3332a66a84cb51d9ceae925f2b2'
         for filename in ['adapter_model.safetensors','head.pt']:
             path=ROOT/f'runs/p3_pilot_v1_{kind}'/filename
             if not path.exists():path=out/f'checkpoints/{kind}'/filename
             assert sha256_file(path)==train[kind]['adapter_sha256' if filename.startswith('adapter') else 'head_sha256']
+    for a in ARMS:
+        for r in scored[a].values():
+            identity=r['response']['provenance']['checkpoint_identity']
+            assert identity['adapter_sha256']==(train['pilot']['adapter_sha256'] if a==ARMS[2] else '90e817356246e7f18bfa7ca3d31794cd4fbeb3332a66a84cb51d9ceae925f2b2')
+            assert identity['head_sha256']==(train['pilot']['head_sha256'] if a==ARMS[2] else 'dd633435998ecc751ac538717a3742e32149500fabf7d7276287dbf0693f347c')
+            assert r['response']['provenance']['kernel_environment']['isolation'].startswith('landlock_abi_')
     gpu=read_json(ROOT/'results/environment/p3_gpu_after.json');assert not gpu['own_live_children']
     result=dict(status='completed_actual_dev_only_pilot',dev_records=140,dev_task_groups=len(set(groups.values())),metrics=metrics,
         ft_minus_matched_zs_trace_bootstrap=paired_interval(base,ft,groups),ft_minus_matched_zs_group_bootstrap=paired_interval(base,ft,groups,True),

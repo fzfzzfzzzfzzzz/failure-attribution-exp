@@ -21,6 +21,11 @@ def main():
             else:shutil.copy2(p,dest)
     write_json(out/'experiment_manifest.json',dict(status='completed_actual_small_pilot_and_offline_acceptance',
         host='lab158',physical_gpu=0,protocol_hash=digest(freeze),p3_source_hash=freeze['p3_source_hash'],
+        training_git_commit=(out/'training_source_commit.txt').read_text().strip(),
+        continuation_git_commit=(out/'continuation_source_commit.txt').read_text().strip(),
+        original_data_manifest_sha256=freeze['original_frozen_manifest_sha256'],seed=42,
+        kev_upstream_commit='2074cc44256200bb37540103fa4572901faa10f3',
+        kev_init_revision='6cfce5c2fa4b4bd64026336ab649c5ca78857d52',base_revision='1001bb4d826a52d1f399e183466143f4da7b741b',
         smoke_train_records=8,pilot_train_records=128,dev_predictions=420,synthetic_warmups=3,
         full_p3_completed=False,heldout_predictions=0,p4_p5_executed=False,original_test_data_modified=False,
         labels_supplied_to_model_token_input=False,supervised_targets_only=True,own_model_processes_released=True,
