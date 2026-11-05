@@ -1,6 +1,6 @@
-# Multi-Agent Failure Attribution：P0 / P1 / P2
+# Multi-Agent Failure Attribution：P0 / P1 / P2 / P3 pilot
 
-**已实际完成 P0、Kev-4B Zero-shot P1 与 Qwen3.5-4B 对照 P2；P3–P5 未运行，没有微调。**
+**已实际完成 P0、Kev-4B Zero-shot P1 与 Qwen3.5-4B 对照 P2；P3 小规模试训正在运行，完整 P3 与 P4/P5 未运行。**
 在用户指定的 lab151，独立目录 /home/fangc/failure-attribution-exp-20261104，
 单张 RTX 3090 GPU 0 / BF16 / 单并发完成原版 Who&When 184 条及两组排列补充。
 服务已停止，GPU 已释放。父目录任务书与上游原始数据保持原样。
@@ -15,6 +15,35 @@ P2 在用户授权的 lab158 单张 RTX 3090 GPU 0 完成，同机补测的 Kev 
 Qwen Agent / Step / Joint 为 47.83% / 27.17% / 26.63%；Kev 为 42.93% / 14.67% / 14.67%。
 P2 在推理前已固定统一公开发送者规则，不再作新的后验身份修正。
 见 [P2 实际报告](reports/P2_QWEN_COMPARE.md) 与 [P2 对照案例](reports/P2_FAILURE_CASES.md)。
+
+## P3 小规模试训（lab158）
+
+本轮授权范围：数据复审、8 条训练烟测、128 条单次试训与固定 Pro-dev 140 条对照。
+不运行全量微调、超参搜索、Pro-test、框架留出或原版 Who&When 测试；P4/P5 保持禁用。
+训练/推理使用原生 Kev，训练标签只作 loss target，推理进程与私有标签隔离。
+配置见 configs/p3_pilot.yaml；训练前协议见 [P3 协议](reports/P3_PILOT_PROTOCOL.md)。
+
+实际执行顺序（需要原数据、固定缓存及 `.venv-p2`；已有目录禁止覆盖训练与预测）：
+
+```bash
+.venv-p2/bin/python scripts/validate_p3_contract.py
+.venv-p2/bin/python scripts/run_p3_pilot.py
+```
+
+初版监督器在第一组 dev 完成后的 GPU 利用率滞后检查处退出；已有结果与冻结源码保留，
+使用独立续跑控制器只完成剩余阶段，原异常与控制器 SHA256 均留档：
+
+```bash
+.venv-p2/bin/python scripts/resume_p3_pilot.py
+```
+
+三组均为同一 dev 140 条：ZS merged 参考、ZS unmerged 主基线、FT unmerged。
+完成后可无 GPU 复核（只读取本轮脱敏 dev 标签）：
+
+```bash
+.venv-p2/bin/python scripts/score_p3_pilot.py
+.venv-p2/bin/python scripts/write_p3_report.py
+```
 
 ## P2 运行与复核（lab158）
 

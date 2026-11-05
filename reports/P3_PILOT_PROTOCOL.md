@@ -48,3 +48,9 @@ seed42，1 epoch，lr2e-5，batch1，gradient checkpointing；烟测 accum1、�
 .venv-p2/bin/python scripts/validate_p3_contract.py
 .venv-p2/bin/python scripts/run_p3_pilot.py
 ```
+
+实际执行补记：初版监督器在第一组 dev 推理正常结束后，立即检查利用率，
+遇到显存已完全释放而 GPU 利用率仍短暂为 100% 的采样滞后，自动停止并清理。
+原协议、原训练/推理源码与已有输出保持冻结。使用单独的 `resume_p3_pilot.py`
+仅续跑尚未开始的阶段，增加最长 45 秒、连续两次空闲采样的等待；仍遇到其他进程立即退出。
+续跑控制器 SHA256 和原异常记录单独留档，不重新训练烟测或重跑已完成预测。
