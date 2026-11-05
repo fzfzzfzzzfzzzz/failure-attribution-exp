@@ -27,7 +27,7 @@ def main():
         '每组各有一次独立人工合成 warmup，已排除在表外。延迟为请求端端到端时间；逐条 CUDA 同步模型时间另存原始响应。',
         '三组逐条 state、候选集合及顺序、压缩后请求 SHA256 和 input token 数均一致，T=1，不拟合校准温度。',
         '原生 BF16 微调 checkpoint 使用 unmerged LoRA；因此 **FT − ZS unmerged 是主比较**。',
-        'merged 组仅作部署路径参考，不能把其与 unmerged 的差异归因于学习。','',
+        f"merged 组仅作部署路径参考，两种零样本路径有 {c['merge_path_step_disagreements']}/140 次选步不同，不能把其差异归因于学习。",'',
         '|FT − matched ZS|差值 pp|trace 配对95% CI pp|任务组配对95% CI pp|',
         '|---|---:|---:|---:|']
     for axis in ['agent','step','joint']:
@@ -44,6 +44,9 @@ def main():
         lines.append(f"|{frame}|{b['n']}|{triple(b)}|{triple(f)}|")
     for a in arms[1:]:
         macro=metrics[a]['subset_macro'];lines+=['',f"{names[a]} 框架 macro Agent/Step/Joint："+' / '.join(f'{macro[x]:.2%}' for x in ['agent','step','joint'])+'。']
+        position=metrics[a]['selected_position']
+        lines+=[f"选首候选 {position['first_candidate_n']}/140，末候选 {position['last_candidate_n']}/140；这只是位置描述，不能单独证明或排除位置捷径。"]
+        lines+=['']
         for k,s in metrics[a]['by_length'].items():
             lines.append(f"- {'压缩长轨迹' if k=='True' else '完整8K内轨迹'}：N={s['n']}，Agent/Step/Joint="+' / '.join(f"{s[x+'_accuracy']:.2%}" for x in ['agent','step','joint'])+'。')
     lines+=['','## 训练与数据审查','',
@@ -53,6 +56,7 @@ def main():
         '多解以 Agent 与 Step 联合有效候选的均匀 soft target 监督，scalar label 仅满足原生 schema。',
         '使用原生 kev.train：冻结 BF16 底座、rank16/all LoRA + head256；seed42、lr2e-5、1epoch、batch1、checkpointing。',
         '烟测 accum1；试训 accum8，均从相同原始 Kev 初始化。候选仅作原生排列增强；none/distractor/replay 全关闭。','',
+        '沿用原生 AdamW(weight_decay=0.01)、OneCycleLR(pct_start=0.1)、全局梯度裁剪1；LoRA alpha32、dropout0.05。','',
         '|训练|实际条数|优化步|总耗时秒|CUDA allocated / reserved GiB|梯度最大范数|',
         '|---|---:|---:|---:|---:|---:|']
     for kind in ['smoke','pilot']:
@@ -63,6 +67,15 @@ def main():
         lines.append(f"|{kind}|{s['records_seen']}|{native['optimizer_steps']}|{s['total_wall_seconds']:.2f}|{s['peak_allocated_mib']/1024:.3f} / {s['peak_reserved_mib']/1024:.3f}|{max(g['max'] for g in native['grad_norm']):.3f}|")
         write_json(out/f'{kind}_loss_summary.json',dict(microbatches=len(values),minimum=min(values),mean=statistics.mean(values),maximum=max(values),
             note='online losses on different examples and permutations; not a before/after convergence estimate'))
+    distribution=read_json(ROOT/'reports/P3_PUBLIC_DISTRIBUTION.json')
+    lines+=['','公开输入分布（与标签无关；用于解释开发集权重）：','',
+        '|划分|N|需压缩|输入 tokens 中位数 / 最大值|候选数中位数 / 最大值|',
+        '|---|---:|---:|---:|---:|']
+    for split in ['pilot_train','dev']:
+        d=distribution[split]['overall']
+        lines.append(f"|{split}|{d['n']}|{d['compressed_n']}|{d['tokens']['median']:.0f} / {d['tokens']['max']}|{d['candidates']['median']:.0f} / {d['candidates']['max']}|")
+    lines+=['','试训按框架平衡，而冻结 dev 包含 52 debate、11 DyLAN、69 Magentic、8 MetaGPT；',
+        '因此同时报告 micro 与框架 macro。DyLAN dev 的 11 条全部压缩，不能把该框架差异直接解释为单一模型能力差异。']
     lines+=['','训练梯度与权重变化已校验；逐 microbatch 损失完整保存。不同 microbatch 对应不同样本，不能把首末损失之差当作收敛证据。',
         '本轮沿用正确但较慢的 PyTorch causal-conv / gated-delta 回退，没有为提速改模型实现。',
         'CPU 原生训练合同与服务 token 一致性检查通过，52 项检查通过；实际训练和推理受 Landlock 文件读取隔离。',
@@ -75,6 +88,7 @@ def main():
         '实际训练 Git commit 见 results/p3_pilot/training_source_commit.txt；原生上游、底座和 Kev revision 保持 P1/P2 固定版本。',
         '协议详见 P3_PILOT_PROTOCOL.md；结果、420 条原始响应、配对案例、全部错误 CSV、loss 与两个 checkpoint 均保留。',
         '原始成功轨迹 ID 不全，文本相似度和公开 UUID 检测不能证明没有语义改写重叠；该限制仍保留。',
+        '本轮 Pro-dev 的 FT 分数与 P2 原版184条的 Qwen 分数属于不同数据，不能据此判断微调 Kev 已超过 Qwen。',
         '历史 P1/P2 测试结果未覆盖。本轮没有新增独立测试结果，也不把 pilot 标记为完成正式 P3。','',
         '下一步应先据开发集失败与资源数据决定正式 P3 训练预算；正式训练需完整 train、多 seed，',
         '在事先固定的 checkpoint 选择规则后，再统一评测 Pro-test、框架留出和原版184条。P4/P5 仍待另行决定。']

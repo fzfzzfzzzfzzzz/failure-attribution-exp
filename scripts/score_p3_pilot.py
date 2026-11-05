@@ -64,6 +64,11 @@ def main():
             subset_macro={a:sum(m[a+'_accuracy'] for m in by_subset.values())/len(by_subset) for a in ['agent','step','joint']},
             by_length={str(v):summary([r for r in rows if r['truncated']==v]) for v in [False,True]},
             peak_reserved_mib=max(r['peak_reserved_mib'] for r in rows))
+        metrics[arm]['selected_position']=dict(
+            first_candidate_n=sum(r['pred_step_id']==r['candidate_order'][0] for r in rows),
+            last_candidate_n=sum(r['pred_step_id']==r['candidate_order'][-1] for r in rows),
+            by_framework={f:dict(first_candidate_n=sum(r['pred_step_id']==r['candidate_order'][0] for r in rows if r['subset']==f),
+                last_candidate_n=sum(r['pred_step_id']==r['candidate_order'][-1] for r in rows if r['subset']==f)) for f in by_subset})
         write_jsonl(out/arm/'scored_predictions.jsonl',rows)
         write_json(out/arm/'metrics.json',metrics[arm])
         with (out/arm/'errors.csv').open('w',encoding='utf-8-sig',newline='') as stream:
@@ -99,9 +104,17 @@ def main():
     result=dict(status='completed_actual_dev_only_pilot',dev_records=140,dev_task_groups=len(set(groups.values())),metrics=metrics,
         ft_minus_matched_zs_trace_bootstrap=paired_interval(base,ft,groups),ft_minus_matched_zs_group_bootstrap=paired_interval(base,ft,groups,True),
         paired_joint_transitions=dict(collections.Counter(r['transition'] for r in pairs)),training=train,
+        merge_path_step_disagreements=sum(scored[ARMS[0]][i]['pred_step_id']!=base[i]['pred_step_id'] for i in ids),
         code_hash=freeze['p3_source_hash'],protocol_hash=digest(freeze),formal_p3_completed=False,independent_test_evaluated=False,
         training_labels_used_only_as_loss_targets=True,own_model_processes_released=True)
     write_json(out/'comparison.json',result)
+    with (out/'metrics.csv').open('w',encoding='utf-8-sig',newline='') as stream:
+        writer=csv.DictWriter(stream,fieldnames=['arm','n','agent_accuracy','step_accuracy','joint_accuracy','latency_p50_ms','latency_p95_ms','peak_allocated_mib','peak_reserved_mib'])
+        writer.writeheader()
+        for arm in ARMS:
+            m=metrics[arm];s=m['overall'];writer.writerow(dict(arm=arm,n=s['n'],agent_accuracy=s['agent_accuracy'],step_accuracy=s['step_accuracy'],
+                joint_accuracy=s['joint_accuracy'],latency_p50_ms=s['latency_ms']['p50'],latency_p95_ms=s['latency_ms']['p95'],
+                peak_allocated_mib=s['peak_vram_mb'],peak_reserved_mib=m['peak_reserved_mib']))
     write_json(out/'acceptance.json',dict(status='passed_actual_small_pilot_acceptance',actual_training_records=[8,128],actual_dev_predictions=420,
         same_public_requests_and_candidate_order_and_token_budget=True,labels_absent_from_model_input=True,
         original_checkpoint_unchanged=True,historical_p1_p2_predictions_unchanged=True,original_public_data_and_who_files_unchanged=True,

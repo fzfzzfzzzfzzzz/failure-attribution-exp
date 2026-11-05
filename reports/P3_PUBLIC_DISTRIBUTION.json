@@ -1,0 +1,230 @@
+{
+  "pilot_train": {
+    "overall": {
+      "n": 128,
+      "compressed_n": 45,
+      "tokens": {
+        "min": 659,
+        "median": 5300.0,
+        "mean": 5045.828125,
+        "max": 8155
+      },
+      "full_tokens": {
+        "min": 659,
+        "median": 5300.0,
+        "mean": 6465.421875,
+        "max": 19150
+      },
+      "candidates": {
+        "min": 3,
+        "median": 6.0,
+        "mean": 6.890625,
+        "max": 19
+      }
+    },
+    "by_framework": {
+      "debate": {
+        "n": 36,
+        "compressed_n": 10,
+        "tokens": {
+          "min": 2761,
+          "median": 6231.0,
+          "mean": 6039.638888888889,
+          "max": 8155
+        },
+        "full_tokens": {
+          "min": 2761,
+          "median": 6231.0,
+          "mean": 6763.277777777777,
+          "max": 12955
+        },
+        "candidates": {
+          "min": 6,
+          "median": 6.0,
+          "mean": 6,
+          "max": 6
+        }
+      },
+      "dylan": {
+        "n": 35,
+        "compressed_n": 34,
+        "tokens": {
+          "min": 6555,
+          "median": 7687,
+          "mean": 7727.2,
+          "max": 8139
+        },
+        "full_tokens": {
+          "min": 6555,
+          "median": 11778,
+          "mean": 12165.2,
+          "max": 19150
+        },
+        "candidates": {
+          "min": 9,
+          "median": 11,
+          "mean": 10.771428571428572,
+          "max": 11
+        }
+      },
+      "magentic-one": {
+        "n": 35,
+        "compressed_n": 0,
+        "tokens": {
+          "min": 659,
+          "median": 1383,
+          "mean": 2166.057142857143,
+          "max": 6622
+        },
+        "full_tokens": {
+          "min": 659,
+          "median": 1383,
+          "mean": 2166.057142857143,
+          "max": 6622
+        },
+        "candidates": {
+          "min": 3,
+          "median": 5,
+          "mean": 6.371428571428571,
+          "max": 19
+        }
+      },
+      "metagpt": {
+        "n": 22,
+        "compressed_n": 1,
+        "tokens": {
+          "min": 1609,
+          "median": 3087.0,
+          "mean": 3735.2272727272725,
+          "max": 7993
+        },
+        "full_tokens": {
+          "min": 1609,
+          "median": 3087.0,
+          "mean": 3750.090909090909,
+          "max": 8320
+        },
+        "candidates": {
+          "min": 3,
+          "median": 3.0,
+          "mean": 3,
+          "max": 3
+        }
+      }
+    }
+  },
+  "dev": {
+    "overall": {
+      "n": 140,
+      "compressed_n": 22,
+      "tokens": {
+        "min": 364,
+        "median": 3752.5,
+        "mean": 3938.2428571428572,
+        "max": 8189
+      },
+      "full_tokens": {
+        "min": 364,
+        "median": 3752.5,
+        "mean": 4437.435714285714,
+        "max": 15303
+      },
+      "candidates": {
+        "min": 3,
+        "median": 6.0,
+        "mean": 6.085714285714285,
+        "max": 21
+      }
+    },
+    "by_framework": {
+      "debate": {
+        "n": 52,
+        "compressed_n": 11,
+        "tokens": {
+          "min": 2139,
+          "median": 5301.5,
+          "mean": 5521.461538461538,
+          "max": 8173
+        },
+        "full_tokens": {
+          "min": 2139,
+          "median": 5301.5,
+          "mean": 5764.788461538462,
+          "max": 10768
+        },
+        "candidates": {
+          "min": 6,
+          "median": 6.0,
+          "mean": 6,
+          "max": 6
+        }
+      },
+      "dylan": {
+        "n": 11,
+        "compressed_n": 11,
+        "tokens": {
+          "min": 7453,
+          "median": 7959,
+          "mean": 7871.545454545455,
+          "max": 8189
+        },
+        "full_tokens": {
+          "min": 11198,
+          "median": 13453,
+          "mean": 13074.636363636364,
+          "max": 15303
+        },
+        "candidates": {
+          "min": 9,
+          "median": 11,
+          "mean": 10.818181818181818,
+          "max": 11
+        }
+      },
+      "magentic-one": {
+        "n": 69,
+        "compressed_n": 0,
+        "tokens": {
+          "min": 364,
+          "median": 1483,
+          "mean": 2052.8260869565215,
+          "max": 7253
+        },
+        "full_tokens": {
+          "min": 364,
+          "median": 1483,
+          "mean": 2052.8260869565215,
+          "max": 7253
+        },
+        "candidates": {
+          "min": 3,
+          "median": 5,
+          "mean": 5.753623188405797,
+          "max": 21
+        }
+      },
+      "metagpt": {
+        "n": 8,
+        "compressed_n": 0,
+        "tokens": {
+          "min": 2146,
+          "median": 5210.5,
+          "mean": 4500.75,
+          "max": 5608
+        },
+        "full_tokens": {
+          "min": 2146,
+          "median": 5210.5,
+          "mean": 4500.75,
+          "max": 5608
+        },
+        "candidates": {
+          "min": 3,
+          "median": 3.0,
+          "mean": 3,
+          "max": 3
+        }
+      }
+    }
+  }
+}
