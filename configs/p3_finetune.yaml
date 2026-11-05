@@ -1,4 +1,8 @@
 stage: P3
-status: not_started
-training_enabled: false
-todo: Review actual P1 results, then approve training budget and use only frozen Pro train groups.
+status: pilot_preflight_passed_formal_training_not_started
+training_enabled: true
+scope: bounded_pilot_only_see_p3_pilot_yaml
+formal_full_train: false
+pilot_config: configs/p3_pilot.yaml
+test_evaluation_enabled: false
+p4_p5_enabled: false

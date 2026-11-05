@@ -1,0 +1,119 @@
+{
+  "status": "reviewed_before_training",
+  "original_train_n": 1185,
+  "dev_n": 140,
+  "pilot_n": 128,
+  "smoke_n": 8,
+  "additional_training_quarantine_n": 4,
+  "additional_training_quarantine_ids": [
+    "scibench_debate_0003",
+    "scibench_debate_0034",
+    "scibench_debate_0045",
+    "scibench_debate_0116"
+  ],
+  "overlap_findings": [
+    {
+      "train_id": "scibench_debate_0003",
+      "reserved_id": "scibench_dylan_0004",
+      "jaccard": 0.8292682926829268,
+      "shared_public_file_ids": [],
+      "exact_query": false
+    },
+    {
+      "train_id": "scibench_debate_0003",
+      "reserved_id": "scibench_dylan_0011",
+      "jaccard": 0.8292682926829268,
+      "shared_public_file_ids": [],
+      "exact_query": false
+    },
+    {
+      "train_id": "scibench_debate_0003",
+      "reserved_id": "scibench_dylan_0054",
+      "jaccard": 0.8292682926829268,
+      "shared_public_file_ids": [],
+      "exact_query": false
+    },
+    {
+      "train_id": "scibench_debate_0034",
+      "reserved_id": "scibench_dylan_0004",
+      "jaccard": 0.9159663865546218,
+      "shared_public_file_ids": [],
+      "exact_query": false
+    },
+    {
+      "train_id": "scibench_debate_0034",
+      "reserved_id": "scibench_dylan_0011",
+      "jaccard": 0.9159663865546218,
+      "shared_public_file_ids": [],
+      "exact_query": false
+    },
+    {
+      "train_id": "scibench_debate_0034",
+      "reserved_id": "scibench_dylan_0054",
+      "jaccard": 0.9159663865546218,
+      "shared_public_file_ids": [],
+      "exact_query": false
+    },
+    {
+      "train_id": "scibench_debate_0045",
+      "reserved_id": "scibench_dylan_0004",
+      "jaccard": 0.8292682926829268,
+      "shared_public_file_ids": [],
+      "exact_query": false
+    },
+    {
+      "train_id": "scibench_debate_0045",
+      "reserved_id": "scibench_dylan_0011",
+      "jaccard": 0.8292682926829268,
+      "shared_public_file_ids": [],
+      "exact_query": false
+    },
+    {
+      "train_id": "scibench_debate_0045",
+      "reserved_id": "scibench_dylan_0054",
+      "jaccard": 0.8292682926829268,
+      "shared_public_file_ids": [],
+      "exact_query": false
+    },
+    {
+      "train_id": "scibench_debate_0116",
+      "reserved_id": "scibench_dylan_0004",
+      "jaccard": 0.9159663865546218,
+      "shared_public_file_ids": [],
+      "exact_query": false
+    },
+    {
+      "train_id": "scibench_debate_0116",
+      "reserved_id": "scibench_dylan_0011",
+      "jaccard": 0.9159663865546218,
+      "shared_public_file_ids": [],
+      "exact_query": false
+    },
+    {
+      "train_id": "scibench_debate_0116",
+      "reserved_id": "scibench_dylan_0054",
+      "jaccard": 0.9159663865546218,
+      "shared_public_file_ids": [],
+      "exact_query": false
+    }
+  ],
+  "framework_counts": {
+    "debate": 36,
+    "dylan": 35,
+    "magentic-one": 35,
+    "metagpt": 22
+  },
+  "joint_positive_count_histogram": {
+    "1": 114,
+    "2": 14
+  },
+  "training_target": "uniform mass over all steps jointly accepted by agent and round/step annotations; scalar label is a native schema anchor only",
+  "original_frozen_splits_unchanged": true,
+  "test_or_holdout_labels_decoded": false,
+  "test_or_holdout_inference": false,
+  "original_success_trajectory_ids_available": false,
+  "residual_risk": "query similarity and public file IDs cannot prove absence of semantic paraphrases",
+  "shared_file_id_policy": "quarantine whole original training group; never edit reserved/test partitions",
+  "max_input_tokens": 8189,
+  "train_long_n": 45
+}
