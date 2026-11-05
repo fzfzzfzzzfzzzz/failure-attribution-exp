@@ -1,6 +1,6 @@
 # Multi-Agent Failure Attribution：P0 / P1 / P2 / P3 pilot
 
-**已实际完成 P0、Kev-4B Zero-shot P1、Qwen3.5-4B 对照 P2 与 P3 小规模试训；完整 P3 与 P4/P5 未运行。**
+**已实际完成 P0、Kev-4B Zero-shot P1、Qwen3.5-4B 对照 P2 与 P3 小规模试训；正式 P3 多种子实验正在运行，P4/P5 未启动。**
 在用户指定的 lab151，独立目录 /home/fangc/failure-attribution-exp-20261104，
 单张 RTX 3090 GPU 0 / BF16 / 单并发完成原版 Who&When 184 条及两组排列补充。
 服务已停止，GPU 已释放。父目录任务书与上游原始数据保持原样。
@@ -16,7 +16,27 @@ Qwen Agent / Step / Joint 为 47.83% / 27.17% / 26.63%；Kev 为 42.93% / 14.67%
 P2 在推理前已固定统一公开发送者规则，不再作新的后验身份修正。
 见 [P2 实际报告](reports/P2_QWEN_COMPARE.md) 与 [P2 对照案例](reports/P2_FAILURE_CASES.md)。
 
-## P3 小规模试训（lab158）
+## 正式 P3（lab158，进行中）
+
+复审后1181条 × 学习率1e-5/2e-5 × seed42/43/44，各1epoch，单独从原始Kev初始化。
+仅用dev框架macro Joint的三seed均值选择学习率，再锁定该档全部3个最终checkpoint，
+自动评测Pro-test132、MacNet框架留出279和原版184，并补齐匹配的unmerged零样本对照。
+Prompt、候选与8192预算不变；测试标签不参与选择，P4/P5不启动。
+55项检查和1181条原生数据合同通过；本地、服务器协议哈希一致。首轮已实际开始，正式准确率尚未产生。
+只用GPU0，其他卡作业不动；监督器脱离SSH运行，异常/结束清理本实验进程。
+
+[训练前协议](reports/P3_FORMAL_PROTOCOL.md) · [启动快照与查看方法](reports/P3_FORMAL_STATUS.md)
+
+```bash
+cd /home/fangc/failure-attribution-p2-20261104
+.venv-p2/bin/python scripts/p3f_run.py  # 只读当前状态
+```
+
+本地后台跟进器每5分钟读取状态，完成或出错后自动回传记录并进行只读验收，不占用GPU或重启模型。
+最新观测在 results/p3_formal_v1/remote_status.json；正式结果完成后生成 reports/P3_FORMAL.md、P3_FORMAL_FAILURE_CASES.md。
+权重保存在lab158，传回文件清单与SHA256；不能把尚未完成的正式训练标记为结果。
+
+## P3 小规模试训（lab158，已完成）
 
 本轮授权范围：数据复审、8 条训练烟测、128 条单次试训与固定 Pro-dev 140 条对照。
 实际 dev Agent/Step/Joint：匹配 ZS 为 60.00%/45.71%/37.14%，FT 为 75.00%/67.14%/62.86%。

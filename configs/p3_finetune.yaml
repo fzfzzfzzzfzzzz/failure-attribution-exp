@@ -1,8 +1,9 @@
 stage: P3
-status: actual_small_pilot_completed_formal_training_not_started
+status: formal_multi_seed_training_running
 training_enabled: true
-scope: bounded_pilot_only_see_p3_pilot_yaml
-formal_full_train: false
+scope: formal_multi_seed_see_p3_formal_yaml
+formal_full_train: true
 pilot_config: configs/p3_pilot.yaml
-test_evaluation_enabled: false
+formal_config: configs/p3_formal.yaml
+test_evaluation_enabled: true
 p4_p5_enabled: false

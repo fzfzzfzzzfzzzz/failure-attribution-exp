@@ -1,6 +1,6 @@
-# P0 / P1 / P2 / P3 pilot 实际进度
+# P0 / P1 / P2 / P3 实际进度
 
-更新：2026-11-05，Asia/Shanghai。**P0、P1、P2 与 P3 小规模试训已实际完成；完整 P3、P4/P5 尚未运行。**
+更新：2026-11-05，Asia/Shanghai。**P0、P1、P2 与 P3 小规模试训已实际完成；正式 P3 已启动、尚未完成，P4/P5 未启动。**
 
 ## 已完成
 
@@ -78,7 +78,10 @@ Joint +25.71pp，任务组配对95% CI [+15.07,+36.42]；45条改善、9条退�
 试训34分39秒，实际 allocated峰值14.76GiB；推理p50 0.986s→1.001s，allocated均为10.107GiB。
 原数据与历史预测哈希验收通过；所有本实验模型进程已退出、GPU0释放，他人GPU作业未动。
 训练前协议见 P3_PILOT_PROTOCOL.md，结果见 P3_FINETUNE.md，案例见 P3_FAILURE_CASES.md。
-完整 P3 训练、多 seed、Pro-test、框架留出和原版184条 FT 评测均尚未运行；不能把开发集收益当作独立泛化结论。
+正式 P3 已按1181条、2档学习率×3seed、各1epoch启动，首轮lr1e-5/seed42已进入真实forward/backward。
+55项检查与1181条合同通过；协议与源码冻结，监督器PID3173878，仅使用GPU0，其他作业未动。
+Pro-test、框架留出和原版184条FT评测尚未开始；不能把开发集收益当作独立泛化结论。
+详见 P3_FORMAL_PROTOCOL.md 和 P3_FORMAL_STATUS.md；当前进度以 results/p3_formal_v1/status.json 为准。
 P4 EMFA 同机复现和 P5 深化实验均未运行，配置仍禁用。
 P2 允许 thinking、Qwen Base 评分和候选打乱补充也未运行；不把占位或引用当作结果。
 先报告本次小规模试训的实际结果、资源需求及失败案例，再决定是否进入完整 P3。

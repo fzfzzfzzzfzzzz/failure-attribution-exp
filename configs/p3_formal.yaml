@@ -1,0 +1,36 @@
+stage: P3_formal_v1
+host: lab158
+physical_gpu: 0
+seeds: [42, 43, 44]
+learning_rates: [0.00001, 0.00002]
+epochs: 1
+batch_size: 1
+gradient_accumulation: 8
+weights_dtype: bf16
+autocast_dtype: bf16
+gradient_checkpointing: true
+lora_rank: 16
+lora_targets: all
+head_dim: 256
+max_input_tokens: 8192
+native_max_state_tokens: 8192
+candidate_augmentation: native_permutation_only
+none_distractor_replay: false
+label_policy: uniform_soft_target_over_joint_acceptable_steps
+selection: mean_dev_framework_macro_joint_across_all_three_seeds
+selection_tie_break: mean_dev_micro_joint_then_lower_learning_rate
+checkpoint_policy: final_epoch_only_no_best_seed_selection
+evaluation_temperature: 1.0
+temperature_fitting: false
+evaluation_path: bf16_unmerged_native_systemone
+test_splits: [test, framework_holdout, ww_locked]
+paired_bootstrap_samples: 2000
+bootstrap_seed: 42
+request_timeout_seconds: 180
+train_phase_timeout_seconds: 28800
+eval_phase_timeout_seconds: 7200
+idle_wait_timeout_seconds: 86400
+pipeline_timeout_seconds: 259200
+service_port: 8012
+training_enabled: true
+p4_p5_enabled: false
