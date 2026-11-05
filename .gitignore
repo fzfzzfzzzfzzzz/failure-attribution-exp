@@ -11,6 +11,7 @@ runs/
 p1-delivery.tar.gz
 p2-seed.tar.gz
 p2-*.tar.gz
+p3-*.tar.gz
 uv
 __pycache__/
 .pytest_cache/

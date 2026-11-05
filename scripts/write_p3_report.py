@@ -49,7 +49,16 @@ def main():
         lines+=['']
         for k,s in metrics[a]['by_length'].items():
             lines.append(f"- {'压缩长轨迹' if k=='True' else '完整8K内轨迹'}：N={s['n']}，Agent/Step/Joint="+' / '.join(f"{s[x+'_accuracy']:.2%}" for x in ['agent','step','joint'])+'。')
-    lines+=['','## 训练与数据审查','',
+    lines+=['','## 开发结论与失败模式','',
+        '本轮开发集结果支持继续研究专用微调：主对照 Joint 从 52/140 提高至 88/140，四个已见框架的 Joint 均提高。',
+        '但 FT 仍有 52/140 个 Joint 错误；9 条原本正确的样本发生退化，不能将总体提高解释为所有错误类型都改善。',
+        '压缩长轨迹 FT Joint 为 10/22，DyLAN 为 4/11；这两部分仍是后续正式 P3 需要复核的薄弱点。','',
+        '- 改善例 gaia_magentic-one_0030：ZS 选 coder/s0006，FT 选标注的 orchestrator/s0001；公开任务要求 April，委派却改为 beginning of 1977。',
+        '- 退化例 gaia_magentic-one_0048：coder/s0002 编造 left 的反义词是 east，ZS 选对该步，FT 却选 orchestrator/s0001。',
+        '- 共同错误 gaia_magentic-one_0004：coder/s0002 给出 right，orchestrator/s0003 最终改成 left；两模型都选 s0002，漏掉下游改坏答案的标注位置。','',
+        '上述是公开摘录与 benchmark 标注的人工对照，不是模型生成解释，也不提供独立反事实修复证明。完整配对案例见 P3_FAILURE_CASES.md。',
+        '先不追加本轮超参搜索；正式 P3 应固定训练预算与 checkpoint 规则，再用独立测试和整框架留出验证该信号。','',
+        '## 训练与数据审查','',
         '额外近重复复审隔离了 4 条训练记录所属任务组，原冻结划分未改；1181 条剩余训练记录中，',
         '按公开任务组、框架轮转固定选择 128 条，36 debate / 35 DyLAN / 35 Magentic / 22 MetaGPT。',
         '128 个不同任务组；45 条按 P1 v3 规则压缩。训练 114 条单正例、14 条双正例；候选全集保持不变。',
@@ -81,6 +90,8 @@ def main():
         'CPU 原生训练合同与服务 token 一致性检查通过，52 项检查通过；实际训练和推理受 Landlock 文件读取隔离。',
         '训练只可读本次脱敏训练文件，推理不可读私有标签。标签解释与任务参考答案均未输入模型。',
         '所有本实验模型进程已退出，资源清理记录见 results/environment/p3_gpu_after.json；没有终止他人进程。','',
+        'GPU0 始终未与他人 CUDA 作业共用；运行后段其他 GPU 出现他人作业，本实验没有干预。',
+        '同机顺序测量并非整机独占，主机负载变化可能影响小幅延迟差；释放后状态另存 p3_gpu_settled.log。','',
         '第一组评测结束时，初版监督器因 GPU 利用率采样滞后触发退出，显存已释放且 own_live_children 为空。',
         '原异常与结果留档，独立续跑控制器增加有界空闲等待，只执行未启动阶段；未改原冻结训练/推理代码和协议。','',
         '## 可复现记录与限制','',

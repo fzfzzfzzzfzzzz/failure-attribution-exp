@@ -1,5 +1,6 @@
 """Package measured pilot artifacts and both checkpoints with per-file hashes."""
 from pathlib import Path
+import argparse
 import shutil
 import sys
 import tarfile
@@ -9,6 +10,7 @@ from fa_exp.io import read_json,write_json,sha256_file,digest
 
 
 def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--metadata-only',action='store_true');args=parser.parse_args()
     out=ROOT/'results/p3_pilot';acceptance=read_json(out/'acceptance.json')
     assert acceptance['status']=='passed_actual_small_pilot_acceptance'
     freeze=read_json(ROOT/'data/splits/p3_pilot_freeze.json')
@@ -36,10 +38,17 @@ def main():
     paths.extend(p for p in (ROOT/'results/environment').glob('*p3*') if p.is_file())
     paths.extend(p for p in (ROOT/'data/splits').glob('p3*') if p.is_file())
     paths.extend(p for p in (ROOT/'reports').glob('P3*') if p.is_file())
-    paths += [ROOT/'configs/p3_pilot.yaml',ROOT/'configs/p3_finetune.yaml']
-    manifest=ROOT/'results/p3_delivery_files.json';paths=sorted(set(paths))
+    paths += [ROOT/'configs/p3_pilot.yaml',ROOT/'configs/p3_finetune.yaml',ROOT/'reports/PROGRESS.md']
+    if args.metadata_only:
+        full_manifest=read_json(ROOT/'results/p3_delivery_files.json')
+        inventory=out/'remote_checkpoint_inventory.json'
+        write_json(inventory,dict(host='lab158',project=str(ROOT),full_archive='results/p3-delivery.tar.gz',
+            full_archive_sha256=sha256_file(ROOT/'results/p3-delivery.tar.gz'),
+            files=[f for f in full_manifest['files'] if f['path'].startswith('results/p3_pilot/checkpoints/')]))
+        paths=[p for p in paths if 'checkpoints' not in p.relative_to(ROOT).parts or p.name in {'training_metrics.json','adapter_config.json'}]+[inventory]
+    manifest=ROOT/('results/p3_metadata_delivery_files.json' if args.metadata_only else 'results/p3_delivery_files.json');paths=sorted(set(paths))
     write_json(manifest,dict(files=[dict(path=p.relative_to(ROOT).as_posix(),bytes=p.stat().st_size,sha256=sha256_file(p)) for p in paths]))
-    archive=ROOT/'results/p3-delivery.tar.gz'
+    archive=ROOT/('results/p3-metadata-delivery.tar.gz' if args.metadata_only else 'results/p3-delivery.tar.gz')
     with tarfile.open(archive,'w:gz',compresslevel=3) as tar:
         for p in paths+[manifest]:tar.add(p,arcname=p.relative_to(ROOT).as_posix(),recursive=False)
     print(dict(path=str(archive),files=len(paths)+1,bytes=archive.stat().st_size,sha256=sha256_file(archive)))

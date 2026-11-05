@@ -1,6 +1,6 @@
 # Multi-Agent Failure Attribution：P0 / P1 / P2 / P3 pilot
 
-**已实际完成 P0、Kev-4B Zero-shot P1 与 Qwen3.5-4B 对照 P2；P3 小规模试训正在运行，完整 P3 与 P4/P5 未运行。**
+**已实际完成 P0、Kev-4B Zero-shot P1、Qwen3.5-4B 对照 P2 与 P3 小规模试训；完整 P3 与 P4/P5 未运行。**
 在用户指定的 lab151，独立目录 /home/fangc/failure-attribution-exp-20261104，
 单张 RTX 3090 GPU 0 / BF16 / 单并发完成原版 Who&When 184 条及两组排列补充。
 服务已停止，GPU 已释放。父目录任务书与上游原始数据保持原样。
@@ -19,6 +19,10 @@ P2 在推理前已固定统一公开发送者规则，不再作新的后验身�
 ## P3 小规模试训（lab158）
 
 本轮授权范围：数据复审、8 条训练烟测、128 条单次试训与固定 Pro-dev 140 条对照。
+实际 dev Agent/Step/Joint：匹配 ZS 为 60.00%/45.71%/37.14%，FT 为 75.00%/67.14%/62.86%。
+Joint +25.71pp，任务组配对95% CI [+15.07,+36.42]；45 条改善、9 条退化、43 条共同错误。
+训练 34分39秒，峰值 allocated 14.76 GiB；全部420条开发预测已同步本地，两个完整 checkpoint 保存在 lab158，模型进程已释放。
+见 [P3 实际试训报告](reports/P3_FINETUNE.md) 与 [配对失败案例](reports/P3_FAILURE_CASES.md)。
 不运行全量微调、超参搜索、Pro-test、框架留出或原版 Who&When 测试；P4/P5 保持禁用。
 训练/推理使用原生 Kev，训练标签只作 loss target，推理进程与私有标签隔离。
 配置见 configs/p3_pilot.yaml；训练前协议见 [P3 协议](reports/P3_PILOT_PROTOCOL.md)。
@@ -44,6 +48,11 @@ P2 在推理前已固定统一公开发送者规则，不再作新的后验身�
 .venv-p2/bin/python scripts/score_p3_pilot.py
 .venv-p2/bin/python scripts/write_p3_report.py
 ```
+
+本地只读验收：`python scripts/verify_p3_delivery.py --metadata-only`。
+所有预测、公开请求、标签与配置按清单逐文件校验；权重保留在服务器，由实际远端验收及 SHA256 清单记录。
+完整 checkpoint：`/home/fangc/failure-attribution-p2-20261104/runs/p3_pilot_v1_pilot`，
+另有完整 `results/p3-delivery.tar.gz` 归档。跳板链路约50–60KiB/s，本地残片明确命名为 `.partial.tar.gz`，不作为成功交付文件。
 
 ## P2 运行与复核（lab158）
 
