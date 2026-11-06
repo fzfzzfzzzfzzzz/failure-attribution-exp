@@ -16,16 +16,19 @@ Qwen Agent / Step / Joint 为 47.83% / 27.17% / 26.63%；Kev 为 42.93% / 14.67%
 P2 在推理前已固定统一公开发送者规则，不再作新的后验身份修正。
 见 [P2 实际报告](reports/P2_QWEN_COMPARE.md) 与 [P2 对照案例](reports/P2_FAILURE_CASES.md)。
 
-## 正式 P3（lab158，进行中）
+## 正式 P3（lab157，续跑中）
 
 复审后1181条 × 学习率1e-5/2e-5 × seed42/43/44，各1epoch，单独从原始Kev初始化。
 仅用dev框架macro Joint的三seed均值选择学习率，再锁定该档全部3个最终checkpoint，
 自动评测Pro-test132、MacNet框架留出279和原版184，并补齐匹配的unmerged零样本对照。
 Prompt、候选与8192预算不变；测试标签不参与选择，P4/P5不启动。
-55项检查和1181条原生数据合同通过；本地、服务器协议哈希一致。首轮已实际开始，正式准确率尚未产生。
+首轮lr1e-5/seed42已在lab158实际完成1181条、148步；其后检测到他人GPU作业自动退出。
+2026-11-06 11:00（北京时间）已迁到lab157复用原checkpoint续跑，58项检查及1181条原生合同通过。
+36459项迁移哈希/链接校验通过；协议哈希不变。第一组dev已实际完成140/140合法输出、零重试，
+已进入lr1e-5/seed43真实训练；正式最终准确率尚未产生。
 只用GPU0，其他卡作业不动；监督器脱离SSH运行，异常/结束清理本实验进程。
 
-[训练前协议](reports/P3_FORMAL_PROTOCOL.md) · [启动快照与查看方法](reports/P3_FORMAL_STATUS.md)
+[训练前协议](reports/P3_FORMAL_PROTOCOL.md) · [启动快照与查看方法](reports/P3_FORMAL_STATUS.md) · [迁移与恢复记录](reports/P3_FORMAL_MIGRATION.md)
 
 ```bash
 cd /home/fangc/failure-attribution-p2-20261104
@@ -34,7 +37,8 @@ cd /home/fangc/failure-attribution-p2-20261104
 
 本地后台跟进器每5分钟读取状态，完成或出错后自动回传记录并进行只读验收，不占用GPU或重启模型。
 最新观测在 results/p3_formal_v1/remote_status.json；正式结果完成后生成 reports/P3_FORMAL.md、P3_FORMAL_FAILURE_CASES.md。
-权重保存在lab158，传回文件清单与SHA256；不能把尚未完成的正式训练标记为结果。
+本地跟进器使用 `scripts/p3f_watch.py --host lab157`。正式权重保存在lab157，原已完成checkpoint仍留在lab158；
+传回文件清单与SHA256，不能把尚未完成的正式训练标记为结果。
 
 ## P3 小规模试训（lab158，已完成）
 

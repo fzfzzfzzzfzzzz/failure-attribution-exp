@@ -1,6 +1,7 @@
 """Read live status or export stopped/completed runs, keeping weights on server."""
 import argparse
 import json
+import socket
 from pathlib import Path
 import subprocess
 import sys
@@ -32,7 +33,9 @@ def export():
             tag=run_tag(lr,seed);folder=checkpoint(tag)
             if not folder.exists():continue
             inventory[tag]=dict(remote_path=str(folder),files=[dict(name=p.name,bytes=p.stat().st_size,sha256=sha256_file(p)) for p in folder.iterdir() if p.is_file()])
-    write_json(OUT/'remote_checkpoint_inventory.json',dict(host='lab158',checkpoints=inventory,weights_exported_locally=False))
+    migration=OUT/'migration_lab157/recovery.json'
+    host=read_json(migration)['actual_host'] if migration.exists() else 'lab158'
+    write_json(OUT/'remote_checkpoint_inventory.json',dict(host=host,hostname=socket.gethostname(),checkpoints=inventory,weights_exported_locally=False))
     paths=[]
     for folder in [OUT,PUBLIC,PRIVATE]:paths.extend(p for p in folder.rglob('*') if p.is_file())
     paths+=[ROOT/'data/splits/p3_formal_v1_freeze.json',ROOT/'configs/p3_formal.yaml',ROOT/'reports/PROGRESS.md']

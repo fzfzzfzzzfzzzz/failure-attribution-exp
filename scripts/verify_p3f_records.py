@@ -22,7 +22,8 @@ def main():
     result=read_json(OUT/'final/metrics.json');selection=read_json(OUT/'selection.json');gate=read_json(OUT/'heldout_gate.json')
     assert gate['selection_sha256']==sha256_file(OUT/'selection.json') and result['protocol_hash']==digest(f)
     assert selection['selected_tags']==[run_tag(selection['selected_lr'],s) for s in [42,43,44]]
-    inventory=read_json(OUT/'remote_checkpoint_inventory.json')['checkpoints']
+    inventory_record=read_json(OUT/'remote_checkpoint_inventory.json')
+    inventory=inventory_record['checkpoints']
     for lr in f['config']['learning_rates']:
         for seed in f['config']['seeds']:
             tag=run_tag(lr,seed);trained=read_json(OUT/'training'/tag/'completed.json')
@@ -48,7 +49,7 @@ def main():
             assert statistics.mean(values[t][axis] for t in selection['selected_tags'])==expected['mean']
     assert attempted==2380 and not read_json(OUT/'resource_after_models.json')['own_live_children']
     print(json.dumps(dict(status='passed_read_only_formal_delivery_acceptance',files=len(manifest['files']),heldout_predictions=attempted,
-        training_runs=6,checkpoint_weights_on_lab158=True,formal_p3_completed=True)))
+        training_runs=6,checkpoint_weights_host=inventory_record['host'],formal_p3_completed=True)))
 
 
 if __name__=='__main__':main()
