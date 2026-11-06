@@ -1,6 +1,6 @@
 # Multi-Agent Failure Attribution：P0 / P1 / P2 / P3 pilot
 
-**已实际完成 P0、Kev-4B Zero-shot P1、Qwen3.5-4B 对照 P2 与 P3 小规模试训；正式 P3 多种子实验正在运行，P4/P5 未启动。**
+**已实际完成 P0、Kev-4B Zero-shot P1、Qwen3.5-4B 对照 P2 与 P3 小规模试训；正式 P3 因外部GPU占用检测退出，尚未完成，P4/P5 未启动。**
 在用户指定的 lab151，独立目录 /home/fangc/failure-attribution-exp-20261104，
 单张 RTX 3090 GPU 0 / BF16 / 单并发完成原版 Who&When 184 条及两组排列补充。
 服务已停止，GPU 已释放。父目录任务书与上游原始数据保持原样。
@@ -16,7 +16,12 @@ Qwen Agent / Step / Joint 为 47.83% / 27.17% / 26.63%；Kev 为 42.93% / 14.67%
 P2 在推理前已固定统一公开发送者规则，不再作新的后验身份修正。
 见 [P2 实际报告](reports/P2_QWEN_COMPARE.md) 与 [P2 对照案例](reports/P2_FAILURE_CASES.md)。
 
-## 正式 P3（lab157，续跑中）
+## 正式 P3（lab157，中断待恢复）
+
+2026-11-07核查：监督器于11月6日14:34（北京时间）在seed43训练期间因外部GPU占用退出，自身GPU进程已释放。
+seed43留下996/1181次forward记录，未保存中途权重/优化器状态，不能从该位置精确续训。
+已完成的seed42及140条dev保留；dev单种子Agent/Step/Joint为82.86%/81.43%/77.14%，不是正式独立测试结果。
+本次核查时lab157八张卡空闲；尚未重启作业或改动冻结方案。后文11月6日启动记录保留作历史。
 
 复审后1181条 × 学习率1e-5/2e-5 × seed42/43/44，各1epoch，单独从原始Kev初始化。
 仅用dev框架macro Joint的三seed均值选择学习率，再锁定该档全部3个最终checkpoint，

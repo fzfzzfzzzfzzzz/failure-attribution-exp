@@ -1,4 +1,49 @@
-# 正式 P3 启动快照（更新于2026-11-06）
+# 正式 P3 状态（更新于2026-11-07）
+
+当前为stopped_with_error，正式P3尚未完成。
+监督器于2026-11-06 14:34:52（北京时间）在train/lr1e-5_s43期间触发外部GPU占用保护并退出。
+gpu_after.json记录own_live_children=[]；本次实时核查lab157八张GPU无计算进程，未重启作业。
+
+已完成1/6组训练（lr1e-5/seed42）及该组140条dev，140合法、零重试。
+seed43中断于996/1181次forward，最后日志耗时12687.51秒，约3小时31分钟；目录只有training_config.json，
+没有可恢复的adapter、head或optimizer/scheduler/RNG状态。其余4组训练尚未开始。
+Pro-test132、MacNet279、原版184的本轮正式FT/匹配ZS测试均未开始；学习率未选择，heldout gate未打开。
+诊断归档已自动同步本地并验证1970个清单文件，验收状态为verified_diagnostics_not_completed。
+
+## 单种子dev中期观察（不用于变更本轮协议）
+
+|模型|N|Agent|Step|Joint|
+|---|---:|---:|---:|---:|
+|先前匹配ZS unmerged dev基线|140|60.00%|45.71%|37.14%|
+|128条pilot、lr2e-5/seed42|140|75.00%|67.14%|62.86%|
+|1181条正式训练、lr1e-5/seed42|140|82.86%|81.43%|77.14%|
+
+上述准确率使用同一冻结dev标签离线计算，未读取独立测试标签；不同训练规模及学习率的行不是单因素消融。
+当前全量单种子仍有32条Joint错误；框架macro Joint为69.38%。DyLAN为6/11，MetaGPT为5/8，样本数很小。
+完整中期指标与32个错误定位对照保存在results/p3_formal_v1/interim_analysis/lr1e-5_s42_dev.json。
+该记录不选择学习率、checkpoint或seed，也不标记正式实验完成。
+
+当前失败案例gaia_magentic-one_0004：Coder/s0002正确回答right，Orchestrator/s0003最终改成left；
+模型仍选Coder/s0002，标注为Orchestrator/s0003。模型仍会混淆正确中间步骤与后续改坏结果的步骤。
+
+## 后续改进建议（尚未实施）
+
+优先增加LoRA完整训练状态的周期快照，在optimizer step边界原子保存权重、优化器、调度器、RNG和数据位置，
+并先验证中断恢复与连续运行一致。当前原生LoRA路径不支持直接沿用full_ft的resume参数。
+本轮已冻结的模型源码、Prompt、候选和预算保持不变；恢复实施需单独记录版本，不能覆盖失败目录或混用协议。
+
+后续可分别验证框架损失加权和经人工核验的难负例排序损失。训练分布为Magentic648、Debate349、DyLAN130、MetaGPT54；
+在不改变候选和推理接口的前提下，研究减少框架偏重、提高关键步骤相对易混淆候选的分数。
+排序训练的通用依据见[RankNet论文](https://www.microsoft.com/en-us/research/publication/learning-to-rank-using-gradient-descent/)，
+但其在本任务的收益尚未验证，负例只来自允许的训练数据，不把所有未标注步骤直接视为已核验负例。
+
+训练日志显示causal-conv和gated-delta均走慢速PyTorch回退。
+[NVIDIA说明](https://docs.nvidia.com/nemo/rl/nightly/guides/models/qwen/qwen3-5.html#flash-linear-attention-performance)
+说明Qwen3.5相关FLA/causal-conv优化路径；本机兼容性、梯度一致性和实际提速必须在独立环境验证，不替换当前冻结运行时。
+[LoRA+论文](https://arxiv.org/abs/2402.12354)的A/B分组学习率可作为后续小型消融，不能假定必然优于当前LoRA。
+以上建议未启动新训练，P4/P5未启动。
+
+## lab157启动快照（2026-11-06，历史记录）
 
 2026-11-06 11:00:04（北京时间）已在lab157 GPU0实际续跑，监督器PID3901811。
 复用lab158已完整训练的lr1e-5/seed42最终checkpoint，未重训、未覆盖原权重。
