@@ -1,7 +1,9 @@
 # 正式 P3 完整断点恢复
 
 2026-11-07 用户授权：补完整断点恢复，先验证连续训练和续训一致，再在lab157恢复正式P3。
-本文件当前记录恢复方案与验证准备；通过结果和正式启动必须由真实运行记录确认，不能据本文认定完成。
+数值验证已实际通过；2026-11-07 14:45:06（北京时间）已在lab157 GPU0重启正式P3，监督器PID3301333。
+seed42原权重与dev直接复用，seed43旧失败记录已归档，新的seed43从固定原始Kev初始化开始真实训练。
+正式P3多种子训练及独立测试尚未全部完成。
 
 ## 原协议与代码边界
 
@@ -49,7 +51,10 @@ epoch/下一条数据位置、累计统计和已提交损失日志前缀。
 
 lab157已实际通过64项自动检查，包括状态写入中断、重命名后指针提交前中断、损坏拒绝、状态恢复、
 未提交日志归档回滚、源补丁边界和仅限诊断的确定性上下文退出恢复。
-本轮GPU数值验证的真实结果尚待写入validation/result.json，通过前禁止启动正式恢复。
+本轮GPU数值验证于2026-11-07 14:43:40（北京时间）实际通过，结果为passed_bitwise_native_resume_equivalence。
+连续快照组和两次跨进程恢复组各与未修改native连续组比较：每组2004个张量、101334020个元素，零不相等项；
+模型参数、buffer、AdamW、scheduler、RNG及17条loss/样本/候选顺序均逐位或逐字段相同。
+这是一项受控诊断验证，不是默认非确定性CUDA路径跨进程逐位复现的承诺；正式训练和服务仍保持原运行设置。
 
 初版验证在源码审查发现未发布同名文件的重写边界后，被主动停止，没有通过整体验收。
 其源码注册、已运行的验证、数值状态和停止原因完整保存在recovery_v1/attempt00_before_orphan_fix，
@@ -70,7 +75,8 @@ PyTorch2.6未声明CUDA浮点cumsum有确定性实现，诊断上下文对它保
 
 ## 正式恢复与资源
 
-验证通过后，再将seed43原996条forward的失败日志和仅有training_config.json的目录整体归档并记录文件SHA256。
+验证通过后，已将seed43原996条forward的失败日志和仅有training_config.json的目录整体归档并记录文件SHA256，
+位置为results/p3_formal_v1/recovery_v1/failed_seed43_20261106/。
 原失败目录不覆盖；新的seed43仍从固定原始Kev初始化重跑，不能假称旧seed43已有可续训状态。
 seed42已完成的adapter/head及140条dev保留，按SHA256校验复用，不重训、不重评。
 其余4组尚未开始的训练仍各自从原始Kev初始化，原共6组方案不变。
@@ -87,4 +93,14 @@ cd /home/fangc/failure-attribution-p2-20261104
 .venv-p2/bin/python scripts/p3r_run.py --launch --resume
 ```
 
+启动前复查八张卡均无计算进程，GPU0空闲24124MiB、利用率0%，8012端口空闲；原监督器仍连续两次确认空闲后才加载。
+控制器实际跳过seed42训练与140条dev，目前为train/lr1e-5_s43，原始初始化日志已核对。
+本地旧seed43日志另行留档，后台只读跟进器已重新指向lab157。
+
+正式任务已于14:46:31（北京时间）实际提交第1优化步快照：8条逻辑microbatch，下一位置8，计划148步。
+文件406029430字节，SHA256为`2b2fdb2c8f0c97ffb3092488e82d31873517f815adb7f1f4b057141ac298ac42`。
+独立CPU检查确认含500个可训练参数张量、2个buffer、2组AdamW参数和500份完整moment状态，
+以及CPU/CUDA/Python/NumPy RNG、1181条完整数据顺序和scheduler。正式deterministic标志为False，保持原设置。
+新seed43前8条loss与已归档的旧native seed43逐位相同，确认原始初始化与前向输入/随机流未变。
+检查结果保存在recovery_v1/actual_formal_checkpoint_inspection.json；大体积状态留在lab157，不假称已下载本地。
 正式P3是否完成仍以results/p3_formal_v1/status.json、完整训练与实际预测记录为准。
