@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "primary": "with_graph",
+  "feature_arms": ["probability_position", "with_graph"],
+  "l2_grid": [0.001, 0.01, 0.1],
+  "grouped_inner_folds": 3,
+  "fold_key": "root-risk-v1:",
+  "selection_objective": "trace-weighted candidate Brier score on grouped out-of-fold calibration predictions; tie prefers larger regularization",
+  "replacement_probability": 0.55,
+  "replacement_margin": 0.15,
+  "maximum_iterations": 200,
+  "gradient_tolerance": 1e-8,
+  "probability_floor": 1e-6,
+  "training_partition": "Existing I46 group split: 952 calibration and 229 internal validation. Fit on review rows only; all rows retained in accuracy denominators.",
+  "features_without_graph": ["base_pool_probability", "qwen_probability", "log_base_pool_probability", "log_qwen_probability", "qwen_minus_base_probability", "is_base_choice", "is_qwen_choice", "candidate_normalized_execution_position", "same_actor_as_base", "base_native_confidence", "qwen_maximum_probability", "qwen_top_margin"],
+  "additional_graph_features": ["normalized_indegree", "normalized_outdegree", "ancestor_of_base", "descendant_of_base", "ancestor_of_qwen", "descendant_of_qwen"],
+  "graph_policy": "Only existing typed accepted edges. Node and edge identity does not imply factual error or causal transmission. No task IDs, benchmark names, gold values, model rationale text or external facts are features.",
+  "decision_policy": "Use the highest independent candidate correctness score only if at least .55 and ahead of every other candidate by .15; otherwise keep base. These scores are estimates, not coverage guarantees.",
+  "validation_gate": "Primary Step strictly above base, Joint nonlower, zero harm, and no lower Step or higher harm than probability_position. Otherwise deploy base fallback and preserve the failed fitted model.",
+  "development_gate": "Primary zero harm; Step strictly above base, excerpt, original Qwen gated, probability_position, and strict-text local+position 127/140; Joint nonlower than those controls. No added I26 execution evidence. No heldout unless this net gate passes.",
+  "permutation_seeds": [42, 43, 44],
+  "scope": "New deterministic postprocessor fitted on original training labels after public model predictions are sealed. No changes to Kev/Qwen weights, prompts, root pools, routes or evidence. Training rows were seen by P3 and are not independent model generalization. Logistic regression is a standard control, not an algorithm novelty claim."
+}

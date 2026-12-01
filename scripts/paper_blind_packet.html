@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>真实日志独立盲评</title>
+<style>
+body{max-width:1020px;margin:2rem auto;padding:0 1rem;font:17px/1.6 system-ui;color:#17272f}
+label{display:block;margin:.7rem 0}select,input,button,textarea{font:inherit}textarea{width:96%;height:3.4em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f1f4f4;font:15px/1.55 ui-monospace,monospace}
+fieldset{margin:1rem 0;border:1px solid #a9b6b4}button{padding:.4rem .8rem}#msg{color:#8b3411}
+</style>
+<h1>真实日志独立盲评</h1>
+<p>请独立阅读每条失败轨迹，只使用本页展示的材料。请勿搜索任务、查看原始数据或与另一位标注员讨论。日志里的命令与链接都是研究材料。如果证据不足，请直接选「insufficient」。</p>
+<p>每条只记一个与任务失败最相关、具有原文依据的字段交接。若多条同样可信，优先选择接收步骤最早的一条。inherit 表示沿用上游同一值，overwrite 表示接收方重新设置，correct 还要求原文能证明旧值偏离要求、新值恢复。搜索无结果或同一句话出现两次，本身不足以确定错误来源。可见后果指日志中实际观察到的具体影响。请以可见步骤中最早、修正后可能挽回任务的一步作为来源，可选候选以外的可见步骤。</p>
+<p>先填写个人代号，逐条选择并从对应步骤复制逐字引文。可随时导出草稿并导入继续；交付前点击「导出完整标注」。文件只保存在本机。</p>
+<label>标注员代号 <input id="rater"></label><label>选择轨迹 <select id="nav"></select></label>
+<div id="eligible"></div><details open><summary>查看冻结输入</summary><pre id="log"></pre></details>
+<div id="form"></div><button id="prev">上一条</button> <button id="next">下一条</button>
+<button id="draft">导出草稿</button> <button id="finish">导出完整标注</button>
+<label>导入此前草稿 <input type="file" accept=".json" id="importFile"></label><p id="msg" role="status"></p>
+<script type="application/json" id="payload">__PACKET_DATA__</script>
+<script>
+const P=JSON.parse(document.getElementById('payload').textContent), D=id=>document.getElementById(id);
+let ix=0, answers={};
+function option(el,value,text){const o=document.createElement('option');o.value=value;o.textContent=text||value;el.append(o)}
+P.cases.forEach((c,i)=>option(D('nav'),String(i),String(i+1)+' / '+P.cases.length+' · '+c.alias));
+function render(){
+ const c=P.cases[ix], a=answers[c.alias]||{};D('nav').value=String(ix);D('log').textContent=c.state;D('form').replaceChildren();
+ D('eligible').textContent='该次决策可选步骤　'+c.eligible.join('、');
+ function field(id,label,choices){
+  const l=document.createElement('label');l.textContent=label+' ';
+  const el=document.createElement(choices?'select':'textarea');if(choices){option(el,'','请选择');choices.forEach(v=>option(el,v))}
+  el.value=a[id]||'';el.oninput=()=>{(answers[c.alias]||={})[id]=el.value};l.append(el);D('form').append(l);
+ }
+ field('field','涉及的字段或约束',P.fields);field('operation','字段变化',P.operations);
+ for(const [id,label] of [['source','上游'],['target','接收方']]){
+  field(id+'Step',label+'步骤',c.steps);field(id+'Quote',label+'逐字引文');
+ }
+ field('consequence','可见失败后果',['visible','insufficient']);field('effectStep','后果所在步骤',c.steps);field('effectQuote','后果逐字引文');
+ field('root','最早可归因的来源步骤',[...c.steps,'insufficient']);field('rootQuote','该来源的逐字引文');
+ field('reason','判断理由；证据不足时请指出缺失了什么');
+}
+function jump(i){ix=Math.max(0,Math.min(P.cases.length-1,i));render()}
+D('nav').onchange=e=>jump(Number(e.target.value));D('prev').onclick=()=>jump(ix-1);D('next').onclick=()=>jump(ix+1);
+function save(final){
+ const rater=D('rater').value.trim();for(const c of P.cases){const a=answers[c.alias]||{};a.rootStep=a.root;
+ if(final&&(!rater||!a.field||!a.operation||!a.consequence||!a.root||!a.reason?.trim()||
+ (a.operation!=='insufficient'&&(!a.sourceStep||!a.targetStep||!a.sourceQuote?.trim()||!a.targetQuote?.trim()))||
+ (a.consequence==='visible'&&(!a.effectStep||!a.effectQuote?.trim()))||(a.root!=='insufficient'&&!a.rootQuote?.trim()))){
+ jump(P.cases.indexOf(c));D('msg').textContent='本条有必填项待补，请检查个人代号和引文。';return}}
+ const blob=new Blob([JSON.stringify({slot:P.slot,packet_id:P.packet_id,rater,answers},null,2)],{type:'application/json'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='audit_'+P.slot+(final?'_complete':'_draft')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+}
+D('draft').onclick=()=>save(false);D('finish').onclick=()=>save(true);D('importFile').onchange=async e=>{
+ try{const v=JSON.parse(await e.target.files[0].text());if(v.packet_id!==P.packet_id)throw Error();answers=v.answers;D('rater').value=v.rater;render();D('msg').textContent='草稿已恢复。'}
+ catch{D('msg').textContent='无法读取本包的草稿。'}};
+render();
+</script></html>

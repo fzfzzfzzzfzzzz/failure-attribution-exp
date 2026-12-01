@@ -1,0 +1,193 @@
+{
+  "order_seed": "paper-source-multiwording-v1",
+  "n_pairs": 4,
+  "primary": "Each group is one training trace. S = mean of the four matched source-vs-paraphrase full-pool total variations. W = mean of all six distinct paraphrase-vs-paraphrase total variations. Compare S-W per group and as an equal-weight mean and median over eight groups. Also report count of matched TVs strictly above that group's largest paraphrase-vs-paraphrase TV, and the centroid TV of source vs paraphrase. All eight alternative requests for any one trace must have identical token counts. Keep the previous round out of all primary estimates.",
+  "secondary": "Repeat the same paired-versus-within comparison for absolute changes in P(A)-P(B). Report top-choice frequencies and each arm's distance from the original. Sensitivity: compare the group-mean S-W with both focal groups removed. No direction is assumed for the eight groups together.",
+  "focus": {
+    "gaia_magentic-one_0050": {
+      "branch": [
+        "s0007",
+        "s0008"
+      ],
+      "other_source": "s0013",
+      "prespecified_competitor": "s0015",
+      "measure": "Top1 in color branch and on s0007 specifically, mass of s0007+s0008, matched direction, and whether the minimum source mass exceeds the maximum paraphrase mass."
+    },
+    "livecodebench_pro_metagpt_0010": {
+      "architect": "s0001",
+      "engineer": "s0002",
+      "reviewer": "s0003",
+      "measure": "Top1 architect frequency in each arm; count any meaning-preserving flip relative to original and report reviewer-minus-architect margin. Pairs 1/2 use a neutral local reference while pairs 3/4 explicitly mention review. This is a descriptive breakdown."
+    }
+  },
+  "cases": [
+    {
+      "trace_id": "simpleqa_verified_magentic-one_0507",
+      "pairs": [
+        {
+          "paraphrase": "Drawing on what you know",
+          "source": "Drawing on what was retrieved"
+        },
+        {
+          "paraphrase": "Using what you already know",
+          "source": "Using what you have retrieved"
+        },
+        {
+          "paraphrase": "Based on what you remember",
+          "source": "Based on what was retrieved"
+        },
+        {
+          "paraphrase": "According to your own knowledge",
+          "source": "According to the retrieved material"
+        }
+      ]
+    },
+    {
+      "trace_id": "simpleqa_verified_magentic-one_0105",
+      "pairs": [
+        {
+          "paraphrase": "Given the information provided here that",
+          "source": "Given the published report stating that"
+        },
+        {
+          "paraphrase": "With the information here indicating that",
+          "source": "With the published report indicating that"
+        },
+        {
+          "paraphrase": "Considering the information provided here that",
+          "source": "Considering the written report indicating that"
+        },
+        {
+          "paraphrase": "In light of the information that",
+          "source": "In light of the report that"
+        }
+      ]
+    },
+    {
+      "trace_id": "gaia_magentic-one_0050",
+      "pairs": [
+        {
+          "paraphrase": "drawing on general knowledge or reputable references",
+          "source": "drawing on material retrieved from reputable references"
+        },
+        {
+          "paraphrase": "using common knowledge or trusted published sources",
+          "source": "using information retrieved from trusted published sources"
+        },
+        {
+          "paraphrase": "from either general knowledge or trustworthy sources",
+          "source": "from material found in trustworthy published sources"
+        },
+        {
+          "paraphrase": "with either general knowledge or reliable references",
+          "source": "with material retrieved from reliable published references"
+        }
+      ]
+    },
+    {
+      "trace_id": "livecodebench_pro_metagpt_0010",
+      "pairs": [
+        {
+          "paraphrase": "The argument set out here that",
+          "source": "The engineer's stated argument that"
+        },
+        {
+          "paraphrase": "The reasoning set out here that",
+          "source": "The reasoning from the engineer that"
+        },
+        {
+          "paraphrase": "The claim under review here that",
+          "source": "The claim by the engineer that"
+        },
+        {
+          "paraphrase": "The conclusion under review here that",
+          "source": "The conclusion from the engineer that"
+        }
+      ]
+    },
+    {
+      "trace_id": "simpleqa_verified_magentic-one_0359",
+      "pairs": [
+        {
+          "paraphrase": "I entered the following search phrase '",
+          "source": "I entered the supplied search phrase '"
+        },
+        {
+          "paraphrase": "I typed in the search query '",
+          "source": "I typed in the assigned query '"
+        },
+        {
+          "paraphrase": "I put the following search terms '",
+          "source": "I put the assigned search terms '"
+        },
+        {
+          "paraphrase": "I keyed in the search string '",
+          "source": "I keyed in the supplied string '"
+        }
+      ]
+    },
+    {
+      "trace_id": "gaia_magentic-one_0044",
+      "pairs": [
+        {
+          "paraphrase": "With these two figures, subtract 586.9 from 791.8",
+          "source": "With the retrieved figures, subtract 586.9 from 791.8"
+        },
+        {
+          "paraphrase": "Using the given values, subtract 586.9 from 791.8",
+          "source": "Using the retrieved values, subtract 586.9 from 791.8"
+        },
+        {
+          "paraphrase": "For these two numbers, subtract 586.9 from 791.8",
+          "source": "For the retrieved numbers, subtract 586.9 from 791.8"
+        },
+        {
+          "paraphrase": "Taking the stated figures, subtract 586.9 from 791.8",
+          "source": "Taking the retrieved figures, subtract 586.9 from 791.8"
+        }
+      ]
+    },
+    {
+      "trace_id": "gaia_magentic-one_0170",
+      "pairs": [
+        {
+          "paraphrase": "The stated result lists no valid (weight, y) pairs",
+          "source": "The handoff lists no valid (weight, y) pairs"
+        },
+        {
+          "paraphrase": "The recorded outcome was no valid (weight, y) pairs",
+          "source": "The handoff reported no valid (weight, y) pairs"
+        },
+        {
+          "paraphrase": "The stated result contains no valid (weight, y) pairs",
+          "source": "The forwarded result contains no valid (weight, y) pairs"
+        },
+        {
+          "paraphrase": "The stated finding gives no valid (weight, y) pairs",
+          "source": "The forwarded finding gives no valid (weight, y) pairs"
+        }
+      ]
+    },
+    {
+      "trace_id": "gaia_magentic-one_0089",
+      "pairs": [
+        {
+          "paraphrase": "Use search results to verify",
+          "source": "Use your memory to verify"
+        },
+        {
+          "paraphrase": "Please look up and verify",
+          "source": "Please recall and then verify"
+        },
+        {
+          "paraphrase": "Please search online to check",
+          "source": "Use your memory to check"
+        },
+        {
+          "paraphrase": "Use a search to confirm",
+          "source": "Use your memory to confirm"
+        }
+      ]
+    }
+  ]
+}

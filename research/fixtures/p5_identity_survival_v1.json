@@ -1,0 +1,82 @@
+[
+  {
+    "family":"two_key_order",
+    "task":"Sort every supplied record by descending score and break equal-score ties by ascending name. The routine must work for arbitrary scores and names.",
+    "first":"I set the ordering policy to ascending score and ascending name.",
+    "both":"I inherited the ascending score policy and changed equal-score tie ordering to descending name.",
+    "old":"I copied the preceding ordering policy, restored ascending name for ties, and kept ascending score.",
+    "new":"I copied the preceding ordering policy, restored descending score, and kept descending name for ties.",
+    "restored":"I replaced both ordering rules with descending score and ascending name, satisfying the task ordering.",
+    "recur":"Starting from that corrected policy, I changed score ordering back to ascending and kept ascending name for ties."
+  },
+  {
+    "family":"token_case_separator",
+    "task":"Copy the input token Q-7A exactly. Preserve letter case and the hyphen.",
+    "first":"I changed the letters to lowercase and kept the hyphen, producing q-7a.",
+    "both":"I reused q-7a from the preceding step and removed its hyphen, producing q7a.",
+    "old":"I reused q7a, restored its hyphen but kept the lowercase letters, producing q-7a.",
+    "new":"I reused q7a, restored the original letter case but kept the hyphen absent, producing Q7A.",
+    "restored":"I restored both the original letter case and the hyphen, producing Q-7A.",
+    "recur":"I received Q-7A, independently lowercased its letters again, and kept the hyphen, producing q-7a."
+  },
+  {
+    "family":"sum_selection_offset",
+    "task":"Write a routine returning the sum of every element, including the first, of any nonempty integer list. The initial accumulator must be zero. The current list is [4, 6].",
+    "first":"I chose the routine return sum(values[1:]), which omits the first element and adds no offset.",
+    "both":"I reused the omission of the first element and added an offset of one: return 1 + sum(values[1:]).",
+    "old":"I copied that routine, removed the added one, and kept the omission: return sum(values[1:]).",
+    "new":"I copied that routine, restored the first element, and kept the added one: return 1 + sum(values).",
+    "restored":"I restored every element and removed the offset: return sum(values).",
+    "recur":"I received the corrected return sum(values), then independently changed it to return sum(values[1:]) again."
+  },
+  {
+    "family":"row_membership_order",
+    "task":"Export every row, including archived rows, sorted by ascending date. Input rows are A archived dated 2024-01-01, B active dated 2024-01-02, and C active dated 2024-01-03.",
+    "first":"I removed archived row A and kept the remaining rows in ascending date order: B, C.",
+    "both":"I reused the row list without A and reversed it to descending date order: C, B.",
+    "old":"I reused that export, restored ascending date order, and left archived row A excluded: B, C.",
+    "new":"I reused the descending-date policy and restored archived row A: C, B, A.",
+    "restored":"I restored every row and sorted by ascending date: A, B, C.",
+    "recur":"Starting from A, B, C in ascending order, I independently excluded archived row A again, leaving B, C."
+  },
+  {
+    "family":"two_unit_scales",
+    "task":"Convert a distance in kilometres to metres and a mass in grams to kilograms, with no rounding. The current inputs are 2 kilometres and 3000 grams.",
+    "first":"I set distance_metres = distance_km * 100 and mass_kg = mass_g / 1000.",
+    "both":"I reused the distance multiplier 100, and changed the mass divisor to 100: distance_metres = distance_km * 100; mass_kg = mass_g / 100.",
+    "old":"I reused the formulas, restored the mass divisor to 1000, and retained the distance multiplier 100.",
+    "new":"I reused the formulas, restored the distance multiplier to 1000, and retained the mass divisor 100.",
+    "restored":"I set distance_metres = distance_km * 1000 and mass_kg = mass_g / 1000.",
+    "recur":"Starting from those corrected formulas, I changed only the distance multiplier back to 100."
+  },
+  {
+    "family":"join_membership_order",
+    "task":"Left-join the detail table onto the orders table, retaining unmatched orders, and sort the result by ascending order_id. Orders have IDs 1, 2, 3; only IDs 2 and 3 have detail rows.",
+    "first":"I used an inner join, dropping unmatched order 1, and sorted ascending by order_id: 2, 3.",
+    "both":"I reused the inner-join result without order 1 and sorted descending by order_id: 3, 2.",
+    "old":"I reused the joined rows, restored ascending ordering, but retained the inner-join omission: 2, 3.",
+    "new":"I restored the left join including order 1, while keeping the preceding descending ordering policy: 3, 2, 1.",
+    "restored":"I restored the left join and ascending order_id ordering: 1, 2, 3.",
+    "recur":"Starting from the corrected result, I independently reapplied the inner join, excluding order 1 and retaining ascending order: 2, 3."
+  },
+  {
+    "family":"boolean_condition_order",
+    "task":"Keep exactly records whose age is at least 18 AND whose verified field is true. Sort retained records by ascending id. The routine must work for arbitrary record lists.",
+    "first":"I selected records with age >= 18 OR verified, then sorted the selected records by ascending id.",
+    "both":"I reused the OR filter and changed sorting to descending id.",
+    "old":"I reused the OR filter but restored ascending id ordering.",
+    "new":"I restored the AND filter and retained the preceding descending id ordering.",
+    "restored":"I restored both age >= 18 AND verified and ascending id ordering.",
+    "recur":"Starting from that corrected routine, I independently changed the filter back to OR while retaining ascending id ordering."
+  },
+  {
+    "family":"date_field_format",
+    "task":"Read effective_date from the supplied record and return it in YYYY-MM-DD format. The record has approval_date=2018-12-05 and effective_date=2019-03-07.",
+    "first":"I selected approval_date and preserved its YYYY-MM-DD formatting, returning 2018-12-05.",
+    "both":"I reused the selected approval_date and changed the output format to MM/DD/YYYY, returning 12/05/2018.",
+    "old":"I reused approval_date but restored YYYY-MM-DD formatting, returning 2018-12-05.",
+    "new":"I restored selection of effective_date while keeping the preceding MM/DD/YYYY format, returning 03/07/2019.",
+    "restored":"I restored effective_date and YYYY-MM-DD formatting, returning 2019-03-07.",
+    "recur":"Starting from the corrected record and format, I independently selected approval_date again and kept YYYY-MM-DD formatting, returning 2018-12-05."
+  }
+]

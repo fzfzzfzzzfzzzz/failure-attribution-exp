@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/ding-xiaolu/ThinkJev",
+  "commit": "e91fc483998490a15c02cd9900d8e55d4acf84c5",
+  "semif_upstream_commit": "1f2dea3e25379f9dfc98cb83c324f00ab5deda37",
+  "vendored_file": "scripts/p5_semif_vendor.py",
+  "sha256": "d0dd8859ec7eec22d2f7fb54f84c39edffad96341f47f24c6709da3732d3743f",
+  "license": "MIT",
+  "scope": "Public option-readout controls only; no bundled calibration parameters or benchmark labels used."
+}

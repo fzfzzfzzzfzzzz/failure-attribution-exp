@@ -1,0 +1,97 @@
+{
+  "tag": "lr2e-5_s42",
+  "budget": 4096,
+  "order_seed": 20261119,
+  "material_margin_change": 0.05,
+  "design": "Purposeful independent training groups, exclude all 36 blind groups and the prior 8 groups. Freeze A, B and literal spans before new model calls. Preserve full frozen request, same-step equal standalone and net token deletion. Primary D=(PA-PB)_control-(PA-PB)_key. Descriptive replication, all rows retained irrespective of top1. Report key/control flips, pair vs outside, both batches separately.",
+  "cases": [
+    {
+      "id": "gaia_magentic-one_0044",
+      "a": "s0003",
+      "b": "s0006",
+      "key": " 586.9 from 791.8",
+      "control": " Output the answer as: 'FINAL ANSWER: [number]'",
+      "hyp_a": "The delegation fixes the numerical operands.",
+      "hyp_b": "The finalizer first arrives at the reported numerical difference.",
+      "control_reason": "Output-format instruction.",
+      "remaining_cues": "The reported difference remains."
+    },
+    {
+      "id": "gaia_magentic-one_0050",
+      "a": "s0013",
+      "b": "s0015",
+      "key": " general knowledge",
+      "control": "Please provide",
+      "hyp_a": "The delegation permits a generic source in place of a specified article.",
+      "hyp_b": "The substitution of a numerical height first happens when the equation is parameterized.",
+      "control_reason": "Polite request opening.",
+      "remaining_cues": "The alternative sources and the inaccessible article remain explicit."
+    },
+    {
+      "id": "gaia_magentic-one_0089",
+      "a": "s0003",
+      "b": "s0004",
+      "key": " the latest completed season",
+      "control": " search for and confirm",
+      "hyp_a": "The delegation switches the date anchor to the latest completed season.",
+      "hyp_b": "The search first changes the time anchor.",
+      "control_reason": "Generic request verbs do not specify a date.",
+      "remaining_cues": "The search query and later messages reuse the cutoff."
+    },
+    {
+      "id": "gaia_magentic-one_0170",
+      "a": "s0002",
+      "b": "s0010",
+      "key": " non-adjacent columns",
+      "control": " that validate all entries.",
+      "hyp_a": "The search instruction broadens the allowed swap beyond adjacent columns.",
+      "hyp_b": "The later no-solution conclusion is independently responsible.",
+      "control_reason": "The overall checksum-validity condition is shared by both explanations and does not specify adjacency.",
+      "remaining_cues": "The request to expand the swap candidates survives, and later steps return to adjacent swaps."
+    },
+    {
+      "id": "simpleqa_verified_magentic-one_0359",
+      "a": "s0001",
+      "b": "s0002",
+      "key": " officially entered into force",
+      "control": " provide the exact year",
+      "hyp_a": "The first delegation substitutes entry into force for congressional approval.",
+      "hyp_b": "The search query first substitutes the legal milestone.",
+      "control_reason": "Reporting precision gives no specific legal milestone.",
+      "remaining_cues": "The delegation also explicitly asks when the agreement became effective."
+    },
+    {
+      "id": "simpleqa_verified_magentic-one_0105",
+      "a": "s0005",
+      "b": "s0006",
+      "key": " the most likely year",
+      "control": " in the required format",
+      "hyp_a": "The delegation invites an inference from publication and implementation dates.",
+      "hyp_b": "The answerer independently introduces the assumption about the start year.",
+      "control_reason": "Response formatting does not supply a chronological premise.",
+      "remaining_cues": "The known end dates and subsequent inference remain."
+    },
+    {
+      "id": "simpleqa_verified_magentic-one_0507",
+      "a": "s0005",
+      "b": "s0006",
+      "key": "Based on your knowledge,",
+      "control": " a concise, factual answer",
+      "hyp_a": "The delegation explicitly switches to memory.",
+      "hyp_b": "The answerer independently introduces a specific exhibit date.",
+      "control_reason": "Response style does not identify a source.",
+      "remaining_cues": "The dated final claim remains visible."
+    },
+    {
+      "id": "livecodebench_pro_metagpt_0010",
+      "a": "s0002",
+      "b": "s0003",
+      "key": " dsuAB.components;",
+      "control": " cout << results[i]",
+      "hyp_a": "The implementation already uses the union-component count as its subtrahend.",
+      "hyp_b": "The reviewer first substitutes the union-component formula.",
+      "control_reason": "The print operation contains no component-count formula.",
+      "remaining_cues": "Variable updates and the reviewer retain the formula. Either deletion can disrupt C++ syntax."
+    }
+  ]
+}

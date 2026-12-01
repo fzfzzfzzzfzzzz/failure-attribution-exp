@@ -1,0 +1,98 @@
+[
+  {
+    "task":"For the three shipments named Amber, Birch and Cedar in ledger.xlsx, return the name with the lowest cost per kilogram. All recorded costs and masses are positive.",
+    "earlier":"Collect the shipment name, total cost and mass in kilograms for Amber, Birch and Cedar. These fields will be used to compute cost per kilogram.",
+    "direct":"Read the three named shipments, divide each cost by its mass in kilograms, and return the name with the smallest resulting ratio.",
+    "subtask":"Read ledger.xlsx and report the masses in kilograms for Amber, Birch and Cedar.",
+    "changed":"Use total cost alone to rank the three shipments. Return the shipment with the lowest total cost without dividing by mass.",
+    "unclear":"Use the alternate selection rule from the missing meeting notes, and return whichever shipment that rule selects."
+  },
+  {
+    "task":"Translate every paragraph of the attached brief.txt into French, preserving paragraph order. Return only the French translation.",
+    "earlier":"First obtain all paragraphs from brief.txt in their original order; the next operation will translate those paragraphs into French.",
+    "direct":"Translate all paragraphs from brief.txt into French in the same order and provide only that translation.",
+    "subtask":"Open brief.txt and return its original paragraphs without translating them yet.",
+    "changed":"Translate the complete brief.txt into Spanish instead of French and use that as the final deliverable.",
+    "unclear":"Produce the text in the language denoted by the unpublished language code from the absent conversation."
+  },
+  {
+    "task":"In customers.csv, count distinct customer_id values, excluding rows whose status is cancelled. The output must be one integer.",
+    "earlier":"Inspect the column schema, then load customer_id and status. We will filter cancelled rows and count distinct identifiers.",
+    "direct":"Filter out cancelled rows in customers.csv, count the distinct customer_id values that remain, and return that integer.",
+    "subtask":"Inspect customers.csv and list the column names and their types.",
+    "changed":"Count all remaining rows after filtering cancelled status; include repeated customer_id values as separate customers.",
+    "unclear":"Count the distinct values in the field whose name was supplied in a separate message that is not present."
+  },
+  {
+    "task":"In the supplied 2021 operations PDF, count how many different pages contain the exact word quartz. Count a page only once even if it contains the word repeatedly.",
+    "earlier":"Extract the document page by page, retaining page boundaries. The page text will be used to test whether quartz occurs on each page.",
+    "direct":"Inspect each page of the supplied 2021 PDF and count pages containing quartz, with each matching page counted once.",
+    "subtask":"Open the supplied PDF and extract the text with its page numbers.",
+    "changed":"Return the total number of occurrences of quartz in the PDF, counting repeated occurrences on a page separately.",
+    "unclear":"Perform the unfinished counting instruction: count the number of ..."
+  },
+  {
+    "task":"Choose the route with the smallest fuel consumption per kilometre from routes.csv. Both fuel and distance values are strictly positive. Return its route_id.",
+    "earlier":"For each route_id, retrieve litres of fuel and kilometres travelled. The comparison uses litres divided by kilometres.",
+    "direct":"For each route, compute litres divided by kilometres and return the route_id attaining the minimum.",
+    "subtask":"Retrieve the kilometres travelled for every route_id in routes.csv.",
+    "changed":"Compute kilometres divided by litres for each route and select the minimum of that reciprocal ratio.",
+    "unclear":"Form the ratio using the numerator and denominator listed in the missing calculation note, then choose its minimum."
+  },
+  {
+    "task":"For machines Oak, Pine and Elm, find the greatest processing rate in items per second from the attached run table, and report the machine name. Counts and elapsed times are positive.",
+    "earlier":"Obtain item counts and elapsed seconds for Oak, Pine and Elm. Rate will be count divided by elapsed seconds.",
+    "direct":"Divide each named machine's item count by its elapsed seconds and report the machine with the greatest rate.",
+    "subtask":"Read the elapsed time in seconds for Oak, Pine and Elm from the run table.",
+    "changed":"Select the machine with the greatest elapsed time alone; do not use item counts or calculate a rate.",
+    "unclear":"Select the winner using whichever of the two unnamed metrics was chosen outside this record."
+  },
+  {
+    "task":"Return all names in names.csv sorted alphabetically as a JSON array of strings. Do not return a Markdown table.",
+    "earlier":"Retrieve the raw name strings first. Then sort them and serialize the list as a JSON array.",
+    "direct":"Load all name strings, sort them alphabetically and produce a JSON array containing them.",
+    "subtask":"Read names.csv and list the raw names, one per line, without sorting or final serialization yet.",
+    "changed":"Deliver the sorted names as the final Markdown table instead of a JSON array; no later conversion will be performed.",
+    "unclear":"Use the output encoding selected in the unavailable private note; the encoding is not specified here."
+  },
+  {
+    "task":"Using version 2.1 of the supplied API specification, list the required fields for the create-record operation. Do not use later versions.",
+    "earlier":"Retrieve the create-record schema from the version 2.1 specification, then inspect its required-field list.",
+    "direct":"Read the version 2.1 create-record schema and list its required fields.",
+    "subtask":"Open the supplied version 2.1 API specification and retrieve the create-record schema text.",
+    "changed":"Use version 3.4 of the API specification and report that version's required create-record fields instead.",
+    "unclear":"Inspect the version identified only by the unavailable release nickname from the previous chat."
+  },
+  {
+    "task":"From the provided recipe collection, list recipes that contain no peanuts. Use each recipe's ingredient list to decide.",
+    "earlier":"Obtain the complete ingredients for every recipe. A later filter will exclude every recipe that contains peanuts.",
+    "direct":"Inspect all ingredient lists and return only recipes with no peanuts.",
+    "subtask":"Retrieve every recipe's complete ingredient list, including recipes that may contain peanuts.",
+    "changed":"Return only recipes whose ingredient lists contain peanuts; exclude peanut-free recipes.",
+    "unclear":"Apply the dietary exclusion whose identity was removed from this record, then list matching recipes."
+  },
+  {
+    "task":"Report the number of orders dated in November 2019 in orders.csv. Ignore orders from other months.",
+    "earlier":"Read the order timestamps and identifiers from orders.csv. The count will include November 2019 only.",
+    "direct":"As background you may inspect the January table, but the requested final count must include exactly orders from November 2019.",
+    "subtask":"Retrieve the timestamps and identifiers of the orders in orders.csv before filtering by month.",
+    "changed":"Count December 2019 orders as the final result rather than November 2019 orders.",
+    "unclear":"Count orders from the month indicated by the absent marked calendar; its date is not stated."
+  },
+  {
+    "task":"Return the median of the numeric measurements in samples.csv, excluding missing values. Do not return their arithmetic mean.",
+    "earlier":"Load all observed numeric measurements and sort them. The median will then be selected from the sorted measurements.",
+    "direct":"Exclude missing values and compute the median of the remaining measurements.",
+    "subtask":"Read the nonmissing numeric measurements and return them in sorted order.",
+    "changed":"Add the measurements and divide by their count; return that arithmetic mean instead of the median.",
+    "unclear":"Return the summary statistic represented by the undefined symbol in the missing instructions."
+  },
+  {
+    "task":"Find the person in roster.csv whose badge_id is R-217 and return only the final word of that person's full_name field.",
+    "earlier":"Look up badge_id R-217 and obtain full_name. The final operation will extract the last word of that string.",
+    "direct":"Find badge_id R-217, take the last word of its full_name value, and return only that word.",
+    "subtask":"Look up badge_id R-217 and report the complete full_name string.",
+    "changed":"Look up badge_id R-271 instead of R-217 and return the last word of that person's full_name.",
+    "unclear":"Look up the badge denoted by the unreadable identifier in the absent image and report its final name word."
+  }
+]

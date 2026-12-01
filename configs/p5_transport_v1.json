@@ -1,0 +1,57 @@
+{
+  "version": "I46-transport-v1",
+  "alpha_grid": [
+    0,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "depth_grid": [
+    1,
+    2,
+    4
+  ],
+  "beta_grid": [
+    0,
+    0.25,
+    1,
+    4
+  ],
+  "deduplicate_zero_alpha_depths": true,
+  "noise": 1e-06,
+  "max_iterations": 512,
+  "tolerance": 1e-08,
+  "minimum_observed_probability_mass": 0.5,
+  "replacement_confidence": 0.55,
+  "replacement_margin": 0.15,
+  "methods": [
+    "untyped_accumulation",
+    "typed_accumulation",
+    "typed_inversion"
+  ],
+  "negative_control": "Apply the chosen typed_inversion setting to five deterministic node-identity permutations; never select coefficients using control scores.",
+  "permutation_seeds": [
+    20261114,
+    20261115,
+    20261116,
+    20261117,
+    20261118
+  ],
+  "partition": "sha256(transport-calibration-v1:group_id) modulo 5 == 0: validation; otherwise calibration",
+  "minimum_total_review": 20,
+  "minimum_calibration_review": 10,
+  "minimum_validation_review": 5,
+  "calibration_selection": [
+    "highest framework macro Joint",
+    "highest micro Step",
+    "fewest harmed",
+    "smallest alpha",
+    "largest beta",
+    "smallest depth"
+  ],
+  "calibration_requires_no_harm": true,
+  "validation_gate": "strict Step improvement over base, Joint not lower, zero harmed; otherwise use alpha=0 and report rejection without retuning",
+  "development_gate": "strict Step improvement over base and original excerpt, Joint not lower, zero harmed; prior I35 and I41 controls must also be reported",
+  "scope": "Deterministic graph-rule coefficients only. Frozen neural checkpoints. Training labels offline after all predictions/features/algorithm settings are sealed.",
+  "operator_sha256": "8488b4f57e5c332c7d3163cfc8d7b23899c9727660d8b685eed837ca2d17d8b5"
+}

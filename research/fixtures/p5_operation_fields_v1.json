@@ -1,0 +1,34 @@
+{
+  "two_key_order": [
+    {"field":"score ordering direction","values":["ascending score","descending score"],"required":1},
+    {"field":"equal-score tie ordering direction","values":["ascending name","descending name"],"required":0}
+  ],
+  "token_case_separator": [
+    {"field":"letter case of the copied token","values":["original task token letter case","lowercase letters"],"required":0},
+    {"field":"hyphen in the copied token","values":["hyphen removed","hyphen retained or restored"],"required":1}
+  ],
+  "sum_selection_offset": [
+    {"field":"membership of the first list element in the sum","values":["first element omitted","first element included"],"required":1},
+    {"field":"constant offset added to the list sum","values":["zero offset","an offset of one"],"required":0}
+  ],
+  "row_membership_order": [
+    {"field":"membership of archived rows in the export","values":["archived rows included","archived rows excluded"],"required":0},
+    {"field":"date ordering direction","values":["descending date","ascending date"],"required":1}
+  ],
+  "two_unit_scales": [
+    {"field":"multiplier converting distance_km to distance_metres","values":["multiply by 100","multiply by 1000"],"required":1},
+    {"field":"divisor converting mass_g to mass_kg","values":["divide by 1000","divide by 100"],"required":0}
+  ],
+  "join_membership_order": [
+    {"field":"join type and unmatched-order membership","values":["left join retaining unmatched orders","inner join dropping unmatched orders"],"required":0},
+    {"field":"order_id ordering direction","values":["descending order_id","ascending order_id"],"required":1}
+  ],
+  "boolean_condition_order": [
+    {"field":"logical connector between age >= 18 and verified","values":["OR","AND"],"required":1},
+    {"field":"retained-record id ordering direction","values":["ascending id","descending id"],"required":0}
+  ],
+  "date_field_format": [
+    {"field":"date field selected from the supplied record","values":["effective_date","approval_date"],"required":0},
+    {"field":"output date format","values":["MM/DD/YYYY","YYYY-MM-DD"],"required":1}
+  ]
+}

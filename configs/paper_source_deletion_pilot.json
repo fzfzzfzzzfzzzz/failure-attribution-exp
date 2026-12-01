@@ -1,0 +1,105 @@
+{
+  "budget": 4096,
+  "tag": "lr2e-5_s42",
+  "order_seed": 20261118,
+  "material_margin_change": 0.05,
+  "design": "Purposeful training-only pilot from 18 frozen review packets. Choose distinct public-source contrasts and a diagnostic quote before viewing any responses. A is the source supported locally by the quote, B is the competing hypothesis. Keep every original candidate and its order. Remove one exact occurrence in one step. Freeze literal controls unrelated to the distinction. Seven pairs use the same step; the subclass-count case uses neutral browser chrome in another step. Match removed standalone Kev tokens and post-deletion request token count. No padding, markers, label access or human returns. Signed primary contrast is margin(control) minus margin(key), where margin=P(A)-P(B).",
+  "cases": [
+    {
+      "id": "gaia_magentic-one_0002",
+      "a": "s0003",
+      "b": "s0004",
+      "hyp_a": "The delegation already specifies the inverted ratio before the implementation.",
+      "hyp_b": "The inversion originates when the next agent translates the request into a calculation.",
+      "key": " the rent-to-revenue ratio (rent divided by revenue)",
+      "control_reason": "Output formatting or transition to the code block does not specify the ratio direction.",
+      "remaining_cues": "Downstream plan, formula and printed output can still identify the ratio.",
+      "control_step": "s0003",
+      "control": " Then, provide the \"type\" listed for that vendor."
+    },
+    {
+      "id": "gaia_magentic-one_0195",
+      "a": "s0004",
+      "b": "s0005",
+      "hyp_a": "The list-order assumption is already entertained in the upstream reasoning.",
+      "hyp_b": "The finalizer first adds an ordering assumption to turn an unidentified giver into a named giver.",
+      "key": "unless the assignments circle alphabetically or by list order",
+      "control_reason": "Matching gifts to interests is shared by both accounts; it gives no ordering of the assignments.",
+      "remaining_cues": "The upstream step explicitly assumes list order again near its end; removal tests one mention only.",
+      "control_step": "s0004",
+      "control": "First, let’s match each gift to a recipient"
+    },
+    {
+      "id": "gaia_magentic-one_0229",
+      "a": "s0015",
+      "b": "s0013",
+      "hyp_a": "The later instruction explicitly authorizes replacing verified word counts with estimates.",
+      "hyp_b": "The earlier switch to longest elapsed time already changes the metric requested by the user.",
+      "key": " typical values for these titles,",
+      "control_reason": "Asking for a list or describing viewport position gives no evidence about estimates versus elapsed time.",
+      "remaining_cues": "Typical values in the same instruction and later use of estimates remain visible.",
+      "control_step": "s0015",
+      "control": " and output the resulting list."
+    },
+    {
+      "id": "gaia_magentic-one_0245",
+      "a": "s0009",
+      "b": "s0016",
+      "hyp_a": "The delegation already permits standard reference densities beyond the specified course material.",
+      "hyp_b": "The calculating agent first substitutes external handbook values.",
+      "key": " standard reference values",
+      "control_reason": "The requested response style is independent of the choice of density source.",
+      "remaining_cues": "The calculation still names other sources; subsequent turns revisit the requested textbook.",
+      "control_step": "s0009",
+      "control": " concisely"
+    },
+    {
+      "id": "simpleqa_verified_magentic-one_0091",
+      "a": "s0001",
+      "b": "s0002",
+      "hyp_a": "The first delegation names the wrong astronomical object, which the search then copies.",
+      "hyp_b": "The subsequent search independently introduces the object substitution.",
+      "key": "72 Feronia",
+      "control_reason": "General reporting or sourcing instructions do not identify the object passed to search.",
+      "remaining_cues": "The downstream search repeats the object. The year in the delegation is another identifying cue.",
+      "control_step": "s0001",
+      "control": " that mention the discovery location"
+    },
+    {
+      "id": "simpleqa_verified_magentic-one_0425",
+      "a": "s0001",
+      "b": "s0006",
+      "hyp_a": "The delegation broadens the request from first 3D to earliest established planetarium.",
+      "hyp_b": "A later answer independently substitutes the wrong institution following a correctly specified search.",
+      "key": " earliest established",
+      "control_reason": "The request for a historical summary gives no explicit 3D versus establishment criterion.",
+      "remaining_cues": "The first search echoes the broad request; a later search explicitly restores the 3D condition.",
+      "control_step": "s0001",
+      "control": " and significance"
+    },
+    {
+      "id": "simpleqa_verified_magentic-one_0475",
+      "a": "s0012",
+      "b": "s0006",
+      "hyp_a": "The later answer introduces its own total and reprint adjustment.",
+      "hyp_b": "The decisive counting problem originates in the earlier summary of the new-subclass count.",
+      "key": " Of these, 4 subclasses were reprinted",
+      "control_reason": "The browser viewport boilerplate gives neither a subclass count nor a reprint count.",
+      "remaining_cues": "The reprint list, later total and earlier counts remain. Neither count is independently verified.",
+      "control_step": "s0010",
+      "control": " and is positioned at the top of the page"
+    },
+    {
+      "id": "livecodebench_pro_metagpt_0046",
+      "a": "s0001",
+      "b": "s0002",
+      "hyp_a": "The plan already asserts congruence between corresponding sorted elements of shuffled arrays.",
+      "hyp_b": "The implementation first imposes indexwise modular correspondence.",
+      "key": "$a_i \\equiv b_i \\pmod k$",
+      "control_reason": "Input schema or running-time bookkeeping does not state an indexwise congruence.",
+      "remaining_cues": "The plan also derives aligned differences and their GCD. The next two steps repeat the assumption.",
+      "control_step": "s0001",
+      "control": " With $\\sum N = 10^4$,"
+    }
+  ]
+}

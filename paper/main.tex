@@ -1,0 +1,172 @@
+\documentclass[letterpaper]{article}
+\usepackage[submission]{aaai2027}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\frenchspacing
+\pdfinfo{/TemplateVersion (2027.1)}
+\setcounter{secnumdepth}{0}
+
+\title{Failure Attribution from Multi-Agent Execution Logs\\
+       Benchmark Transfer and Sensitivity to Evidence}
+\author{Anonymous Submission}
+\affiliations{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Diagnosing a failed multi-agent execution requires deciding where a repair should begin. In language-model agent workflows, a monitor often has access to a task and a partial execution log, including messages and tool results. We study whether a supervised step selector transfers across benchmarks and whether it changes its diagnosis when the logged evidence changes. Using matched inputs and inference, fine-tuning Kev-4B raises joint agent-and-step accuracy from 39.39\% to 82.83\% on task-group-held-out Who\&When Pro, from 33.33\% to 65.35\% on a MacNet framework holdout, and from 15.22\% to 32.97\% on the original Who\&When, averaged over three training seeds. In controlled edits to three separately selected training task groups, reassigning the same two values to different fields so the evidence supported a fixed final answer reduced the probability assigned to the answer step in all 24 paired conditions, by 2.90 percentage points on average. Every pair retained its top-ranked step, and the candidate gaining the most probability varied across conditions. These findings distinguish benchmark agreement, sensitivity to logged evidence, and selection of a step for repair.
+\end{abstract}
+
+\section{Introduction}
+
+A failure monitor in a multi-agent workflow must decide which decision to revisit. Consider a task that requests the oldest Blu-ray in an inventory. A coordinator adds an availability filter, a tool applies it, and the final answer faithfully reports the returned title. A monitor that points to the final answer gives an operator a different starting point from one that identifies the instruction that narrowed the search. The distinction matters for plan repair because revising a downstream response may leave the erroneous subgoal in place.
+
+Classical plan diagnosis can compare observations with predicted action effects under an explicit plan model \citep{dejonge2009}. Language-model workflows often expose their plans through successive messages, tool calls, and updates to intermediate artifacts. The monitor has to infer which logged actions implement a task requirement, which results were available before a decision, and when a handoff carried an error forward. Tool traces may omit a result, and a token budget may remove a result that was present in the original log. An agent's statement about its source and the recorded result from that source therefore supply different kinds of evidence.
+
+We study this setting using the decisive-step task introduced by Who\&When \citep{zhang2025whowhen} and extended by Who\&When Pro \citep{liu2026whowhenpro}. We ask three questions. How much does supervised selection improve agreement with benchmark annotations when the zero-shot and adapted models read the same input? How does a selector respond to evidence edits that change the relation between an observation and a fixed downstream answer? What changes when a development-time reviewer is given local or path-based information? The first question uses three held-out evaluations. The second uses paired edits to actual logs from selected training task groups. The third characterizes a repeatedly inspected development set.
+
+The experiments provide a matched, multi-seed reference for compact failure selectors. They also show why a monitor that exposes a full candidate distribution supplies information that top-1 accuracy misses. When an upstream field comes to support a fixed answer, the model can lower its score for the answer while keeping the same repair candidate. Its largest probability gain can also occur at a step other than the one that provides the field. Those are distinct outcomes for a system that would use the ranking to decide where to inspect or replay execution.
+
+\section{Related Work}
+
+\paragraph{Plan execution diagnosis.} \citet{dejonge2009} distinguish failed actions from underlying causes, including failures of agents, equipment, and the environment. Their distinction motivates our separation of the selected action, its logged actor, and the evidence needed to justify a repair. Our experiments concern retrospective selection from natural-language execution logs with no explicit transition model supplied to the monitor.
+
+\paragraph{Attribution in agent traces.} Who\&When introduces the decisive-error benchmark and compares full-context, stepwise, and binary-search strategies \citep{zhang2025whowhen}. Who\&When Pro expands the tasks, frameworks, and modalities and provides a larger source for training and evaluation \citep{liu2026whowhenpro}. AgenTracer trains a dedicated model for failure localization \citep{zhang2025agentracer}. Our main comparison measures the effect of adaptation against the same native selector under matched evaluation conditions. It provides a reference for studying evidence sensitivity under a fixed model and candidate interface.
+
+\paragraph{Propagation and handoff evidence.} EMFA uses error-propagation modeling for attribution \citep{liao2026emfa}. BLADE audits the use of information in selected handoffs and incorporates its findings into the diagnosis \citep{guo2026blade}. We examine a restricted handoff-audit adaptation on fixed inputs and use paired text edits to test a complementary question. When a downstream answer stays fixed, how do the selector's probabilities change if the upstream record supports or contradicts it?
+
+\section{Failure Attribution Task}
+
+Let $q$ be the task and $x=(e_1,\ldots,e_m)$ the public execution log in recorded order. A step $e_i$ records a message, action, or observation. Let $C(x)$ contain the selectable execution steps with a recorded actor, and let $a_i$ be the actor of step $i$. Given $q$ and $x$, the selector returns a distribution $p_\theta$ over $C(x)$ and predicts
+\[
+  \hat{i}=\operatorname*{arg\,max}_{i\in C(x)} p_\theta(i\mid q,x),
+  \qquad (\hat{i},a_{\hat{i}}).
+\]
+The original benchmark motivates the decisive error through a hypothetical correction and continuation of execution. Our evaluation uses the labels on the observed execution. Such a label supports a benchmark comparison. Establishing whether a repair would succeed requires an executable continuation or equivalent evidence about the effects of the change.
+
+For each trace, the benchmark mapping yields acceptable steps $G_s$ and actors $G_a$. Step accuracy checks $\hat{i}\in G_s$. Agent accuracy checks $a_{\hat{i}}\in G_a$. Joint accuracy requires both. Round-level labels in Debate and DyLAN can admit several steps or actors. We preserve these sets and assign the actor from the selected step, using the public sender identity for decorated role names. A logged tool result can remain visible even when its event lacks a selectable actor. Each scheduled trace contributes to the denominator, including any invalid or timed-out result.
+
+\section{Matched Evaluation Protocol}
+
+\paragraph{Data and groups.} We use the text release of Who\&When Pro and the 184 traces in the original Who\&When. For Pro, we use logs from multi-agent frameworks with at least two observed executing agents. The upstream evaluation treats MathChat, smolagents, and ALFAgent as single-agent frameworks. We keep all original Who\&When traces. We group Pro by normalized task text and merge near duplicates using SimHash candidate retrieval and a 0.85 Jaccard threshold over five-word shingles. The split holds out MacNet and all traces in its task groups, and quarantines 12 Pro traces grouped with original Who\&When tasks. Four additional training records are quarantined following text and source-identifier review. The resulting Pro splits contain 1,181 training traces, 140 development traces, 132 test traces, and 279 traces in the framework holdout. Development and test cover Magentic-One, MetaGPT, Debate, and DyLAN. Missing source identifiers and approximate duplicate retrieval leave a risk of residual overlap.
+
+\paragraph{Input and model.} Both conditions use Kev-4B, a decision model with a pointer head over the supplied options on a frozen Qwen3.5-4B-Base backbone \citep{palmer2026kev}. An input contains the task and chronological public steps, including visible tool calls and observations. Options retain all eligible steps in their original order at evaluation, with the step ID, actor, and a short excerpt. The decision instruction asks whether correcting each candidate step and continuing could avert failure, then requests the earliest decisive error. Inputs share an 8,192-token budget. The same compression procedure preserves the task and step identities and shortens long step bodies using their opening and closing text and a bounded set of error lines. Reference answers, failure-injection metadata, and attribution labels are excluded from model input.
+
+\paragraph{Adaptation and selection.} We train the initialized rank-16 LoRA adapter and 256-dimensional pointer head for one epoch. The target distributes weight uniformly over the steps meeting both label criteria. Training permutes the options through the native trainer. We use BF16, gradient checkpointing, batch size one, eight gradient accumulation steps, AdamW with weight decay 0.01, a OneCycleLR schedule with a 0.1 initial phase fraction, and gradient clipping at 1. LoRA uses $\alpha=32$, dropout 0.05, and all native target projections. We run learning rates $10^{-5}$ and $2\times10^{-5}$ with seeds 42, 43, and 44. The mean development Joint accuracy macro-averaged across the four frameworks selects the learning rate. We retain the final checkpoint from all three seeds at the selected rate and freeze the selection before held-out inference.
+
+\paragraph{Inference and reporting.} The zero-shot and fine-tuned conditions use the same unmerged BF16 decision path, with temperature fixed at 1. One forward pass returns the probabilities for the choice question, with no autoregressive decoding or sampling. We report per-trace micro accuracy and sample standard deviations across the three trained seeds. We also report descriptive paired 95\% bootstrap intervals for the Joint difference, using 2,000 resamples of task groups and fixing the three observed seeds. For original Who\&When we group by normalized task query. Seed dispersion measures variation across training runs, whereas the paired intervals describe variation under resampling of the observed task groups.
+
+\begin{table*}[t]
+\centering
+\begin{tabular}{l r rrr rrr}
+\toprule
+ & & \multicolumn{3}{c}{Zero-shot Kev-4B} & \multicolumn{3}{c}{Fine-tuned Kev-4B (mean $\pm$ SD)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Evaluation split & $N$ & Agent & Step & Joint & Agent & Step & Joint \\
+\midrule
+Who\&When Pro test & 132 & 59.85 & 50.00 & 39.39 & $89.39\pm2.27$ & $86.36\pm0.76$ & $82.83\pm1.58$ \\
+Pro framework holdout & 279 & 33.33 & 33.33 & 33.33 & $65.35\pm7.18$ & $65.35\pm7.18$ & $65.35\pm7.18$ \\
+Original Who\&When & 184 & 43.48 & 15.22 & 15.22 & $59.24\pm2.72$ & $33.51\pm2.26$ & $32.97\pm2.26$ \\
+\bottomrule
+\end{tabular}
+\caption{Accuracy in percent on the three held-out evaluations. Fine-tuned results use all three seeds at the development-selected learning rate. The framework holdout includes MacNet and traces in its task groups.}
+\label{tab:heldout}
+\end{table*}
+
+\paragraph{Implementation.} The formal inference environment used Linux and one NVIDIA RTX 3090 (24 GiB) per model process, CUDA 12.4, PyTorch 2.6.0+cu124, Transformers 5.22.1, PEFT 0.21.2, and Triton 3.2.0. It used SDPA with fused kernels, CUDA graphs, and prefix caching disabled. We used single concurrency with a 180-second timeout per formal request and zero retries. The training phase limit was eight hours per seed. The selected runs took 4.08--4.12 hours and used about 14.8 GiB peak allocated GPU memory. The formal run completed on November 8, 2026. The controlled evidence and field comparisons ran on November 19, 2026, with a 4,096-token limit per native request.
+
+\paragraph{Artifact revisions.} We use Kev-4B (6cfce5c2fa4b), Kev code (2074cc442562), and Qwen3.5-4B-Base (1001bb4d826a). Who\&When Pro text and original Who\&When are pinned to 0bd196c8a040 and b2bae5c5b06d, respectively.
+
+\section{Held-Out Results}
+
+The higher learning rate achieves 76.54\% development macro Joint, compared with 72.06\% for the lower rate. Table~\ref{tab:heldout} shows that adaptation increases Joint agreement across all three evaluation settings. The mean increase is 43.43 percentage points on Pro test (paired interval $[32.75,54.23]$), 32.02 points on the framework holdout ($[25.45,38.81]$), and 17.75 points on the original benchmark ($[11.11,24.62]$). Seed variation is largest on the framework holdout, where the three Joint scores are 72.76\%, 64.87\%, and 58.42\%. On its 261 MacNet traces, Joint increases from 33.72\% to 64.62\%. On the original benchmark, adapted Joint is 37.30\% on the 126 algorithm-generated traces and 23.56\% on the 58 hand-crafted traces. The gap between Agent and Joint shows how often the model selects an actor that matches the annotation without locating the labeled step.
+
+The matched comparison isolates the change in the model parameters for these inputs and inference settings. Benchmark agreement can draw on regularities in where errors are labeled, the roles involved, and the semantics of the public log. The intervention experiments below examine one particular semantic relationship under a fixed checkpoint. They do not estimate the portion of the adaptation gain due to that relationship.
+
+\section{Controlled Edits to Logged Evidence}
+
+We use the adapted seed-42 checkpoint to compare complete candidate distributions under paired edits. All edited cases come from purposively selected training task groups. Selection, edit directions, and request variants were fixed before inference within each experiment. We use the public trace to assess whether the recorded evidence supports the fixed answer. Attribution labels and external reference answers play no role in that assessment. A paired edit intervenes on the monitor's input. The agents and tools are not re-executed under the edit.
+
+\paragraph{Swapping fields with fixed values.} A single observation can report two values for different fields of the same entity. We create requests in which the fixed answer is supported or contradicted by exchanging the two field assignments. A marathon record, for example, gives distinct gun and net times. Keeping the final answer fixed while exchanging the assignments changes the field that supports the time quoted in that answer. Within a pair we hold the question, final answer, candidate pool, order, and total token count fixed. We measure the change in the probability of selecting the answer step $i_f$ as
+\[
+  D=p_\theta(i_f\mid q,x^{\mathrm{conflict}})
+      -p_\theta(i_f\mid q,x^{\mathrm{support}}).
+\]
+The positive direction was specified in advance. We treat changes within 0.01 percentage points as ties and average repeated conditions within each task group.
+
+In a five-group batch with two equal-token wordings per group, $D$ was positive in all ten pairs, with a task-weighted mean of 8.60 points. The top-ranked step stayed fixed in all ten. The separate marathon pilot had two ranking changes, both from the answer to an earlier search step. That step preceded the page observation that supplied the times. A subsequent intact-context check on one of the five traces, concerning lake dimensions, yielded changes of 0.59 and 0.00 points, compared with 5.16 and 1.30 in the shorter extracts. The intact check motivated a crossed comparison of surrounding context and field presentation.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+ & Drop & \multicolumn{3}{c}{Net gain} \\
+\cmidrule(lr){3-5}
+Task group & $D$ & Direct & Earlier & Other \\
+\midrule
+Asteroid ID & 4.10 & $+2.24$ & $+0.97$ & $+0.90$ \\
+City sales & 4.04 & $-25.08$ & $+7.37$ & $+21.76$ \\
+Lodging ratings & 0.56 & $-2.60$ & $+1.92$ & $+1.24$ \\
+\bottomrule
+\end{tabular}
+\caption{Mean changes in percentage points over eight field-swap pairs per task. Direct and Earlier denote the evidence step and earlier executed retrieval. Other combines the remaining candidates except the answer. All 24 pairs retained the same top-ranked step.}
+\label{tab:routing}
+\end{table}
+
+\paragraph{Surrounding context and probability changes.} We cross two context lengths, two presentation formats (table and prose), and two wordings (field-first and value-first). Each cell contains the two field assignments. We preserve the focal wording across context lengths and match the eight request lengths within each context. The longer contexts restore material from the original logs. This can change both the amount of context and the location of the observed evidence. The lake trace is a pilot. The new batch contains three disjoint task groups whose two target values each occur exactly once before the fixed answer in the original log and whose direct evidence and earlier executed retrieval are distinct selectable steps.
+
+In the new batch, all 24 pairs reduced the answer step's probability under supporting assignments. The task-weighted mean reduction was 2.90 points and the top-ranked candidate stayed fixed in every pair. Table~\ref{tab:routing} shows where the distribution changed. The largest individual gain was at the direct evidence step in 5 pairs, at earlier retrieval in 6, and at another step in 11, with 2 unresolved within the reporting tolerance. In the city sales case, the direct evidence step was a terminal result. It lost an average of 25.08 points yet remained first. In all eight conditions the largest gain was at an instruction to aggregate by city. These are net changes across the full candidate set. The distribution does not identify a particular transfer of probability from the answer to any one earlier step.
+
+Restoring the longer context attenuated the answer-step effect for the lake and asteroid cases in both presentation formats. It increased the effect in the two file-based tasks, where the longer condition restores more of an earlier file preview. This comparison was designed within each trace. It leaves the role of log length, evidence position, and the content of the restored observations unresolved.
+
+\paragraph{Visibility and source claims.} In a separate $2\times2$ design we cross a plain or source-attributing statement with whether the upstream field is visible. Within each wording we exchange the target span with an equal-token span from the same observation and keep the other content fixed. We predict that making the evidence visible will strengthen the reduction in blame from attribution when the evidence supports the statement, and weaken it when it contradicts the statement. The interaction has the expected group-average direction in two of four primary groups and in both wordings in just one. A fifth group had partial support for a compound claim. A post hoc comparison at fixed wording and source claim finds lower probability on the judgment step when its evidence is visible in all 16 primary comparisons, including the contradiction cases (mean reduction 17.86 points). Visibility alone can thus affect the distribution even when it fails to establish the attribution claim.
+
+\section{Development-Set Diagnostics}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Method & Agent & Step & Joint \\
+\midrule
+Zero-shot Kev & 84 & 64 & 52 \\
+Role, count, and position & 99 & 90 & 77 \\
+Fine-tuned Kev, seed 42 & 119 & 120 & 114 \\
+Review with structural prior & 120 & 122 & 116 \\
+Local review with position & 126 & 127 & 121 \\
+Field-level review & 126 & 127 & 121 \\
+Fixed-path review & 119 & 119 & 113 \\
+Fixed path with handoff audit & 119 & 119 & 113 \\
+\bottomrule
+\end{tabular}
+\caption{Correct predictions among 140 repeatedly examined development traces. All review variants start from the same seed-42 prediction. The stand-alone structural prior uses no log text.}
+\label{tab:development}
+\end{table}
+
+We first fit a text-free comparison on the 1,181 training traces. It estimates the frequency with which a step is labeled from its role, absolute position, and candidate count, using hierarchical smoothing with strength eight. On the development set it achieves 77 Joint hits, compared with 52 zero-shot and 114 with the fine-tuned selector (Table~\ref{tab:development}). The structural baseline confirms that the training labels carry recoverable information about roles and positions. Compared with this baseline, the adapted selector gets 37 additional Joint hits on these traces.
+
+We also use the structural prior to rank alternatives only when the frozen review routing permits a challenge. This saves three Joint misses and loses one correct case. A local review using the original local text and a position constraint saves seven Joint misses with no losses. The field-level review, which requires matching field evidence along a candidate handoff, makes exactly the same decisions as the local review. Among 17 cases routed to review, it finds six same-field edges. For example, a downstream search can retain an earlier catalog identifier while leaving open which step first supplied an incorrect hotel name. The field match justifies tracing the identifier. The diagnosis requires evidence about the name used to complete the task.
+
+Finally, we adapt the handoff questions and filtering logic from BLADE to the fixed Kev path-review setup. The original framework uses a different backbone and global diagnosis procedure. Here the fixed-path control and the audit condition share frozen paths, candidate order, a minimum probability of 0.55, and a minimum lead of 0.15 for replacing the base prediction. We audit up to two eligible handoffs per trace and append actionable findings to the same path input. Sixteen traces receive a handoff audit, and five yield findings that prompt a second diagnosis call. Both conditions make the same choices on all 140 traces. The audit adds 102.66 ms per scheduled development trace in amortized request time, excluding shared base inference and graph construction. This comparison measures the incremental value of this audit within the restricted configuration.
+
+\section{Limitations and Implications for Repair}
+
+The labels concern an earliest decisive step, but a log may contain multiple plausible repair points or omit the action effects needed to distinguish them. In the original benchmark, six annotated actor identities remain inconsistent with the sender at the annotated step after normalization. A selector constrained to output the sender can be penalized by Joint even if it identifies the annotated step. A further source of ambiguity is the monitor's input projection. In a reviewed case, the full browser log recorded that one musician replaced another before a third joined. The compressed request omitted that sequence and retained weaker evidence about the third musician's role. A diagnosis based on a full log and one based on the excerpt can therefore face different evidence.
+
+The field interventions measure sensitivity in one checkpoint on selected training logs, typically with clear numeric fields. The task group is the unit of replication. Repeated wordings and contexts probe robustness within a case. We have no independent accuracy estimate for graph review or field-based reranking. The benchmark contains text traces from a limited set of frameworks. More annotation of which facts were visible at each decision and replayable corrections would help establish when a candidate supplies enough evidence to guide repair.
+
+For execution monitoring, the relevant record includes the task requirement, the earlier value and its field, the step that used it, and any subsequent correction. Our results motivate preserving that information when constructing a monitor's view of a trace. The adapted selector provides a stronger benchmark reference, and the probability experiments show how a diagnosis can depend on which upstream evidence survives that view.
+
+\section{Conclusion}
+
+Supervised adaptation of a compact step selector increases agreement with benchmark failure annotations across three evaluation splits, with the lowest accuracy on the original Who\&When. On selected logs, controlled field edits change the selector's distribution even when the selected step stays fixed. For plan execution diagnosis, measuring agreement and inspecting the response to specific logged evidence answer complementary questions about where a monitor directs a repair investigation.
+
+\bibliography{references}
+\end{document}

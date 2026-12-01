@@ -1,0 +1,42 @@
+[
+  {
+    "family": "archive_configuration",
+    "task": "Export an archive using lowercase member names, LF line endings, and compression level 9.",
+    "clauses": ["lowercase member names", "LF line endings", "compression level 9"],
+    "fields": [
+      {"field": "letter case of archive member names", "values": ["lowercase", "uppercase"], "required": 0},
+      {"field": "line ending convention", "values": ["CRLF", "LF"], "required": 1},
+      {"field": "compression level", "values": ["level 9", "level 0"], "required": 0}
+    ]
+  },
+  {
+    "family": "geometry_configuration",
+    "task": "Serialize each geometry with coordinates in x-then-y order, angles in degrees, and three digits after each decimal point.",
+    "clauses": ["coordinates in x-then-y order", "angles in degrees", "three digits after each decimal point"],
+    "fields": [
+      {"field": "coordinate ordering", "values": ["y then x", "x then y"], "required": 1},
+      {"field": "angle unit", "values": ["degrees", "radians"], "required": 0},
+      {"field": "decimal precision", "values": ["two digits after the decimal point", "three digits after the decimal point"], "required": 1}
+    ]
+  },
+  {
+    "family": "event_table_configuration",
+    "task": "Export the event table with timestamps in UTC, columns ordered id then time, and missing cells represented by the literal NULL.",
+    "clauses": ["timestamps in UTC", "columns ordered id then time", "missing cells represented by the literal NULL"],
+    "fields": [
+      {"field": "timestamp time zone", "values": ["UTC", "UTC+08:00"], "required": 0},
+      {"field": "column ordering", "values": ["time then id", "id then time"], "required": 1},
+      {"field": "representation of missing cells", "values": ["the literal NULL", "an empty string"], "required": 0}
+    ]
+  },
+  {
+    "family": "command_configuration",
+    "task": "Render command options with two leading hyphens, option names in ascending alphabetical order, and an equals sign between each name and its value.",
+    "clauses": ["two leading hyphens", "option names in ascending alphabetical order", "an equals sign between each name and its value"],
+    "fields": [
+      {"field": "option name prefix", "values": ["one leading hyphen", "two leading hyphens"], "required": 1},
+      {"field": "option name ordering", "values": ["ascending alphabetical order", "descending alphabetical order"], "required": 0},
+      {"field": "delimiter between option names and values", "values": ["a colon", "an equals sign"], "required": 1}
+    ]
+  }
+]

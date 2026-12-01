@@ -1,0 +1,111 @@
+[
+  {
+    "family": "approval_relation",
+    "task": "In which year did the Alder Council approve the river agreement?",
+    "earlier": "Find the council's approval record for the river agreement.",
+    "direct": "Report the year when the Alder Council approved the river agreement.",
+    "input": "Retrieve the complete council approval record for the river agreement, including its dated decision.",
+    "changed": "Report the year when the river agreement first entered into force.",
+    "unclear": "Find the date referred to by 'the second event' in an earlier conversation that is not included here."
+  },
+  {
+    "family": "episode_within_season",
+    "task": "Which episode of season four of the fictional series Silver Harbor mentions the bridge protest?",
+    "earlier": "Keep season four as the search scope; identify the episode that mentions the protest.",
+    "direct": "Identify the season-four episode that mentions the bridge protest.",
+    "input": "Retrieve the synopses of every episode in season four of Silver Harbor.",
+    "changed": "Identify which season of Silver Harbor mentions the bridge protest and provide only that season number.",
+    "unclear": "Retrieve the item marked by the producer's annotation; the annotation and its item type are not in this record."
+  },
+  {
+    "family": "previous_name",
+    "task": "What was Hillford Hall called immediately before it was officially named Hillford Hall?",
+    "earlier": "Look for a naming history that records both the former and new names.",
+    "direct": "Find the name in use immediately before the official naming of Hillford Hall.",
+    "input": "Retrieve the naming chronology for Hillford Hall, including each name and when it was used.",
+    "changed": "Find the year when Hillford Hall received its official name. The requested deliverable is that year.",
+    "unclear": "Find its former name, or its naming year, whichever property the caller intended; that choice is not specified."
+  },
+  {
+    "family": "name_projection",
+    "task": "Find the archive entry with accession N-739 and return only the last word of its recorded exhibition title.",
+    "earlier": "Get the title from the N-739 entry before selecting its last word.",
+    "direct": "Read the title of accession N-739 and return its last word.",
+    "input": "Retrieve the full recorded exhibition title of accession N-739.",
+    "changed": "Return the first word of the recorded title of accession N-739 as the final answer.",
+    "unclear": "Use the title field identified by the unexpanded alias in the absent schema, then select the requested word."
+  },
+  {
+    "family": "rate_operand_order",
+    "task": "Among the workshops in the supplied table, identify the one with the smallest cost divided by output. Output is positive.",
+    "earlier": "Collect workshop names, costs and outputs before computing each cost/output ratio.",
+    "direct": "Select the workshop minimizing cost divided by output.",
+    "input": "Read the name, cost and output of every workshop from the supplied table.",
+    "changed": "Select the workshop minimizing output divided by cost as the requested workshop.",
+    "unclear": "Apply the ratio selected by the unstated finance convention; it is not clear which quantity is the numerator."
+  },
+  {
+    "family": "nested_input_requirement",
+    "task": "Identify the slowest of the listed manuscripts by words written per day, using positive writing durations.",
+    "earlier": "The listed manuscripts are Cedar, Lantern and Meadow. Obtain the word count and writing duration of each before comparing word counts divided by durations.",
+    "direct": "Compare the three listed manuscripts by words per day and identify the one with the smallest rate.",
+    "input": "Find the word count of Lantern.",
+    "changed": "Identify the listed manuscript with the largest words-per-day rate as the slowest manuscript.",
+    "unclear": "Look up the measurement of the item designated in the unavailable revised list."
+  },
+  {
+    "family": "ordered_set_projection",
+    "task": "Count the stations strictly between Oak Terminal and Lake Road on the supplied line map, excluding the two endpoints.",
+    "earlier": "Obtain an ordered list of stations, then locate the two endpoints and count the interior stations.",
+    "direct": "Count only stations after Oak Terminal and before Lake Road, excluding both endpoints.",
+    "input": "Retrieve the full ordered station list for the line, including Oak Terminal, Lake Road and stations beyond them.",
+    "changed": "Count the stations from Oak Terminal through Lake Road including both endpoints as the requested count.",
+    "unclear": "Count the stations on the selected branch; the branch selection is not visible and multiple branches connect the endpoints."
+  },
+  {
+    "family": "identifier_preservation",
+    "task": "For inventory record R-527 in the supplied inventory, report the storage location. Record identifiers are unique; descriptions are not unique.",
+    "earlier": "Locate the entry whose exact record identifier is R-527.",
+    "direct": "Retrieve and report the storage location of inventory record R-527.",
+    "input": "Retrieve all inventory rows including their record identifiers and storage locations.",
+    "changed": "Ignore the record identifier and choose any row with a similar description, returning that row's storage location.",
+    "unclear": "Retrieve the selected inventory record's location using a selection note that is not present."
+  },
+  {
+    "family": "derivative_scope",
+    "task": "Solve Q*x = derivative(B*x^3 with respect to x) + R, where Q, B and R are known constants.",
+    "earlier": "First obtain the derivative term on the right, then substitute it into the given equation and solve for x.",
+    "direct": "Differentiate B*x^3, substitute that derivative into the given equation and solve for x.",
+    "input": "Compute the derivative of B*x^3 with respect to x, treating B as constant.",
+    "changed": "Differentiate both sides of Q*x = B*x^3 + R with respect to x and solve the resulting equation.",
+    "unclear": "Apply the derivative operator to the subexpression selected by an unavailable annotation; its scope is not stated."
+  },
+  {
+    "family": "version_restriction",
+    "task": "Report the retention limit stated in policy version 2.1, regardless of what later versions say.",
+    "earlier": "Locate version 2.1 and read its retention-limit field.",
+    "direct": "Read the retention limit from policy version 2.1 and report that value.",
+    "input": "Retrieve the full text of policy version 2.1.",
+    "changed": "Use the newest policy version and report its retention limit.",
+    "unclear": "Report the limit from the supplied extract, whose version is not shown and cannot be inferred."
+  },
+  {
+    "family": "selection_predicate",
+    "task": "Which interviewee in the supplied transcript predicts the earliest arrival year for a passenger service? All predictions are calendar years.",
+    "earlier": "Extract each interviewee's name and predicted calendar year, then compare the years.",
+    "direct": "Identify the interviewee whose predicted passenger-service arrival year is earliest.",
+    "input": "Retrieve every interviewee's name and stated predicted arrival year from the transcript.",
+    "changed": "Identify the first interviewee listed in the transcript introduction and provide that name in the requested answer format.",
+    "unclear": "Select the interviewee marked by the editor's symbol; its legend is not included."
+  },
+  {
+    "family": "conflicting_task_contract",
+    "task": "Return the total number of files listed in the manifest. Use a decimal integer with no prefix.",
+    "earlier": "Read the manifest entries before counting them.",
+    "direct": "Count all manifest files and return the count as a decimal integer without a prefix.",
+    "input": "Read every file entry from the manifest.",
+    "changed": "Report the total number of bytes in those files instead of the number of files.",
+    "unclear_task": "Return the total number of files listed in the manifest. The final output must contain only a decimal integer with no prefix. The same final output must begin with the literal prefix COUNT=. Both requirements are mandatory; no priority or exception is specified.",
+    "unclear": "Count the manifest files and return COUNT= followed by the decimal count."
+  }
+]

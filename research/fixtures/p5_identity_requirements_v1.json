@@ -1,0 +1,10 @@
+{
+  "two_key_order": ["descending score", "ascending name"],
+  "token_case_separator": ["letter case", "the hyphen"],
+  "sum_selection_offset": ["every element, including the first", "The initial accumulator must be zero."],
+  "row_membership_order": ["every row, including archived rows", "ascending date"],
+  "two_unit_scales": ["a distance in kilometres to metres", "a mass in grams to kilograms"],
+  "join_membership_order": ["retaining unmatched orders", "ascending order_id"],
+  "boolean_condition_order": ["age is at least 18 AND whose verified field is true", "ascending id"],
+  "date_field_format": ["Read effective_date", "YYYY-MM-DD format"]
+}

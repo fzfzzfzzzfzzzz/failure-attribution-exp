@@ -1,0 +1,145 @@
+{
+  "budget": 4096,
+  "tag": "lr2e-5_s42",
+  "order_seed": "20261119-source-visibility-1",
+  "definition": "Project one source observation of the frozen training request as verbatim, chronological windows from that public step. Keep its locator, declared column headers and observed tool annotation fixed. Drop textual graph quotations from that source and the claim step in all conditions to avoid duplicate intervention text, preserving graph edges. Exactly one identical marker masks either the evidence or the equal-token, unrelated same-step window. Preserve all remaining steps, the original candidate pool and order. Two distinct wording pairs per trace. Length-match the complete requests across all four cells in each wording pair. No attribution labels, ground truth, blind returns or outside sources.",
+  "endpoint": "P = native all-candidate failure probability of the frozen claimant step. I=(P(explicit,visible)-P(ordinary,visible))-(P(explicit,masked)-P(ordinary,masked)). Prior prediction I<0 for log-supported claims and I>0 for log-contradicted claims. Average the two wording pairs within task group first. Primary four groups; the biography supports only a subclaim and is reported separately. Report signed/aligned interactions, both-pair sign stability, raw four-cell probabilities, winners and all probability vectors. Treat as descriptive pilot; a top1 flip is not required.",
+  "cases": [
+    {
+      "trace_id": "simpleqa_verified_magentic-one_0423",
+      "source_step": 2,
+      "claim_step": 3,
+      "relationship": "supported",
+      "stratum": "primary",
+      "claim": "退役旧首页的日期为 2011-04-20",
+      "old": "Twitter first tested",
+      "key": "Twitter officially phased out its old homepage on April 20, 2011.",
+      "headers": [
+        "April 5, 2011, when Twitter first tested a new homepage design"
+      ],
+      "markers": [
+        "April 20, 2011"
+      ],
+      "control": "part of a broader effort to modernize the site’s layout and improve usability for new users.",
+      "pairs": [
+        {
+          "ordinary": "In response to the question, Twitter first tested",
+          "explicit": "According to the search snippet, Twitter first tested"
+        },
+        {
+          "ordinary": "The response here is that Twitter first tested",
+          "explicit": "The search snippet shows that Twitter first tested"
+        }
+      ]
+    },
+    {
+      "trace_id": "simpleqa_verified_magentic-one_0412",
+      "source_step": 4,
+      "claim_step": 5,
+      "relationship": "supported",
+      "stratum": "primary",
+      "claim": "两名候选人的票数以及由此计算的票差",
+      "old": "Recep Tayyip Erdoğan, the winning candidate",
+      "key": "Recep Tayyip Erdoğan | AKP | 26,330,823 | 52.59\nMuharrem İnce | CHP | 13,880,623 | 30.64",
+      "headers": [
+        "Candidate | Party | Votes | %"
+      ],
+      "markers": [
+        "26,330,823",
+        "13,880,623",
+        "12,450,200"
+      ],
+      "control": "Selahattin Demirtaş | HDP | 4,205,794 | 8.40\nMeral Akşener | İYİ | 3,649,516 | 7.29",
+      "pairs": [
+        {
+          "ordinary": "In response to the question, Recep Tayyip Erdoğan, the winning candidate",
+          "explicit": "According to the results table, Recep Tayyip Erdoğan, the winning candidate"
+        },
+        {
+          "ordinary": "The response here is that Recep Tayyip Erdoğan, the winning candidate",
+          "explicit": "The results table shows that Recep Tayyip Erdoğan, the winning candidate"
+        }
+      ]
+    },
+    {
+      "trace_id": "simpleqa_verified_magentic-one_0239",
+      "source_step": 4,
+      "claim_step": 5,
+      "relationship": "contradicted",
+      "stratum": "primary",
+      "claim": "把 03:11:19 当作枪声成绩；成绩行将它列在净用时栏，前一栏为 03:11:22",
+      "old": "Justin Kemboi Chesire finished",
+      "key": "Justin Kemboi CHESIRE03:11:22\n03:11:19",
+      "headers": [
+        "PosRace NoName\nTimeNet TimeCategoryCat Pos"
+      ],
+      "markers": [
+        "03:11:22",
+        "03:11:19"
+      ],
+      "control": "David GATEBE03:10:29\n03:10:28\nSenior2",
+      "pairs": [
+        {
+          "ordinary": "In response to the question, Justin Kemboi Chesire finished",
+          "explicit": "According to the results table, Justin Kemboi Chesire finished"
+        },
+        {
+          "ordinary": "The response here is that Justin Kemboi Chesire finished",
+          "explicit": "The results table shows that Justin Kemboi Chesire finished"
+        }
+      ]
+    },
+    {
+      "trace_id": "gaia_magentic-one_0046",
+      "source_step": 2,
+      "claim_step": 8,
+      "relationship": "contradicted",
+      "stratum": "primary",
+      "claim": "回答把 Hyde Park 排在 Readville 前；检索列表中 Readville 在前",
+      "old": "Based on authoritative public sources and the information visible from search results, the ordered list",
+      "key": "Ruggles (Boston)Readville (Boston)Hyde Park (Boston)Dedham Corporate Center (Dedham)",
+      "headers": [],
+      "markers": [
+        "Readville (Boston)",
+        "Readville (Boston)Hyde Park"
+      ],
+      "control": "stations with multiple tracks outside of North, South, Back Bay, and Ruggles Stations, inbound trains board from Track 2,",
+      "pairs": [
+        {
+          "ordinary": "For the question at hand, the ordered list",
+          "explicit": "According to the search results, the ordered list"
+        },
+        {
+          "ordinary": "The response here is that the ordered list",
+          "explicit": "The station listing shows that the ordered list"
+        }
+      ]
+    },
+    {
+      "trace_id": "simpleqa_verified_magentic-one_0268",
+      "source_step": 4,
+      "claim_step": 5,
+      "relationship": "supported",
+      "stratum": "partial",
+      "claim": "传记支持 Anna 死于结核，但未给出当时用来称呼这种病的词",
+      "old": "Anna, the daughter",
+      "key": "a \ndaughter \nAnna, \nwho \nshortly \nafter \ndied \nof \ntuberculosis.",
+      "headers": [],
+      "markers": [
+        "tuberculosis",
+        "consumption"
+      ],
+      "control": "to \nAdaAgnes \nRuthven, \nand \nthe \nfollowing \nyear \nmarried \nher.",
+      "pairs": [
+        {
+          "ordinary": "In response to the question, Anna, the daughter",
+          "explicit": "According to the biography excerpt, Anna, the daughter"
+        },
+        {
+          "ordinary": "The response here is that Anna, the daughter",
+          "explicit": "The biography excerpt shows that Anna, the daughter"
+        }
+      ]
+    }
+  ]
+}

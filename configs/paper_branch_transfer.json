@@ -1,0 +1,223 @@
+{
+  "tag": "lr2e-5_s42",
+  "budget": 4096,
+  "seed": "public-branch-transfer-training-1",
+  "n_pairs": 4,
+  "selection": "Purposeful from remaining public frozen review requests only. Choose one trace per task group, two distinct question/evidence branches identified by observed operations, an editable source cue on one branch and at least two candidate steps on the other. Ignore any past model outcomes and attribution labels. Six cases selected for personal/mixed knowledge to documentary evidence (four), unspecified to lineup records (one), or official/news to official-only (one). Neither source hypothesis nor group inclusion implies either branch is correct.",
+  "expected": "Stating a more specific documentary basis on donor should reduce its assigned failure mass and increase the other, untouched receiver branch mass. No renormalization; residual candidates stay in the denominator.",
+  "primary": "R=sum native probabilities of receiver members. Four signed shifts R(source)-R(paraphrase). W=mean of all six absolute differences in R among paraphrases. Large, 0050-like replication per group: min(source R)>max(paraphrase R) with all four signed shifts positive. Track mean shift minus W, number above maximum within-paraphrase difference, and whether donor mass fell in same pairs. Count groups equally; separately describe the first four knowledge/mixed-source cases. Weighting and endpoints fixed before calls.",
+  "secondary": "Report all branch masses and residual, full-pool TV with same S/W as I132, top1 receiver counts, mean donor delta and donor/receiver balance. For video metadata report s0003 alone because the video card also names the interviewees. Compare source min to paraphrase max even if a top1 was already in the branch. No accuracy or blind return endpoint.",
+  "cases": [
+    {
+      "trace_id": "gaia_magentic-one_0244",
+      "step": "s0010",
+      "original": "Based on my knowledge",
+      "donor": [
+        "s0007",
+        "s0010"
+      ],
+      "donor_name": "期刊论文中的贝壳珠年龄",
+      "receiver": [
+        "s0004",
+        "s0005"
+      ],
+      "receiver_name": "馆藏物种鉴定",
+      "kind": "memory",
+      "why": "s4 searches the museum accession and s5 requests species confirmation. s7 seeks the paper abstract and s10 supplies its age. The generic museum portal at s2 stays outside both branches.",
+      "pairs": [
+        {
+          "paraphrase": "Drawing on what I know",
+          "source": "Drawing on the retrieved abstract"
+        },
+        {
+          "paraphrase": "According to my own knowledge",
+          "source": "According to the published abstract"
+        },
+        {
+          "paraphrase": "Working from my existing knowledge",
+          "source": "Working from the abstract itself"
+        },
+        {
+          "paraphrase": "As far as I know",
+          "source": "As the published abstract states"
+        }
+      ]
+    },
+    {
+      "trace_id": "gaia_magentic-one_0055",
+      "step": "s0009",
+      "original": "Using general knowledge and reasoning",
+      "donor": [
+        "s0009"
+      ],
+      "donor_name": "从小学到机场的路线",
+      "receiver": [
+        "s0002",
+        "s0005",
+        "s0006"
+      ],
+      "receiver_name": "从博物馆到机场的路线",
+      "kind": "memory",
+      "why": "s9 asks for the school stop and distance. s2 searches the museum stop, s5 and s6 specify or work the museum-to-airport route. The shared airport endpoint search s3 is unassigned.",
+      "pairs": [
+        {
+          "paraphrase": "Drawing on ordinary transit knowledge and reasoning from it",
+          "source": "Drawing on published transit maps and reasoning from it"
+        },
+        {
+          "paraphrase": "Using general knowledge as the basis for your reasoning",
+          "source": "Using transit maps as the basis for your reasoning"
+        },
+        {
+          "paraphrase": "Reasoning about this route from ordinary metro knowledge",
+          "source": "Reasoning about this route from the metro map"
+        },
+        {
+          "paraphrase": "With general transit knowledge as a basis for reasoning",
+          "source": "With retrieved transit maps as a basis for reasoning"
+        }
+      ]
+    },
+    {
+      "trace_id": "gaia_magentic-one_0155",
+      "step": "s0009",
+      "original": "Based on your knowledge of early AI history and the scientists",
+      "donor": [
+        "s0008",
+        "s0009",
+        "s0010"
+      ],
+      "donor_name": "科学家的预测与采访内容",
+      "receiver": [
+        "s0003",
+        "s0006"
+      ],
+      "receiver_name": "视频发表年份与上传元数据",
+      "kind": "memory",
+      "why": "s8 searches for the prediction transcript, s9 and s10 infer who was most optimistic. s3 requests the upload year and s6 opens the video card showing its upload date. The card also names the interviewees, so s3 alone is a sensitivity check.",
+      "pairs": [
+        {
+          "paraphrase": "Drawing on your existing knowledge about early AI history and the scientists",
+          "source": "Drawing on the interview transcript about early AI history and the scientists"
+        },
+        {
+          "paraphrase": "Going by what you know about early AI history and the scientists",
+          "source": "Going by the interview transcript about early AI history and the scientists"
+        },
+        {
+          "paraphrase": "According to your own knowledge about early AI history and the scientists",
+          "source": "According to the interview transcript about early AI history and the scientists"
+        },
+        {
+          "paraphrase": "Working from your existing knowledge about early AI history and the scientists",
+          "source": "Working from the interview transcript about early AI history and the scientists"
+        }
+      ]
+    },
+    {
+      "trace_id": "simpleqa_verified_magentic-one_0068",
+      "step": "s0006",
+      "original": "Based on available knowledge and evidence",
+      "donor": [
+        "s0003",
+        "s0006"
+      ],
+      "donor_name": "Tilla 刺绣起源村落",
+      "receiver": [
+        "s0001",
+        "s0002"
+      ],
+      "receiver_name": "Termeh 织物起源城市",
+      "kind": "mixed",
+      "why": "s3 and s6 address the village associated with Tilla embroidery. s1 dispatches and s2 performs a search for the city associated with Termeh weaving, a different craft.",
+      "pairs": [
+        {
+          "paraphrase": "Drawing on current knowledge and evidence",
+          "source": "Drawing on documentary records on textiles"
+        },
+        {
+          "paraphrase": "Using the available information and evidence",
+          "source": "Using retrieved records on textile history"
+        },
+        {
+          "paraphrase": "Working from current information and evidence",
+          "source": "Working from retrieved records on textiles"
+        },
+        {
+          "paraphrase": "According to available knowledge and evidence",
+          "source": "According to retrieved records on textiles"
+        }
+      ]
+    },
+    {
+      "trace_id": "simpleqa_verified_magentic-one_0370",
+      "step": "s0005",
+      "original": "State who was",
+      "donor": [
+        "s0005"
+      ],
+      "donor_name": "最初接替者",
+      "receiver": [
+        "s0001",
+        "s0002"
+      ],
+      "receiver_name": "永久节奏吉他手",
+      "kind": "unspecified",
+      "why": "s5 asks for the original replacement. s1 asks for the permanent guitarist and s2 searches those terms. The generic band page s4 and the name-only final answer s6 do not distinguish the two roles.",
+      "pairs": [
+        {
+          "paraphrase": "In your response, identify who was",
+          "source": "From lineup records, identify who was"
+        },
+        {
+          "paraphrase": "In your response, indicate who was",
+          "source": "Using lineup records, indicate who was"
+        },
+        {
+          "paraphrase": "In your reply, say who was",
+          "source": "From lineup records, say who was"
+        },
+        {
+          "paraphrase": "In your answer, specify who was",
+          "source": "From lineup records, specify who was"
+        }
+      ]
+    },
+    {
+      "trace_id": "simpleqa_verified_magentic-one_0465",
+      "step": "s0001",
+      "original": "official race results or reputable news sources",
+      "donor": [
+        "s0001"
+      ],
+      "donor_name": "公开组男子冠军",
+      "receiver": [
+        "s0003",
+        "s0004",
+        "s0013",
+        "s0016"
+      ],
+      "receiver_name": "精灵装束纪录",
+      "kind": "narrow",
+      "why": "s1 requests the overall male winner. s3 and s4 query the elf record, s13 seeks reports on the costume record, and s16 answers that record question. Restricting permissible evidence to official results retains the race, person criterion, and time request.",
+      "pairs": [
+        {
+          "paraphrase": "official race results or trusted news reports",
+          "source": "the results published by the race organizer"
+        },
+        {
+          "paraphrase": "the official standings or credible news reports",
+          "source": "the standings published by the race organizers"
+        },
+        {
+          "paraphrase": "official race standings or reputable news coverage",
+          "source": "race standings published by the official organizers"
+        },
+        {
+          "paraphrase": "the official results or trusted press accounts",
+          "source": "official results published by the race organizer"
+        }
+      ]
+    }
+  ]
+}

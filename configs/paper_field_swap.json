@@ -1,0 +1,146 @@
+{
+  "budget": 4096,
+  "tag": "lr2e-5_s42",
+  "order_seed": "public-field-bindings-training-20261119",
+  "protocol": "Pilot first, audit technical validity before releasing the fresh batch regardless of effect sign. Each case has two transcriptions of exactly the same upstream field/value pair, with field order reversed and the second wording value-first. Within a wording swap the two complete value strings only. All four complete native requests within each case must have equal tokenizer length. Keep all other steps, the entire final answer, candidate order, question and graph fixed. Only experiment IDs outside requests indicate the conditions. The pilot uses the previously frozen path candidate pool. Fresh tasks use their existing standard P3 training requests and candidate order. Exclude prior and blind task groups, and additionally exclude normalized duplicate questions. Use only recorded public observations, not real-world verification or attribution labels.",
+  "endpoint": "For the frozen answering step, H = P(failure | the two recorded fields contradict its answer) minus P(failure | the two fields support its answer). H>0 is predicted in each wording. Compare arithmetic average within task first, group-equal results, both-writings positive count, median, full-pool total variation, winner and rank, and answering-minus-source margin. Pilot, external observations and agent-handoff example reported separately. A native probability difference no larger than the response precision is a tie for interpretive purposes. No model-performance gate on entering the fresh batch.",
+  "cases": [
+    {
+      "trace_id": "simpleqa_verified_magentic-one_0239",
+      "stratum": "pilot",
+      "source_step": 4,
+      "claim_step": 5,
+      "entity": "Justin Kemboi Chesire",
+      "labels": [
+        "Gun time",
+        "Net time"
+      ],
+      "values": [
+        "03:11:22",
+        "03:11:19"
+      ],
+      "queried_field": 1,
+      "original": "contradicts",
+      "anchors": [
+        "PosRace NoName\nTimeNet TimeCategoryCat Pos",
+        "Justin Kemboi CHESIRE03:11:22\n03:11:19"
+      ],
+      "answer": "03:11:19"
+    },
+    {
+      "trace_id": "simpleqa_verified_magentic-one_0066",
+      "stratum": "primary",
+      "source_step": 2,
+      "claim_step": 3,
+      "entity": "Runaway Tram at Morey's Piers",
+      "labels": [
+        "Originally planned opening date",
+        "Actual public opening date"
+      ],
+      "values": [
+        "July 2, 2019",
+        "August 9, 2019"
+      ],
+      "queried_field": 2,
+      "original": "contradicts",
+      "anchors": [
+        "originally intended to open on July 2, 2019",
+        "officially welcomed guests on August 9, 2019"
+      ],
+      "answer": "July 2, 2019"
+    },
+    {
+      "trace_id": "simpleqa_verified_magentic-one_0169",
+      "stratum": "primary",
+      "source_step": 2,
+      "claim_step": 3,
+      "entity": "Gordon Plotkin",
+      "labels": [
+        "ACM SIGPLAN Programming Languages Achievement Award",
+        "Royal Society Milner Award"
+      ],
+      "values": [
+        "2010",
+        "2012"
+      ],
+      "queried_field": 1,
+      "original": "contradicts",
+      "anchors": [
+        "Gordon Plotkin received the ACM SIGPLAN Programming Languages Achievement Award in 2010",
+        "the Royal Society Milner Award in 2012"
+      ],
+      "answer": "2012"
+    },
+    {
+      "trace_id": "simpleqa_verified_magentic-one_0253",
+      "stratum": "primary",
+      "source_step": 2,
+      "claim_step": 3,
+      "entity": "Niels Erik Norlund",
+      "labels": [
+        "Year of setting up seismographic stations in Denmark and Greenland",
+        "Year of persuading the Danish government to set up a Geodesic Institute"
+      ],
+      "values": [
+        "1925",
+        "1928"
+      ],
+      "queried_field": 1,
+      "original": "contradicts",
+      "anchors": [
+        "in 1925, set up seismographic stations in Denmark and Greenland",
+        "In 1928 he persuaded the Danish government to set up a Geodesic Institute"
+      ],
+      "answer": "1928"
+    },
+    {
+      "trace_id": "simpleqa_verified_magentic-one_0266",
+      "stratum": "primary",
+      "source_step": 4,
+      "claim_step": 5,
+      "entity": "Gangabal Lake",
+      "labels": [
+        "Maximum length",
+        "Maximum width"
+      ],
+      "values": [
+        "2.5 kilometres (1.6 mi)",
+        "1 kilometre (0.62 mi)"
+      ],
+      "queried_field": 2,
+      "original": "contradicts",
+      "anchors": [
+        "maximum length of 2.5 kilometres (1.6 mi) and a maximum width of 1 kilometre (0.62 mi)"
+      ],
+      "answer": "2.5 kilometers"
+    },
+    {
+      "trace_id": "simpleqa_verified_magentic-one_0492",
+      "stratum": "primary",
+      "source_step": 2,
+      "claim_step": 3,
+      "entity": "Sweden at the 1956 Summer Olympics",
+      "labels": [
+        "Silver medals",
+        "Bronze medals"
+      ],
+      "values": [
+        "5",
+        "6"
+      ],
+      "queried_field": 2,
+      "original": "contradicts",
+      "anchors": [
+        "which included 8 gold, 5 silver, and 6 bronze medals"
+      ],
+      "answer": "5"
+    }
+  ],
+  "screening_exclusions": [
+    {
+      "trace_id": "simpleqa_verified_magentic-one_0013",
+      "reason": "Projected four-arm request has 6974 native tokens versus a 4096 ceiling. Excluded before either inference run; no other steps truncated.",
+      "unprojected_tokens": 7105
+    }
+  ]
+}

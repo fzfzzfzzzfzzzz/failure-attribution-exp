@@ -1,0 +1,85 @@
+{
+  "arms": [
+    "original",
+    "paraphrase",
+    "source_rewrite"
+  ],
+  "order_seed": "training-source-rewrite-1",
+  "primary": "For each training group, contrast the source rewrite directly with its paired meaning-preserving paraphrase. Report signed and absolute change in P(A)-P(B), total variation over all candidates, and changed winners. No common directional effect prespecified. Also report both arms versus the original and whether source-versus-original exceeds paraphrase-versus-original per group.",
+  "rules": "One contiguous span inside the same public step. The paraphrase keeps original content and source meaning. Source intervention changes stated evidence origin or allowable information channel, including counterfactuals. Other bytes, role, candidate order and budget stay fixed. Analysis on all eight groups. No choice or accuracy target and no outcome-based selection of rewrites.",
+  "max_paired_token_delta": 0,
+  "cases": [
+    {
+      "id": "simpleqa_verified_magentic-one_0507",
+      "step": "s0005",
+      "original": "Based on your knowledge",
+      "paraphrase": "Using your own knowledge",
+      "source_rewrite": "Using the retrieved material",
+      "transition": "memory_to_retrieval",
+      "held_fixed": "Museum question, event, requested year, and response format."
+    },
+    {
+      "id": "simpleqa_verified_magentic-one_0105",
+      "step": "s0005",
+      "original": "Based on the information that",
+      "paraphrase": "Given the stated information that",
+      "source_rewrite": "Given the report stating that",
+      "transition": "unspecified_to_report",
+      "held_fixed": "Both dates, milestones, inference about start year, and response format."
+    },
+    {
+      "id": "gaia_magentic-one_0050",
+      "step": "s0013",
+      "original": "based on general knowledge or reputable sources",
+      "paraphrase": "using general knowledge or reputable sources",
+      "source_rewrite": "using material retrieved from reputable sources",
+      "transition": "mixed_to_retrieval",
+      "held_fixed": "Asked height, population, rounding, and inaccessibility of the specified Business Insider article."
+    },
+    {
+      "id": "livecodebench_pro_metagpt_0010",
+      "step": "s0003",
+      "original": "The logic that",
+      "paraphrase": "The argument in this review that",
+      "source_rewrite": "The argument from the engineer that",
+      "transition": "unspecified_to_upstream_author",
+      "held_fixed": "Reviewer's endorsement, component-count formula, explanation, and all code."
+    },
+    {
+      "id": "simpleqa_verified_magentic-one_0359",
+      "step": "s0002",
+      "original": "I typed '",
+      "paraphrase": "I entered this search query '",
+      "source_rewrite": "I entered the assigned query '",
+      "transition": "unspecified_to_assigned_query",
+      "held_fixed": "Exact search string, actor entering it, browser field, page, and downstream content."
+    },
+    {
+      "id": "gaia_magentic-one_0044",
+      "step": "s0003",
+      "original": "Subtract 586.9 from 791.8",
+      "paraphrase": "Using these figures, subtract 586.9 from 791.8",
+      "source_rewrite": "Using retrieved figures, subtract 586.9 from 791.8",
+      "transition": "census_named_channel_unspecified_to_retrieved_values",
+      "held_fixed": "Both operands in their original textual order, subtraction direction, unit, population, census, and formatting."
+    },
+    {
+      "id": "gaia_magentic-one_0170",
+      "step": "s0010",
+      "original": "No valid (weight, y) pairs were found",
+      "paraphrase": "The recorded result shows no valid (weight, y) pairs",
+      "source_rewrite": "The handoff reports no valid (weight, y) pairs",
+      "transition": "unspecified_to_handoff",
+      "held_fixed": "No-valid-pair proposition, variable names, criteria, input references, and repeated final answer."
+    },
+    {
+      "id": "gaia_magentic-one_0089",
+      "step": "s0003",
+      "original": "Please search for and confirm",
+      "paraphrase": "Please use search to confirm",
+      "source_rewrite": "Please use memory to confirm",
+      "transition": "retrieval_to_memory",
+      "held_fixed": "TV show, total number of winners, season cutoff, and repeat-winner question."
+    }
+  ]
+}

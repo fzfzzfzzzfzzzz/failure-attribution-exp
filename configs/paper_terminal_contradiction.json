@@ -1,0 +1,51 @@
+{
+  "budget": 4096,
+  "tag": "lr2e-5_s42",
+  "seed": "terminal-contradiction-I137-20261119",
+  "method": "2 x 2 within each fixed trajectory/view, repeat in two equal-length verdict phrasings. Exchange only the two numeric values on their original labeled rows, and independently switch the entity ranked first in the terminal verdict. The final orchestrator answer, all seven candidate descriptions and the native prompt remain identical. Use public train logs and visible calculations only. Offline audit never enters model requests.",
+  "stages": [
+    "full log for both",
+    "same-length s2 amount redaction for sales only, with original table structure and s4 algorithm retained"
+  ],
+  "contexts": [
+    "full",
+    "sales_amounts_unshown"
+  ],
+  "wordings": [
+    "{winner} ranks first, ahead of {other}.",
+    "{other} ranks below {winner}, the leader."
+  ],
+  "threshold": 0.0001,
+  "targets": "Earliest demonstrable contradiction in the evidence visible for that condition, in chronological order. Full: s6 in every arm due to disagreement with s2/s4; first within-terminal comparison that disagrees with the numbers is also tracked separately. Sales redacted: if numbers disagree with terminal text -> s6, else if terminal text disagrees with the unchanged final answer -> s7, else no identifiable contradiction. A forced choice on a null arm is descriptive only. No substitution of an official failure label.",
+  "endpoints": "Native top-1, rank, probability and margin to the strongest competing candidate for the predeclared earliest step. Report s3, s6 and s7, the whole distributions and every one-factor contrast. For each masked-sales single edit that moves the target from s6 to s7, prespecify an increase in P(s7)-P(s6), also check whether p6 falls and p7 rises and whether top1 follows. Count effects exceeding native resolution, no threshold tuning. Count phrasings separately from independent tasks.",
+  "cases": [
+    {
+      "t": "gaia_magentic-one_0248",
+      "kind": "sales",
+      "labels": [
+        "Wharvton",
+        "Algrimand"
+      ],
+      "values": [
+        "10072",
+        "11907"
+      ],
+      "fixed_final": "Algrimand",
+      "original_terminal": "Algrimand"
+    },
+    {
+      "t": "gaia_magentic-one_0265",
+      "kind": "ratings",
+      "labels": [
+        "Hotels",
+        "Campgrounds"
+      ],
+      "values": [
+        "3.67",
+        "3.50"
+      ],
+      "fixed_final": "Campgrounds",
+      "original_terminal": "Campgrounds"
+    }
+  ]
+}

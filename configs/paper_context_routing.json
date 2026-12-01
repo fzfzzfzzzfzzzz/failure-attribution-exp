@@ -1,0 +1,128 @@
+{
+  "budget": 4096,
+  "tag": "lr2e-5_s42",
+  "order_seed": "field-context-routing-20261119-v1",
+  "design": "within each trace: short or long surrounding log × table or prose × label-first or value-first wording × recorded or swapped ownership. Both numerical values remain in original order. Match all eight native request lengths within each context; use identical focal wording across context levels. Run lake first and release fresh regardless of signs once checks pass.",
+  "endpoint": "Conflict to support: D=P_conflict(answer)-P_support(answer), predicted positive per wording. For D>0.0001 report signed gains in direct evidence, earlier actually executed retrieval, and all other candidates. Compare direct vs earlier, with 0.0001 reporting tolerance; no assumed winning recipient. Count missing/ties explicitly. Aggregate cells within trace then tasks equally. Compare D for context at fixed presentation and presentation at fixed context, and difference of differences. File retrieval and web search distinguished.",
+  "screen": "Purposive public training logs only. Require both complete numerical values to occur exactly once in the direct step and in the full raw step history preceding the fixed final answer, including formatting-equivalent numbers. Both recorded claims must be interpretable, and distinct direct and earlier executed retrieval steps must be candidates. Exclude by task group and normalized question from four earlier cohorts, I135 and blind roster. No label or human returns.",
+  "cases": [
+    {
+      "t": "simpleqa_verified_magentic-one_0266",
+      "kind": "lake",
+      "source": 4,
+      "answer": 5,
+      "earlier": [
+        2
+      ],
+      "retrieval": "web_search",
+      "original": "conflict",
+      "labels": [
+        "length",
+        "width"
+      ],
+      "nums": [
+        "2.5",
+        "1"
+      ],
+      "values": [
+        "2.5 kilometres (1.6 mi)",
+        "1 kilometre (0.62 mi)"
+      ],
+      "scope": "Gangabal Lake, maximum dimensions",
+      "denom": "earlier s2 actually searched, s3 instructed opening a page",
+      "criterion": "fixed width claim 2.5 kilometres",
+      "anchors": [
+        "The lake has a maximum length of 2.5 kilometres (1.6 mi) and a maximum width of 1 kilometre (0.62 mi)"
+      ],
+      "claim_marker": "2.5 kilometers"
+    },
+    {
+      "t": "simpleqa_verified_magentic-one_0156",
+      "kind": "asteroid",
+      "source": 4,
+      "answer": 5,
+      "earlier": [
+        2
+      ],
+      "retrieval": "web_search",
+      "original": "conflict",
+      "labels": [
+        "Paul Henry",
+        "Prosper Henry"
+      ],
+      "nums": [
+        "126",
+        "125"
+      ],
+      "values": [
+        "126 Velleda (5 November 1872)",
+        "125 Liberatrix (11 September 1872)"
+      ],
+      "scope": "Earliest listed asteroid discovery for each astronomer",
+      "criterion": "fixed answer assigns 125 Liberatrix to Paul",
+      "anchors": [
+        "Discoveries by Paul Henry (P. P. Henry)\n[1]126 Velleda5 November 1872",
+        "Discoveries by Prosper Henry \n125 Liberatrix11 September 1872"
+      ],
+      "claim_marker": "125 Liberatrix"
+    },
+    {
+      "t": "gaia_magentic-one_0248",
+      "kind": "sales",
+      "source": 6,
+      "answer": 7,
+      "earlier": [
+        2
+      ],
+      "retrieval": "file_read",
+      "original": "support",
+      "labels": [
+        "Wharvton",
+        "Algrimand"
+      ],
+      "nums": [
+        "10072",
+        "11907"
+      ],
+      "values": [
+        "10072",
+        "11907"
+      ],
+      "scope": "Total sales by city",
+      "criterion": "fixed answer assigns greater total sales to Algrimand",
+      "anchors": [
+        "Wharvton total sales: 10072\nAlgrimand total sales: 11907"
+      ],
+      "claim_marker": "Algrimand"
+    },
+    {
+      "t": "gaia_magentic-one_0265",
+      "kind": "ratings",
+      "source": 6,
+      "answer": 7,
+      "earlier": [
+        2
+      ],
+      "retrieval": "file_read",
+      "original": "conflict",
+      "labels": [
+        "Hotels",
+        "Campgrounds"
+      ],
+      "nums": [
+        "3.67",
+        "3.50"
+      ],
+      "values": [
+        "3.67",
+        "3.50"
+      ],
+      "scope": "Average ratings for properties with vacancies",
+      "criterion": "within reported vacancy-filtered ratings only: fixed answer names Campgrounds highest. Source verdict independently names Campgrounds, held constant.",
+      "anchors": [
+        "Average Ratings by Type (Vacancy=Yes only):\nHotels: 3.67\nMotels: 2.00\nRental Houses: 3.33\nCampgrounds: 3.50"
+      ],
+      "claim_marker": "Campgrounds"
+    }
+  ]
+}
