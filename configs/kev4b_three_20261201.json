@@ -1,0 +1,13 @@
+{
+  "scope": "Three prospective native KEV-4B five-choice assays. Question text and candidate identities fixed. Fit per task on the 116 original development questions (232 total). Prior 192-question evaluation is historical and excluded from this replication.",
+  "evaluation": "96 previously unused AQuA-RAT test and 96 CommonsenseQA dev. Each independently assigned into confirm=64, reserve=32. No test-label use in menu generation, fitting, choice of challenger, tuning or prediction. Score only after all 192 predictions are frozen.",
+  "nominations": "One original inference nominates A=highest, B=second highest, ties lexicographic. Sort the other three by SHA256(seed,dataset,qid,id) and assign j,C,D. Thus j is outside the original top two without gold filtering. Full answer may be outside A and B.",
+  "assays": {
+    "deletion": "Head, tail and deleted j under each of two A/B orders. Primary incremental feature = min of the two changes in logit(B)-logit(A) comparing real tail deletion against the matched five-option tail parent; report signs, eligible flips and raw count of A/B/other truths. Four survivors retain absolute positions in the tail comparison; length and end boundary still change.",
+    "bystander": "Swap C and D with A,B,j fixed in place; repeat with B,A in the first two positions. Score both overall winner changes and direct A/B reversals. Test extra information over the two unswapped parent arrangements.",
+    "labels": "Fixed semantic text, fixed positions and original order. Rotate display/output keys A-E over all five cyclic shifts. Report content winner retention, loss to B versus others, and per-key wins. Native to_record includes the key in option text and returns scores under that key; apply the inverse map to compare semantic content."
+  },
+  "comparisons": "Each arm plus original; joint arm; base role probabilities; for each arm, mean complete-menu probabilities over an equal number of DISTINCT requests including the original query. Prefixes of the same frozen 13-control order. Reuse exact legacy logits only under identical evidence, model, instruction, order and display keys.",
+  "readout": "Task-specific three-role L2=0.1 regression, using original conditional probabilities to retain the full tail. Evaluate top1, rescues, harms, multiclass and risk NLL, candidate B, paired question-group uncertainty. Report both fresh panels and all supplied outcomes. Intervals describe single contrasts, without multiplicity correction.",
+  "compute": "Native single-menu BF16 offline; RTX 3090 on a checked free GPU on a shared lab server. Do not run on a busy card. Store stage manifests, raw logits and device/model identity; counts in the report exclude separate smoke calls."
+}

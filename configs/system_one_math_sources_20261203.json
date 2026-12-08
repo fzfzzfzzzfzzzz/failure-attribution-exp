@@ -1,0 +1,64 @@
+{
+  "remote": {
+    "abstract_algebra.parquet": {
+      "url": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/abstract_algebra/test-00000-of-00001.parquet",
+      "sha256": "92338cdcdb43d2871691ef9a0e125e633ca57335ed635a635fe6dead94f224c2"
+    },
+    "elementary_mathematics.parquet": {
+      "url": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/elementary_mathematics/test-00000-of-00001.parquet",
+      "sha256": "9cb645300084d3b7ff8af98efef034068f8c8780f06017e2ebf21d33beb2fc61"
+    },
+    "high_school_mathematics.parquet": {
+      "url": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/high_school_mathematics/test-00000-of-00001.parquet",
+      "sha256": "310628511fac990528ecac65634fa1ab924ce2d4aad7a7d9cded06db17f6cf7d"
+    },
+    "college_mathematics.parquet": {
+      "url": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/college_mathematics/test-00000-of-00001.parquet",
+      "sha256": "f57b57e992d03d07a05c6f8f328a14a49870f61d91e8e525a062644e234bf4f0"
+    },
+    "high_school_statistics.parquet": {
+      "url": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/high_school_statistics/test-00000-of-00001.parquet",
+      "sha256": "4922828bda3ae4c4470e95d8fa809e3abe18f6239047b21d675267ebefb1c691"
+    },
+    "formal_logic.parquet": {
+      "url": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/formal_logic/test-00000-of-00001.parquet",
+      "sha256": "a9f917e01461be6ef71bf32248bf10c3a0580d2fef641255b265131bf29d876c"
+    },
+    "mmlupro.parquet": {
+      "url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet",
+      "sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8"
+    },
+    "gsm8k.parquet": {
+      "url": "https://huggingface.co/datasets/openai/gsm8k/resolve/740312add88f781978c0658806c59bc2815b9866/main/test-00000-of-00001.parquet",
+      "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+    },
+    "tal.jsonl": {
+      "url": "https://huggingface.co/datasets/math-eval/TAL-SCQ5K/resolve/dd36394bb5c6cd27ddf9a7e2f5781e2896493884/TAL-SCQ5K-EN/test.jsonl",
+      "sha256": "9847f03c7a28941fda5605c0641c7fa38d692edcbd6d436ba4b5823ec529b839"
+    },
+    "sat.jsonl": {
+      "url": "https://raw.githubusercontent.com/ruixiangcui/AGIEval/84ab72d94318290aad2e4ec820d535a95a1f7552/data/v1/sat-math.jsonl",
+      "sha256": "9cde4c0522b6196852a5562db6e72bf8817b4802822db0fc10013d1becdab3c3"
+    },
+    "mathqa.zip": {
+      "url": "https://math-qa.github.io/math-QA/data/MathQA.zip",
+      "sha256": "7344f30456a7aef3176d4866cc953b35b41bec44eda6b00cdbcfde2876b2f07a"
+    },
+    "aqua_test_26b64ed.jsonl": {
+      "url": "https://raw.githubusercontent.com/google-deepmind/AQuA/26b64ed1f22208c6742f47df547dfd65088ec30d/test.json",
+      "sha256": "de41581881ef95c5588c44ddc701c77fd480839241dd422a0d181262af24520c"
+    },
+    "commonsenseqa.jsonl": {
+      "url": "https://s3.amazonaws.com/commensenseqa/dev_rand_split.jsonl",
+      "sha256": "3210497fdaae614ac085d9eb873dd7f4d49b6f965a93adadc803e1229fd8a02a"
+    }
+  },
+  "project": {
+    "results/system_one_d123_20261202/confirm.jsonl": "7fbff06fc196a7bb66bda8100091786cbeda71d41c36ebb9f6ef0404fe129b7f",
+    "results/system_one_d123_20261202/labels/confirm.jsonl": "ab1c5b2202e86480b459bc8f7a6180d0cf4208f793258b3b9c0aa0459721b161",
+    "results/system_one_d123_20261202/who_regression.jsonl": "395270cdf81a53d080826996f38555228ccb6f8ca83a3a52e43ba9cbe8e2985a",
+    "results/system_one_d123_20261202/labels/who_regression.jsonl": "d0178d974c1e7c7dfcda62827e551e76759e97b27f55e11fdbe8b2e5b33798c2",
+    "results/system_one_d46_20261203/public.jsonl": "85b25260231f0eec3e4a7398f5df96315b7e480ce36ff716573f44d662dca2a7",
+    "results/system_one_d46_20261203/labels.jsonl": "71a6d66ec5c84ab4ee656b08fac74c3696e4a95e589f18fc8a0b117e531c57d2"
+  }
+}

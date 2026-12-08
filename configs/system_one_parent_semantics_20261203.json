@@ -1,0 +1,6 @@
+{
+  "scope": "Secondary, descriptive development diagnostic. No weight changes, model selection or confirmation gate.",
+  "contrast": "For shift and same-depth donor against own, compute the final arithmetic digit implied by the argmax of each channel and the visible final operation. Only the scoring script evaluates that operation. The model sees neither implied answer.",
+  "eligible": "Both implied final digits must be distinct and present in the candidate menu. Keep every dev row with eligibility and exclusion reason; if either posterior has tied maxima it has no unique semantic digit.",
+  "summaries": "Per arm, seed, depth and intervention: eligible count, change in the logit margin of new vs old implied candidate, number of old-to-new and new-to-old top choice switches, and new-choice gains and losses vs all alternatives. Descriptive only, no threshold fitted to development results."
+}

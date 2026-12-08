@@ -1,0 +1,19 @@
+{
+  "cohort": "system-one-recovery-panel-v1",
+  "seed": 20261202,
+  "splits": "96 training examples, 28 routing-development examples, 28 within-source evaluation examples. No upstream test or locked Who&When items. Motivating example is diagnostic only.",
+  "primary_reference": "E2 greedy bare-base same-prompt generation, at most 640 new tokens. Final parsed stable ID or abstention. Abstentions count as incorrect.",
+  "primary_native": "E0 native public serializer and deployed Pointer Head",
+  "C": {
+    "signal": "top1_minus_top2_native_probability",
+    "thresholds": "Per task, linear quantiles of development margins at 0.25, 0.50, 0.75; route if margin <= threshold. Freeze before evaluation joins. Report all budgets; primary 0.50. Labels unused in threshold fitting.",
+    "invalid_rule": "Keep native decision when routed E2 abstains.",
+    "random_control": "Deterministic SHA256 ranking stratified by task and split, same realized number of fallback calls as margin policy; also report expected accuracy over uniform same-count routing.",
+    "oracle": "Only route when E0 wrong and E2 correct. Retrospective budget-unconstrained upper bound."
+  },
+  "E5": {
+    "historical": "Reanalyze existing 64-item AQuA evidence and matched decision-state letter readout, verifying archived raw file hashes, separately from new panels.",
+    "controlled": "Give last equation's input register value in words. Compare true versus identically formatted false digit. Both derived from public assignments only. Never supply requested output register value as an asserted result."
+  },
+  "analysis": "Group by question ID. Report absolute counts, W2C/C2W/RR with denominators and paired 95% bootstrap intervals for net change stratified by task; development and evaluation separate. Report abstentions, forward counts and generated tokens. Timing comparisons acknowledge separate devices, batching, and replay. All results exploratory."
+}

@@ -1,0 +1,19 @@
+{
+  "public_sha256": "6f6a7745c09e12dd4cb8d89d0ead8f2b162e48938fcfd791394cf3e1fa064f96",
+  "scope": "Zero-shot native choice on the original ordered menu with no text generation or added evidence. This is an exploratory comparison on existing research panels.",
+  "models": {
+    "kev4b": "Reuse archived native predictions matched by question and option IDs; use the original recorded choice in the presence of rounded probabilities.",
+    "jeff": "jgeuter/Jeff-1.1-Qwen-4B; same-size comparison with Kev-4B; reasoning off",
+    "clef": "Cloudflare/clef-flash; compare to historical Kev-4B and same-size Kev-9B",
+    "kev9b": "jaredpalmer/kev-9b; additional size-matched control selected before any new predictions were scored"
+  },
+  "primary": "Top-1 by dataset, with benchmark step accuracy on Who&When-Pro. Do not pool unlike tasks for an overall winner.",
+  "paired": "Count gains, regressions and disagreements. Compute paired percentile bootstrap intervals with 10000 resamples, seed 20261203. Resample task groups for Who&When-Pro and questions within original panel for other datasets.",
+  "secondary": "Who&When-Pro agent and joint accuracy use the archived public actor and gold step rules. Inspect original historical splits and full probability vectors.",
+  "context_limit": "Use the exact stored question and ordered options; require no silent truncation.",
+  "fact_following": {
+    "public_sha256": "d9247fb3c88e8620341c430e7a1a275c3fb72f5cbac309f32724f011355e599b",
+    "source": "Historical system_one_fact_following_20261203, 68 short public endpoints. Keep this secondary diagnostic separate from the 270 original rows.",
+    "metric": "Count edits for which the original and revised choices are both correct; also count simultaneous increases in new-gold probability and decreases in old-gold probability. Tabulate by historical panel and family."
+  }
+}

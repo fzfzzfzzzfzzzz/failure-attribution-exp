@@ -1,0 +1,10 @@
+{
+  "primary": "Frozen KEV plus optional residual head. All method/seed outcomes are retained. The deployment candidate is the highest mean synthetic-development accuracy among M1-M5 averaged over fixed seeds, ties resolved by smaller K then method ID. Include M0 regardless of performance.",
+  "conditional_checks": "For a useful deployment candidate require at least +5 percentage points synthetic accuracy versus the matched M0 on the new synthetic confirmation split, at most 5 points CSQA loss on 32 new items, and <=1.5 times both mean and P95 singleton latency versus M0 under the same protocol. Report 1.25x and 2x descriptively. Report actual throughput and sampling uncertainty; these are exploratory conditions.",
+  "factorial": {"M0":"native single full encoding; no trained residual","M1":"K1 answer","M2":"K1 answer + 0.5 state CE","M3":"shared K2 answer","M4":"shared K2 answer + 0.5 state CE","M5":"two distinct update blocks K2 + 0.5 state CE, compute-matched to M4, more parameters"},
+  "sensitivity": "Separately train shared K4 answer and K4 answer + state at same exposure. Never substitute these for the primary development choice. Dev-only channel perturbations descriptive.",
+  "seeds":[101,211,307],
+  "reference": "Same bare Qwen checkpoint, raw E2 prompt, greedy 1536 token limit and original final-letter parser. Coverage: all 64 new real questions and fixed 8 synthetic confirmations at each depth. No generated evidence in D1-D3 model inputs. Other samples RR unavailable.",
+  "inference": "Exactly one full KEV backbone pass across candidates, one or two small recurrent iterations in main matrix, optional K4. State heads and reference execution are off the deployment path. For historical regression distinguish serving E0 from matched single-pass M0.",
+  "uncertainty": "Use paired base-question bootstrap: within synthetic depth or real task, average within item across seeds for multiseed comparisons. Report seed-specific counts and variation separately. Variants share their base group. No hypothesis or hyperparameter selection using confirm/ood/real_confirm/variants_confirm labels."
+}

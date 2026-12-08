@@ -1,0 +1,12 @@
+{
+  "model": "native KEV-4B, stable candidate identities, unchanged prompt and adapter",
+  "development": "272 historical original problems for scout, 232 five-choice problems for crossed and trio. Fit each task separately.",
+  "prospective_evaluation": "64 confirm + 32 reserve in each of CommonsenseQA dev and AQuA-RAT test. All fresh predictions for each method fixed before evaluating either panel. Panels are disjoint subsets of the same source per task.",
+  "families": {
+    "scout": "6 complete menus + 5 single deletions. Compare real deletions with parent-masked scores and 11 complete permutations. Higher fraction of A losing while present predicts A wrong; evaluate frozen risk and conditional challenger models.",
+    "crossed": "Original and reverse, then remove each option from each order. Primary flag: for at least one common omission j other than A, A loses in BOTH orders. Compare error rate flagged vs unflagged. Compare regression using single menu, two full orders, matched masks, real submenus, and 12 complete permutations.",
+    "trio": "6 complete + 5 single deletions nominate challenger X blind. Two hash-selected distinct companions k, with [A,X,k] and [X,A,k] for each. Primary flag: X logits strictly above A in all four. Evaluate gold A, X and outside both, conditioned on flag; compare scout-only and augmented three-class readout, and 15 complete permutations."
+  },
+  "interpretation": "A potential feature for a task must show the prespecified directional contrast on both separately frozen panels with counts, or be explicitly labeled exploratory. A ranking improvement must be assessed on all questions against the original and an equal-query complete-order control with paired uncertainty. No tuning on fresh labels. Multiple families and tasks imply descriptive individual 95% intervals.",
+  "exclusions": "No new inference for Who&When, whose candidate counts and large-menu design differ; no extrapolation from five-choice tasks. Gold may score a prediction but cannot generate any menu, choose a challenger, or determine a test-time threshold."
+}

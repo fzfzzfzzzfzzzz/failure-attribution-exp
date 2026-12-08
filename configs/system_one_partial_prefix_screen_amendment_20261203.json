@@ -1,0 +1,7 @@
+{
+  "decision_time": "During score-blind inspection of actual decoded prefixes, before reading KEV predictions, labels or scores for this experiment.",
+  "observation": "Two archived Who&When continuations begin with a menu letter A alone on its own line, then an opening think marker. Initial cleaning retained A. Other length-matched truncated fragments can consist entirely of punctuation.",
+  "remedy": "Treat a standalone displayed choice letter on its own line as an answer boundary. A paired truncation that leaves only punctuation, whitespace, or an isolated display letter on either side is assigned zero usable tokens for both. Preserve every question. Apply the same rule to both panels, keep initial inputs separately and use strict-version files for scoring. Preserve donor mapping, budget, comparison arms, model, and advancement rule.",
+  "old_files": "results/system_one_partial_prefix_20261203/{archived,blind}/interventions.jsonl",
+  "scored_files": "results/system_one_partial_prefix_20261203/{archived,blind}/strict/interventions.jsonl"
+}

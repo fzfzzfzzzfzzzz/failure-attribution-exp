@@ -1,0 +1,9 @@
+{
+  "status": "Exploratory development diagnostic frozen after the primary supplied-prefix evaluation. It cannot change the outcome of the preregistered development gate.",
+  "why": "Own-prefix addition after all options caused no top-1 flips vs no prefix on either real panel. Test the possibility that only the final decision query saw the supplied text.",
+  "sites": ["immediately before the first option opening marker (later candidate keys and decision can attend to text)", "immediately before the native decision marker, after all original candidate ends"],
+  "path": "Native single full causal sequence on each arm/site including direct same-path no-prefix control. Greedy top-1 native Pointer Head, fixed candidate IDs. Reindex candidate ends and decision position as necessary; use exactly the same added token IDs across sites. No native head training, no text generation, no final answer supplied.",
+  "real": "All 48 frozen option-blind-teacher development questions, strict primary 96-token files; no prefix plus own and same-task length-matched donor at each site. Treat all questions as one paired analysis, stratified by task.",
+  "oracle": "All 64 previously selected depth-4/8 development programs in results/system_one_d123_20261202/oracle_dev. Use the appended hint only: true_late and wrong_late, their token lengths must agree within question. Include the direct no-prefix path. No early/mid selection or other hint selection.",
+  "output": "Separate raw scores and position indices, own-minus-donor and true-minus-wrong paired uncertainty as well as within-item interaction (pre-options contrast minus pre-decide contrast). These comparisons distinguish position-dependent response to supplied content; numerically changed positions/context also change representations. No confirmation or new deployment claim."
+}

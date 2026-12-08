@@ -1,0 +1,14 @@
+{
+  "objective": "Existing native KEV five-choice data only. Contrast four nested probability readouts using canonical P, complete physical permutations R, original-relative-order deletion menus D, and R plus D.",
+  "single": "Primary single deletion. One canonical original, five noncanonical full orders (reverse and four nonzero cyclic shifts), five leave-one-out menus preserving the original relative order. Equal incremental cost of R and D.",
+  "pair": "Second manipulation. One canonical original, ten distinct noncanonical complete orders, each of ten distinct two-option subsets in its canonical relative order. Positive-direction binary scores only. Report official math test separately.",
+  "align": "Keep candidate content identity and its displayed letter fixed. Reorder and extract by semantic identity; do not use relabelled menus, reversed binary menus or labels to form features.",
+  "baseline": ["original log probability", "negative within-question average rank (higher for better-ranked answers)", "original logit minus strongest other original option"],
+  "probe_block": ["mean signed shift in centered surviving logit", "mean absolute shift in centered surviving logit", "mean change in fraction of surviving opponents beaten, with half for a tie"],
+  "feature_aggregation": "For each candidate average over measured menus where it survives; center columns across the five candidates. For each perturbed view the reference is the original logits on exactly the same surviving candidates. Zero probes for an unchanged conditional distribution.",
+  "model": "Dataset-specific candidate-shared conditional softmax, using existing fit_listwise, within-question centered features, historical-only RMS scaling, fixed L2=0.1 in every arm. Fit on historical questions only. No tuning on archived evaluation outcomes. P+R+D concatenates the blocks and uses no extra observations.",
+  "contrasts": {"R/P":["PR","P"], "D/P":["PD","P"], "RD/P":["PRD","P"], "D_after_R":["PRD","PR"], "R_after_D":["PRD","PD"]},
+  "components": "Compare log2 probability of the same official answer. Anchor original top from native logits for every arm. Binary log-score for whether original top is correct plus conditional log-score for the true alternative if original top was wrong (zero otherwise), all per full test question.",
+  "inference": "10,000 paired resamples of independent questions stratified by archived wave, same resamples for all arms and components, two-sided pointwise 95% percentile intervals, conditional on the fitted models. Main panels per dataset separately. Historical retrospective analysis with no new questions, model calls or internal model training.",
+  "seed": 8220301
+}

@@ -1,0 +1,18 @@
+{
+  "experiment": "choice_response_20261201",
+  "development_sample": {"CommonsenseQA": [48, 20, 48], "AQuA-RAT": [48, 20, 48], "Who&When": [16, 8, 16]},
+  "precision": "bf16 backbone, fp32 pointer, temperature 1, TF32 off, stable candidate keys",
+  "score": "argmax in current full input pool; lexical stable identity on exact tie",
+  "models": ["native", "tree", "ci"],
+  "candidate_scorer": "shared linear listwise softmax; train-only feature standardization and missingness indicators; equal question weights",
+  "l2": 0.1,
+  "selection": "validation accuracy, then fewer mean queries, then declared list order; choose per dataset/model",
+  "simple": ["single", "perm_mean", "perm_vote", "mask_mean", "delete_mean", "combined", "full_only"],
+  "response": ["delete_mean", "combined", "B3", "B4"],
+  "primary_comparators": ["single", "B2", "perm_equal_selected_real"],
+  "matched_deletion_contrasts": [["mask_mean", "delete_mean"], ["B2", "B3"], ["B2", "B4"]],
+  "uncertainty": {"unit": "original source group", "paired_draws": 2000, "seed": 20261201},
+  "external_summary": "equal weights for first, last, random-one and random-40%; reverse separate; group bootstrap preserves variants",
+  "fp32_ci_audit": "all above-repeat-noise top-1 flips when at most 48; otherwise stable hashed subsample of up to eight per dataset and order/delete stratum",
+  "exploratory": ["five-fold grouped Who&When", "direct CommonsenseQA and AQuA-RAT cross-task scoring", "candidate-count, baseline margin and input-token strata"]
+}

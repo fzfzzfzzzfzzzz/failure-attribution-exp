@@ -1,0 +1,23 @@
+{
+  "development_exact_menu": [
+    "MMLU-high_school_statistics/164/original"
+  ],
+  "development_expanded_menu": [
+    "MMLU-elementary_mathematics/123/original"
+  ],
+  "author_locked_test_exact_menu": [
+    "MMLU-abstract_algebra/11/original"
+  ],
+  "generic_stem_zero_common_options_keep": [
+    "MMLU-abstract_algebra/92/original"
+  ],
+  "exclude_development_exact_or_expanded": [
+    "MMLU-elementary_mathematics/123/original",
+    "MMLU-high_school_statistics/164/original"
+  ],
+  "exclude_development_plus_locked_test": [
+    "MMLU-abstract_algebra/11/original",
+    "MMLU-elementary_mathematics/123/original",
+    "MMLU-high_school_statistics/164/original"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "model": "Same frozen native KEV-4B as in the CommonsenseQA duel experiment",
+  "datasets": {"arc": "ARC-Challenge official test, 600 eligible four-choice questions", "race": "RACE-high official test, 600 eligible four-choice questions with full passage"},
+  "cohort": "Deterministic selection without labels or model scores. Keep independent option texts and intact question evidence, exclude prior project questions. RACE waves keep each passage together.",
+  "budget": "One canonical ABCD and all 12 ordered pairs per item. No per-test model fitting or threshold changes.",
+  "methods": {
+    "original": "Argmax of the original four semantic logits.",
+    "wins": "Count opponents strictly beaten in both display orders. Rank by count, then original logit, then canonical ID.",
+    "margin": "Average the two order-corrected semantic logit differences per opponent. Centered least-squares utility equals sum of these signed margins divided by four. Pick its maximum, using original logits then canonical ID to break ties within 1e-12 of the maximum.",
+    "wins_low80": "Use wins if the top original logit has four-way softmax probability strictly below 0.80, otherwise retain original. Threshold transferred from the five-option experiment."
+  },
+  "contrasts": [["wins","original"], ["margin","original"], ["wins_low80","original"], ["margin","wins"]],
+  "inference": "Same-item differences in top-1 accuracy. Exact two-sided sign flip of paired group-level net differences (individual item for ARC, whole passage for RACE). Holm family includes all four contrasts on each of two datasets. Pointwise paired percentile intervals from 10000 within-wave group resamples with replacement using number of correct answers divided by number of resampled questions.",
+  "bootstrap_seed": 271104,
+  "unblind": "Freeze both complete sets of per-question predictions before reading either answer key. Report each panel separately. Secondary mechanism diagnostics frozen separately."
+}

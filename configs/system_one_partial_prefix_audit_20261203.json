@@ -1,0 +1,6 @@
+{
+  "scope": "Descriptive manual check of what the receiver's own prefix contains. Independent of all predictions and labels; not used for filtering, masking, thresholds or model selection.",
+  "panel": "At the fixed 96 KEV-token budget, within each of the three real tasks in archived take first four base IDs by SHA256('prefix-text-audit-v1|'+panel+'|'+dataset+'|'+qid). Within each of the two real tasks in blind take first six each by the same hash. Total 24. Judge only visible stem and actual injected own text.",
+  "labels": {"empty": "No readable content.", "setup_only": "Repeats the task, asks what is needed, or announces a generic intention, without expressing a concrete relationship, calculation or evidentiary inference.", "substantive": "States at least one concrete relation/calculation or evidentiary inference beyond the prompt. This label does not certify correctness."},
+  "answer_like": "Flag a proposed resolution even if no choice ID, boxed expression or explicit final-answer marker is present. Blind text judgment does not establish whether it equals the gold. Preserve all rows including these in the primary analysis."
+}

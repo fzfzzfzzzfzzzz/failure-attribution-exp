@@ -1,0 +1,18 @@
+{
+  "public_sha256": "85b25260231f0eec3e4a7398f5df96315b7e480ce36ff716573f44d662dca2a7",
+  "labels_sha256": "71a6d66ec5c84ab4ee656b08fac74c3696e4a95e589f18fc8a0b117e531c57d2",
+  "design": "120 new structurally disjoint five-way programs. Twenty per task and original depth. Chain 1,2,4,8; fork/join DAG 2,4. Group by task and original depth. No test-based tuning or model selection.",
+  "D4": "No-intervention top-1. Compare every native size pair on identical public rows. Absolute accuracy by task and original depth. Differences between original-depth cohorts are unpaired.",
+  "D6": "Compare correct full cut with matched wrong and irrelevant arms and with no intervention. Plot oracle accuracies by remaining depth within each fixed original-depth cohort. No terminal answer supplied; shortest residual is one operation. Controls are indexed by the location of the hypothetical correct cut.",
+  "D3": "Frozen 4B synthetic M4 seed 101, two shared updates; compare to native and to inference truncated after its first update with the same weights. Evaluate depth interactions as the model difference at longer oracle residuals minus the difference at residual one on the same programs. Truncating at inference changes the training/inference iteration match.",
+  "secondary": "Stratified pooled paired differences within task: at residual one pool all eligible original-depth cohorts with equal stratum weight; for residual one versus two include only cohorts with both stages and keep the same items. Overall accuracy summaries on untreated programs use equal-stratum weights. Bootstrap entire programs within stratum for each paired contrast.",
+  "models": {
+    "Kev-4B": "6cfce5c2fa4b4bd64026336ab649c5ca78857d52",
+    "Kev-9B": "b5d8c18e44c60888d138b65cb6507ff0a5a448a0",
+    "Kev-27B": "01b81998019be550f0ae858727df49bac9511195 (official v1-lora)",
+    "D3": "synth_M4_s101.pt SHA256 b99d722764ee6d9afc4d2ea65e0e7fdc698e2df883884076c5758b5975fdb054"
+  },
+  "deployment_amendment": "Before any 27B scoring, select the released v1-lora in place of full-SFT v2 (af0e6d551bdc2cc724f3e9d7a8bee1cd4fb8f7bf). The v2 release requires a fresh 51 GB transfer; v1 uses the cached Qwen3.8-27B backbone. All three selected models have LoRA readout deployments. Backbone generation, initialization and training data still differ. No outcome used to choose the release.",
+  "evaluation": "BF16 backbone, native pointer readout, unmerged when an adapter exists, SDPA, single complete forward, batch size one, no decoding or cross-request cache. Identical English state, instruction, candidate IDs, values and order. Hash exact input tokens. Wall latency starts before fresh tokenization and ends after CPU prediction and device synchronization, excluding startup. Document topology for size comparisons.",
+  "statistics": "Report counted correct / n, Wilson 95% interval, paired accuracy differences and unadjusted two-sided percentile 95% bootstrap intervals, 10000 replicates, seed 20261203. Treat cuts as repeats of the same program. Report sample size separately from forward requests. No population equivalence or architectural impossibility from an interval crossing zero."
+}

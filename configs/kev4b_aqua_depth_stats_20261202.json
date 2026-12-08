@@ -1,0 +1,23 @@
+{
+  "purpose": "Matched held-out comparison of four equal-budget probe depths on the same AQuA questions, decisions frozen before connecting test keys.",
+  "models": ["P", "R", "D1", "D2", "D3"],
+  "definitions": {
+    "P": "Calibrated original probabilities.",
+    "R": "P plus all-option permutations.",
+    "D1": "P plus single-deletion probes.",
+    "D2": "P plus double-deletion probes.",
+    "D3": "P plus probes leaving two candidates.",
+    "raw": "Uncalibrated argmax of the original native five-choice logits, fixed for all loss decompositions."
+  },
+  "contrasts": [["R","P"],["D1","P"],["D2","P"],["D3","P"],["D1","R"],["D2","R"],["D3","R"],["D2","D1"],["D3","D2"],["D3","D1"]],
+  "scoring": "Positive bits indicate less cross-entropy on the observed gold. Risk gain is binary correctness-event log probability gain. Alternative gain is the log-score gain among options other than the original raw top if that top was wrong and zero otherwise. Score both per all questions and per originally wrong question. No test labels enter the readouts.",
+  "corrections": "For each new rule versus raw, calibrated P and the indicated paired alternatives, count rescued, harmed, changed to another wrong answer, and net. Depth comparisons additionally report differences between counts rescued and harmed from the same original raw decisions. Retain denominators.",
+  "primary": "Two adjacent ordered comparisons, D2 minus D1 and D3 minus D2. For each, test (a) mean alternative bits per ALL original questions, (b) net corrected fraction versus the same original raw prediction (equivalent to difference of the two top-1 accuracies). Four two-sided tests, Holm correction together. A claim that both outcomes increase at every depth requires positive adjacent contrasts for both outcomes with adjusted p below .05. Report both independent wave signs as a replication check. Gross rescue differences, unadjusted CIs and D3 versus D1 are additional descriptors, not tests of monotonicity.",
+  "bits_test": "Paired sign flips under exchangeability of the two method scores within each independent question/group. Flip each entire group's sum together. Exact enumeration for at most 16 nonzero groups, otherwise 199999 Monte Carlo sign patterns with plus-one finite-simulation correction. Alternatives are scored on the original true answer among the remaining options; originally correct questions contribute zero.",
+  "accuracy_test": "Exact two-sided McNemar/binomial test on pointwise discordant correctness when all groups are singleton. For repeated groups use an exact signed-sum permutation over net integer group differences.",
+  "uncertainty": "10000 paired bootstrap replicates. Independently resample complete question groups with replacement within each preassigned wave; preserve the original waves' question weights and use the actual number of resampled questions in each wave. A common draw matrix supplies all arms, endpoints, counts and contrasts. 95% pointwise percentile intervals conditional on fitted readouts. Save bootstrap covariance of four primary contrasts.",
+  "bootstrap_seed": 2026120213,
+  "signflip_seed": 2026120214,
+  "bootstrap_draws": 10000,
+  "signflip_draws": 199999
+}

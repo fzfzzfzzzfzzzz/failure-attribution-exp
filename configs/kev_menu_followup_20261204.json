@@ -1,0 +1,16 @@
+{
+  "models": ["Kev-9B", "Kev-27B"],
+  "inference": "Frozen native checkpoints from the three-scale replication. Unmerged BF16 backbone, FP32 pointer head, SDPA. Every registered view is a fresh synchronized singleton including repeated original menus. No padding, truncation, sampling, decoding or cross-view cache.",
+  "phase1": {
+    "selection": "Choose A and B by the sealed 9B original logits, stable original-order tiebreak. Both models see the same target pair. Pick J by SHA256 of dataset, qid and remaining candidate ID independently of labels. Report ties.",
+    "design": "Both target orders. Within each, J is before both, between them, or immediately after both. All other candidates trail the three in original relative order. For each layout, run the intact menu, a neutral replacement of J matching token length with unchanged IDs and target spans, and actual deletion of J. Include original. Repeat even when two requested deletion layouts coincide.",
+    "endpoints": "On z(A)-z(B), compare intact to deletion and to neutral replacement for absolute change, signed change and strict reversal, with exact ties counted separately. Average the two orientations within each item. Predeclared contrasts front minus back, paired by item or original task group. Middle is descriptive. The neutral replacement measures sensitivity to the particular substituted text, not a pure universal semantic effect."
+  },
+  "phase2": {
+    "gate": "Run only after phase 1 predictions and analysis are sealed. Independent questions and groups across stages. Selection, menu schedules and aggregation fixed before observing phase 1 results.",
+    "budget": "B=min(5,K) per method. All three slot-zero calls use the same original input and are independently measured. Repeat makes B original calls. Reorder rotates by floor(t*K/B). Mixed shares its first B-2 schedules with reorder and replaces the last two with nested hash-based one- and two-deletion menus.",
+    "aggregation": "Start from each arm's own slot-zero logits. For a visible candidate add the within-menu-centered logit difference versus the same subset of baseline logits divided by B. Hidden candidates receive zero update. Select the largest final score on the entire original set, breaking ties by original order. No parameters fitted.",
+    "endpoints": "Correctness on original gold; paired difference of mixed minus reorder, and both versus original. Report fixes, harms, persisting errors, cost and true singleton method latency. Keep cohorts separate; no choice of the better method after seeing test answers."
+  },
+  "inference_scope": "Pointwise 95% paired bootstrap (10,000 draws), within wave over complete items or source task clusters. Files with scoring keys stay off inference servers."
+}
