@@ -1,0 +1,26 @@
+[
+  {
+    "mode": "raw",
+    "arm": "original",
+    "same_choice": true,
+    "max_abs_delta": 3.3855438232421875e-05
+  },
+  {
+    "mode": "raw",
+    "arm": "reverse",
+    "same_choice": true,
+    "max_abs_delta": 3.123283386230469e-05
+  },
+  {
+    "mode": "raw",
+    "arm": "single",
+    "same_choice": true,
+    "max_abs_delta": 1.5735626220703125e-05
+  },
+  {
+    "mode": "anchor",
+    "arm": "single",
+    "same_choice": true,
+    "max_abs_delta": 3.504753112792969e-05
+  }
+]

@@ -1,0 +1,7 @@
+% Local reading copy. Edit main.tex for both editions.
+% Build with pdflatex review, bibtex review, then pdflatex review twice.
+% The footer is applied only after the two-column page has been composed.
+\AddToHook{shipout/foreground}{%
+  \put(306bp,-751bp){\makebox[0pt][c]{\normalfont\normalsize\thepage}}%
+}
+\input{main.tex}

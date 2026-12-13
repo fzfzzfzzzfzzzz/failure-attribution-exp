@@ -1,0 +1,142 @@
+[
+  {
+    "model": "kev4",
+    "traces": 134,
+    "n": 766,
+    "changed": 111,
+    "old_matches": 655,
+    "estimate_matches": 719,
+    "predicted_switch": 114,
+    "switch_recovered": 88,
+    "unnecessary_switch": 24,
+    "orig_correct": 180,
+    "joint_harm": 40,
+    "joint_gain": 22,
+    "both_single_retained_correct": 131,
+    "both_single_kept_but_joint_harm": 0,
+    "paired_pp": [
+      8.28009676890274,
+      4.844004028379028,
+      12.013340737058183
+    ],
+    "examples": []
+  },
+  {
+    "model": "kev9",
+    "traces": 134,
+    "n": 770,
+    "changed": 103,
+    "old_matches": 667,
+    "estimate_matches": 723,
+    "predicted_switch": 116,
+    "switch_recovered": 83,
+    "unnecessary_switch": 27,
+    "orig_correct": 195,
+    "joint_harm": 27,
+    "joint_gain": 16,
+    "both_single_retained_correct": 161,
+    "both_single_kept_but_joint_harm": 4,
+    "paired_pp": [
+      7.535536602700781,
+      3.8571383816684572,
+      11.659631718184349
+    ],
+    "examples": [
+      [
+        "ww-algorithm_generated-0054",
+        "s0002",
+        "s0003",
+        "s0006",
+        "s0005",
+        "s0005"
+      ],
+      [
+        "ww-algorithm_generated-0111",
+        "s0003",
+        "s0006",
+        "s0009",
+        "s0008",
+        "s0009"
+      ],
+      [
+        "ww-algorithm_generated-0120",
+        "s0005",
+        "s0007",
+        "s0009",
+        "s0010",
+        "s0009"
+      ],
+      [
+        "ww-algorithm_generated-0120",
+        "s0001",
+        "s0006",
+        "s0009",
+        "s0007",
+        "s0009"
+      ]
+    ]
+  },
+  {
+    "model": "kev27",
+    "traces": 134,
+    "n": 799,
+    "changed": 83,
+    "old_matches": 716,
+    "estimate_matches": 768,
+    "predicted_switch": 83,
+    "switch_recovered": 65,
+    "unnecessary_switch": 13,
+    "orig_correct": 284,
+    "joint_harm": 30,
+    "joint_gain": 12,
+    "both_single_retained_correct": 251,
+    "both_single_kept_but_joint_harm": 5,
+    "paired_pp": [
+      6.043939964045319,
+      3.593100188640049,
+      8.719406080790314
+    ],
+    "examples": [
+      [
+        "ww-algorithm_generated-0055",
+        "s0002",
+        "s0004",
+        "s0006",
+        "s0007",
+        "s0010"
+      ],
+      [
+        "ww-algorithm_generated-0081",
+        "s0005",
+        "s0008",
+        "s0006",
+        "s0007",
+        "s0006"
+      ],
+      [
+        "ww-algorithm_generated-0100",
+        "s0005",
+        "s0007",
+        "s0003",
+        "s0010",
+        "s0003"
+      ],
+      [
+        "ww-handcrafted-0012",
+        "s0007",
+        "s0008",
+        "s0017",
+        "s0013",
+        "s0017"
+      ],
+      [
+        "ww-handcrafted-0012",
+        "s0004",
+        "s0006",
+        "s0017",
+        "s0013",
+        "s0017"
+      ]
+    ]
+  }
+]

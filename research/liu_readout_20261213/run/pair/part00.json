@@ -1,0 +1,52 @@
+{
+  "identity": {
+    "model": {
+      "host": "kglabgpu01",
+      "uuid": "GPU-d6759ea9-91c6-1602-2199-b4b7e9e3cf82",
+      "device": "NVIDIA GeForce RTX 3090",
+      "physical": 2,
+      "cuda": "12.4",
+      "precision": "torch.bfloat16",
+      "head": "fp32",
+      "attention": "sdpa",
+      "fused": false,
+      "merge": false,
+      "revision": "6cfce5c2fa4b4bd64026336ab649c5ca78857d52",
+      "base_revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+      "weights": {
+        "head.pt": "dd633435998ecc751ac538717a3742e32149500fabf7d7276287dbf0693f347c",
+        "adapter_model.safetensors": "90e817356246e7f18bfa7ca3d31794cd4fbeb3332a66a84cb51d9ceae925f2b2"
+      },
+      "packages": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.22.1",
+        "peft": "0.21.2"
+      },
+      "scripts": {
+        "abcd_d_run.py": "bf46e88477de111f697ea4601639b71d644fea1809919ff8149511efd9163b56",
+        "kev_liu_tree.py": "25c51d6d87d44e60ec4e612ed633b55b863cb4423cae14fe4ddba8978a00469a",
+        "kev_liu_tree_who_run.py": "e0d17a3a37c2508e4cfc4152fc108461d7cc99b4451060085edf44944206b370",
+        "kev_mcq_deletion_run.py": "17235f2e20d8e55d478a707d3cb8b1b0e5dfb4c7b6160a3e219dea13fd918fee"
+      },
+      "vendor": {
+        "model.py": "2ff3b2e67c048e3bc5a0d1a32aafe50804ed315a5564fce06bb4b95697c5271c",
+        "api.py": "a6f53af5354f8ea17915abc78360fdf291a5108ce39a53a2d9135d48c603ae58",
+        "checkpoint.py": "02062399977ee0da316dd52e03a79fa5e10134aa49c0b5ed801598c52042dc32"
+      }
+    },
+    "index": 0,
+    "shards": 2,
+    "n": 383,
+    "protocol": "7b4ce029617a6f7c0a8acce478fcff459b73c4951b7429297f4b310c68bf014c",
+    "runner": "38066e70ce354d9f342ca9f1c1a93819d41cb23eb808fcef573dcefe63b98491"
+  },
+  "parity": {
+    "serial_max_delta": 0.043987274169921875,
+    "reverse_max_delta": 0.0,
+    "id": "r00491"
+  },
+  "sha256": "48c7d4a75229bc1392cbb6e80ba8c64ed1097b22f02cb1249ebe19f15cb5b0d1",
+  "n": 383,
+  "peak_mib": 8767.0263671875,
+  "wall_seconds": 106.53714682511054
+}

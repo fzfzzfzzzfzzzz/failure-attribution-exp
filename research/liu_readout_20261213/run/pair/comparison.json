@@ -1,0 +1,42 @@
+{
+  "n": 766,
+  "sum_seconds": 186.5593943085987,
+  "mean_per_trace": 1.392234285885065,
+  "median_per_trace": 1.383684711297974,
+  "median_abs_r_change": 0.012112555451029586,
+  "max_abs_r_change": 0.07355882930157959,
+  "arms": {
+    "full": {
+      "changes": [],
+      "correct": 26,
+      "mean_native": 0.7701040465426423,
+      "mean_tree": 7.967200864780583
+    },
+    "dependency": {
+      "changes": [
+        "ww-algorithm_generated-0071"
+      ],
+      "correct": 33,
+      "mean_native": 0.7311903965336257,
+      "mean_tree": 2.4117420052643865
+    },
+    "hybrid": {
+      "changes": [],
+      "correct": 41,
+      "mean_native": 0.733522982802242,
+      "mean_tree": 2.6670587943300412
+    },
+    "masprism_top3": {
+      "changes": [],
+      "correct": 35,
+      "mean_native": 0.7364884922889048,
+      "mean_tree": 2.9516568291105276
+    },
+    "triage": {
+      "changes": [],
+      "correct": 29,
+      "mean_native": 0.7363941682356674,
+      "mean_tree": 2.961752040914621
+    }
+  }
+}

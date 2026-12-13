@@ -1,0 +1,50 @@
+{
+  "split": "ww",
+  "protocol_sha256": "bf763ea5f4df3ddd49e2f0da5582d2303788912edadef9bb9686dd2bdecd6898",
+  "script_sha256": "04448e48267cae560444153b5189039c3b96aa9a3997c115a80114839ac1ab60",
+  "parts": {
+    "part00.jsonl": {
+      "sha256": "15b2c5b40b0e55db398f0666a2fdb92b2e5c94ea3d0c2aac7699f23aa574309e",
+      "stage": "sealed",
+      "verified_identity": true,
+      "rows": 583
+    },
+    "part01.jsonl": {
+      "sha256": "77379a9d62e854397854e377d33f13a93c6d2232a60e7cff432bc32d83af72a7",
+      "stage": "sealed",
+      "verified_identity": true,
+      "rows": 582
+    },
+    "part02.jsonl": {
+      "sha256": "503f41070aa5fde4275b77c3cce3cf0a5cc14cfd4556c4b9fef96d487d05696f",
+      "stage": "sealed",
+      "verified_identity": true,
+      "rows": 582
+    }
+  },
+  "train_labels_sha256": "90b0699cfae7527aafb7094b9b1adc2eccb38338a9482d893f506b687c1d92e5",
+  "ci": "95% paired percentile by original task group. Pooled keeps all selectors together.",
+  "units": "accuracy is a fraction. delta_pp is method minus baseline in percentage points.",
+  "position": "Most hits at current menu size by training framework and K, then K, then globally. Earliest tie.",
+  "scoring": "Frozen logits masked at output only. D_native_C and D_tree_C use measured menu re-scores. D_tree_B masks the archived D full-tree logits.",
+  "repeats": 10000,
+  "seed": 20261213,
+  "D_labels_sha256": "2e428627b7036770763710d775eba9a9fde0792a7f81ae5b7baaca3694f3b04d",
+  "n_forward_checks": 15,
+  "largest_checked_absolute_delta": {
+    "reference_max": 0.0,
+    "reverse_loop2_max": 0.027968406677246094,
+    "delete_reverse_context": 0.10463333129882812,
+    "delete_reverse_singleton": 0.10505390167236328,
+    "delete_reverse_anchor": 0.07514142990112305
+  },
+  "D_parity": {
+    "verified_token_sha256": 134,
+    "full_top1_disagreements": [],
+    "max_logit_delta": 0.11898231506347656,
+    "mean_logit_delta": 0.022935723669735
+  },
+  "cases_sha256": "9539185bbf60aedca9968555cab3a57a5f8866476c607540538641c2bb8e123b",
+  "summary_sha256": "f4569f12075433669ee825ac810275c9d04340e65f16c234d1925f4102f7dfc3",
+  "contrasts_sha256": "ae424a9cf7adeba64198b045d2b9c81d3c5fc6eec47d5f1e50e8e47291937e2e"
+}

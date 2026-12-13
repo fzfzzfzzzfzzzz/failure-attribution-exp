@@ -1,0 +1,21 @@
+{
+  "model": "wfzyx/von",
+  "revision": "5df8185a4f2327ad0a7cd117cc4f701ac557b9ae",
+  "weights": {
+    "option_marker.pt": "3faf27f88d30aaf9aa37860d4cdef99f1d05450cf40364f6236ac892d4d139ed",
+    "config.json": "091b9a53c47e1cbc0b10b521a2d2f21dedf863851c07122cfa3d3e497e5e82ec",
+    "tokenizer.json": "bb637767e8dfb8044597df6c58243bff2e592ae9e3b310c0bbdb8591f6ac543d",
+    "marker_calibration.json": "9b32949dcd0cfd122db509c9bd5be67f0cfe35696153aa93d667caf0aae147c9"
+  },
+  "mode": "anchor",
+  "precision": "fp32",
+  "scorer": "fp32",
+  "sdpa": true,
+  "tf32": false,
+  "torch": "2.5.1+cu121",
+  "tokenizers": "0.22.2",
+  "transformers": "4.57.6",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "input_sha256": "b75978938f3fe88de094ff998283efacc840b43a0625db871339a03bcdca16c3",
+  "script": "1d20e6f53f91eac4cae11957891fd5117839a579687fb64e245fcab920670616"
+}

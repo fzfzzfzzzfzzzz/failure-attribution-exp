@@ -1,0 +1,42 @@
+{
+  "source": "Archived ordered menus and logits only. Retrospective, no fitting or model execution.",
+  "estimand": "Predict actual ordered double-deletion top choice, not the benchmark label.",
+  "controls": {
+    "old": "restrict original scores to both-deletion survivors",
+    "earlier": "restrict scores after dropping chronological earlier item",
+    "later": "restrict scores after dropping chronological later item",
+    "stronger": "pick the single drop changing any surviving pair margin most (tie: earlier)",
+    "mean": "average the two single-deletion logits",
+    "additive": "sum both single-deletion logits minus original logit",
+    "either_single": "risk-only baseline; at least one projected single-deletion top changes"
+  },
+  "warning": "Any predicted departure from the initial choice is flagged. Harm is initial hit -> double miss. Sensitivity and ppv_pct are pooled over initially correct eligible pairs only. ppv_harm_without_filter_pct also counts alarms on initially incorrect trials. MacNet strict original-hit cases all have two valid answers in the final pair; sensitivity undefined.",
+  "sample": "Original: predefined hash-ring pairs, not exhaustive. MacNet: all six chronological pairs per trace. top_kept does not require the gold answer to survive; stricter subsets overlap.",
+  "uncertainty": "Percentile cluster bootstrap by original task group. For agreement differences: equal traces, then equal eligible pairs within trace. For risk ratios: pooled eligible pairs. Intervals unadjusted for multiple comparisons. Empty denominators left blank.",
+  "bootstrap_seed": 20261212,
+  "resamples": 10000,
+  "archived_doubles": {
+    "Who&When_kev4": 1215,
+    "Who&When_kev9": 1215,
+    "Who&When_kev27": 1215,
+    "MacNet_kev4": 1050
+  },
+  "input_hashes": {
+    "kev_scale_stability_20261203/questions.jsonl": "e556dc455b26d1c1380eef02d923fa4ffc7c651b99c87290089a29bc51f24bfc",
+    "kev_scale_stability_20261203/labels.jsonl": "5b513e715f2ef359ef07f73c5e4392809a639b996d4d448c5a466c75a1a7ea79",
+    "kev_scale_stability_20261203/manifest.json": "4f01251c3c36963794f67e9706cea259bd21d18f8b11c67232194967ca97709b",
+    "kev_scale_stability_20261203/kev4/predictions.jsonl": "f77ddb736277ac58c4654db18ace331154c275ffa40193d1bccbd8b83e546a11",
+    "kev_scale_stability_20261203/kev4/complete.json": "8ed29b78e4b2fcdcd84623ad85546d07b618e840c1711ca9be36e3d4bd0b3f14",
+    "kev_scale_stability_20261203/kev9/predictions.jsonl": "39afba38bb8e291ea293036f8cb6dce2f02dbe5d2f083e02d989ce083bd99866",
+    "kev_scale_stability_20261203/kev9/complete.json": "863f77b5a7894ee7d870146957e0b689135b57372086c6aae1ef6a4a73b59fb8",
+    "kev_scale_stability_20261203/kev27/predictions.jsonl": "674975989dbc8b8e267b9cb0866304c4588b1fac96e6e66e4c48125ec6243675",
+    "kev_scale_stability_20261203/kev27/complete.json": "d06b052524765a09eddb124d01b13d299386a453334de1801bdc4293ac26cd6c",
+    "kev_pruning_20261210/macnet/kev4/complete.json": "752cb5e4fa8f66e04fd3bbc19174ba1396ec31fe26aba604c66a00db3b6dd233",
+    "kev_pruning_20261210/macnet/questions.jsonl": "864edcb602da08562831154c24b89a7b9005e81cf3f7948ad42830fe0d83df80",
+    "kev_pruning_20261210/macnet/kev4/predictions.jsonl": "0d55d53112ce0330ba2db6af1501300fd6ba3bdc33a025e7458e36d47730cd8c",
+    "kev_pruning_20261210/macnet/pairs-out/complete.json": "80065762ffabae27186cff592ce58fc50db5a505cde183b35536336ba40e73eb",
+    "kev_pruning_20261210/macnet/pair_questions.jsonl": "415be578ca93f7b8ecfb27272f9b5cb3766643a69505cd06c89b1415937be081",
+    "kev_pruning_20261210/macnet/pairs-out/predictions.jsonl": "2306a74948fbab556b2d58c781aa1f4d89830695c4d83aae98e4503ff484bd7b",
+    "kev_pruning_20261210/macnet/analysis_labels.jsonl": "aa3b80da12b7c791067670345d8d63c83e5fdc27df09332df39626667e1bac11"
+  }
+}

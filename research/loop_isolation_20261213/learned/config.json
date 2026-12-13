@@ -1,0 +1,44 @@
+{
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "epochs": 10,
+  "batch": 48,
+  "lr": {
+    "pointer": 3e-05,
+    "reader": 0.0005
+  },
+  "device": "cuda",
+  "accelerator": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "torch": "2.5.1+cu121",
+  "protocol_sha256": "bf763ea5f4df3ddd49e2f0da5582d2303788912edadef9bb9686dd2bdecd6898",
+  "scripts": {
+    "train.py": "bed200ac81d9ff60780db3d95bfeb75871f9f7c8f0fcfcb5caa85bc3715d3c47",
+    "readout.py": "c1ac9c74f66e61430ef0906851ba7e43247f38224db2fda6f54d2210a0c31fa5",
+    "features.py": "8b6e010ce289a256868b617f09c0e804e778c81b8178a0a2ee56384a94cf8789",
+    "实验约定.md": "e247db28c2fb28205dc17bddd7986993f664cfaf0cf4673c29580e7c58a4abf9"
+  },
+  "parts": {
+    "part00.jsonl": "15b2c5b40b0e55db398f0666a2fdb92b2e5c94ea3d0c2aac7699f23aa574309e",
+    "part01.jsonl": "77379a9d62e854397854e377d33f13a93c6d2232a60e7cff432bc32d83af72a7",
+    "part02.jsonl": "503f41070aa5fde4275b77c3cce3cf0a5cc14cfd4556c4b9fef96d487d05696f"
+  },
+  "pointer_parity": {
+    "n": 134,
+    "matched": 134,
+    "max_delta": 2.86102294921875e-06
+  },
+  "heads": [
+    "pointer",
+    "plain_shared",
+    "plain_ind",
+    "shared1",
+    "shared3",
+    "ind1",
+    "ind3",
+    "untied3",
+    "trace3"
+  ]
+}

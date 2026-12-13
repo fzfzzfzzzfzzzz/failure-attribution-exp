@@ -1,0 +1,75 @@
+{
+  "sources": {
+    "kev_scale_stability_20261203/questions.jsonl": "e556dc455b26d1c1380eef02d923fa4ffc7c651b99c87290089a29bc51f24bfc",
+    "kev_pruning_20261210/routing/graphs.jsonl": "81e6d0fe80751d3f255e9e869b11451b82a8f8f661200c58653dd0c18c5b81a4",
+    "kev_pruning_20261210/routing/graph_manifest.json": "3c4fa9212003e6d486a8acd7050cd3039a795a3922c7c86135d3113f469a1005",
+    "kev_scale_stability_20261203/labels.jsonl": "5b513e715f2ef359ef07f73c5e4392809a639b996d4d448c5a466c75a1a7ea79",
+    "kev_menu_paired_20261201/keys.jsonl": "c2533e133ecbe510037c6b25a3f3f4db6c4153e6f37ecc09a5953cd791ad466c",
+    "kev_menu_paired_20261201/inputs.jsonl": "01d80029332206292b7623b0682b4c64e04442ad16eb018b1306814ad7102ef1",
+    "kev_menu_paired_20261201/predictions.jsonl": "62467b99e9e37e55cc431c23ede6730a5dd80ed20e8acbbdd02412f8623f6a33",
+    "external_pruning_20261211/analysis/paired.csv": "e7b5d8123f741a69dc97807770bc2c4f7a9c33d58c2222b5e21f7c877bea0f77",
+    "hybrid_pruning_20261211/analysis/paired.csv": "41b03348e23de20a6b1d7887780cd4b4441c377721ba3fcbf122de4dcc8b1f34",
+    "kev_scale_stability_20261203/kev4/predictions.jsonl": "f77ddb736277ac58c4654db18ace331154c275ffa40193d1bccbd8b83e546a11",
+    "kev_scale_stability_20261203/kev4/complete.json": "8ed29b78e4b2fcdcd84623ad85546d07b618e840c1711ca9be36e3d4bd0b3f14",
+    "kev_pruning_20261210/final-out/predictions.jsonl": "255f06dbc0711546908d29e0c083a1f46ba20b2e30a17477fd4e27e3370c56d7",
+    "kev_pruning_20261210/final-out/complete.json": "f58eb0e879bc5adb5f2f7d587cfa03c031f927db4fa599b96121d0a9ea6e791b",
+    "hybrid_pruning_20261211/hybrid/kev4/predictions.jsonl": "9f3f13e87b2a50932ab53d302e0f252babc8145fd80f6449a5a85443d9e13cae",
+    "hybrid_pruning_20261211/hybrid/kev4/complete.json": "825f981794adf4d7359b6fb132b189b5aa32a327ad59ff424a7d0214ad29b71b",
+    "external_pruning_20261211/masprism/kev4/predictions.jsonl": "e4c500e08e1ad4f0eb2797c12e2b8b562036862edcc96b15442ad4e18f84f7c6",
+    "external_pruning_20261211/masprism/kev4/complete.json": "a766f1878df94314c89ab9f5fdb7b766b3147ad9ec90aa653dbb10c194365060",
+    "external_pruning_20261211/triage/kev4/predictions.jsonl": "aace189eb7fce592b3ca413e66f91591142598b8b1f50fc845fbfe7ce0a07826",
+    "external_pruning_20261211/triage/kev4/complete.json": "0b75c3a4cb5e13d9db9a0bfafe9ae586f3e21b4532a4e33bf11f755903803380"
+  },
+  "checks": {
+    "dependency": {
+      "full_equal": 134,
+      "matched_keys": 306,
+      "mismatched_keys": 0,
+      "omitted": {
+        "single_left": 15,
+        "one_removed": 1
+      }
+    },
+    "hybrid": {
+      "full_equal": 134,
+      "matched_keys": 167,
+      "mismatched_keys": 0,
+      "omitted": {
+        "single_left": 31,
+        "nothing_removed": 1,
+        "one_removed": 1
+      }
+    },
+    "masprism_top3": {
+      "full_equal": 134,
+      "matched_keys": 152,
+      "mismatched_keys": 0,
+      "omitted": {
+        "one_removed": 3
+      }
+    },
+    "triage": {
+      "full_equal": 134,
+      "matched_keys": 148,
+      "mismatched_keys": 0,
+      "omitted": {
+        "one_removed": 3
+      }
+    }
+  },
+  "protected": {
+    "initially_correct": 26,
+    "all_singles_right": 18,
+    "tested_doubles_wrong": 0,
+    "real_filter_eligible": 18,
+    "stable_any_real_loss": [
+      "ww-algorithm_generated-0018",
+      "ww-algorithm_generated-0054"
+    ]
+  },
+  "unique_pairs": 473,
+  "unique_questions": 131,
+  "seed": 20261212,
+  "reps": 10000,
+  "scope": "Frozen actual shortlists. Predict native C from old KEV-4B and single omissions. At least two steps removed and two remaining. Per unique menu, resample task groups."
+}

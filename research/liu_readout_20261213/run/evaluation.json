@@ -1,0 +1,22 @@
+{
+  "residuals_sha256": "9b4a6d4a29226b99f57faebd78439c507881e6141da2f760caca6c6ac7c019ac",
+  "archive_sha256": {
+    "inputs": "40ade3d38a083e906f6efff8b84e6cbf7026b6fb3c03e348c4c094cb0b824c5c",
+    "labels": "2e428627b7036770763710d775eba9a9fde0792a7f81ae5b7baaca3694f3b04d",
+    "shard00.jsonl": "206be6a05147c5ae3fd951035a70566f813603cb82e9ac340879f7682d47bd60",
+    "shard01.jsonl": "92a7b52a8bd714a70710ce119a95267e36a46df7498d279ec5a5afd1c63f5ad0"
+  },
+  "script_sha256": "5cfdf624979a8030b0a42d15d2fcd2d07a04eb41ad750c1fe25cbc093c5ffe37",
+  "residual_count": 766,
+  "checked_traces": 133,
+  "expected_count": 766,
+  "seed": 20261213,
+  "replicates": 10000,
+  "numpy": "2.4.6",
+  "traces": 134,
+  "groups": 124,
+  "coefficient": 1,
+  "contrast": "ours minus baseline, paired task-cluster percentile interval in percentage points",
+  "missing_step": "zero residual",
+  "tie_rule": "earliest original step"
+}

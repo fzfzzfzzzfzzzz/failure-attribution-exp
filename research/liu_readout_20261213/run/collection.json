@@ -1,0 +1,92 @@
+{
+  "n": 818,
+  "timings": [
+    {
+      "n": 409,
+      "wall_seconds": 196.65888511412777,
+      "peak_mib": 9333.7998046875,
+      "parity": {
+        "serial_max_delta": 0.08807611465454102,
+        "reverse_max_delta": 0.0,
+        "id": "r00491"
+      },
+      "sha256": "ed2beb5a3413f36444ee15fc06f846959dc9ef2411a14397fee908537f7b2350"
+    },
+    {
+      "n": 409,
+      "wall_seconds": 196.29446777282283,
+      "peak_mib": 9319.03857421875,
+      "parity": {
+        "serial_max_delta": 0.04437088966369629,
+        "reverse_max_delta": 0.0,
+        "id": "r00492"
+      },
+      "sha256": "9ec9f7a6bc6f39fc0250374c21762a13080f284de926832e199a50ee0117b846"
+    }
+  ],
+  "checked": 766,
+  "checked_traces": 133,
+  "forward_rows": 3168,
+  "ww_tokens_main": 720056,
+  "ww_batch4_gpu_seconds": 344.2247360541951,
+  "ww_batch4_median_seconds": 0.44239097158424556,
+  "r_median": 0.007750828279347782,
+  "r_mean": 0.0018148396473502875,
+  "median_abs_r": 0.15171358448802158,
+  "control_median_abs": 0.12458204247540505,
+  "large_abs_r": 45,
+  "field_pairs": 26,
+  "fields": {
+    "odds_diff": {
+      "positive_pairs": 26,
+      "positive_tasks": 9,
+      "task_weighted_mean": 4.044829695684559
+    },
+    "correction_diff": {
+      "positive_pairs": 26,
+      "positive_tasks": 9,
+      "task_weighted_mean": 0.7507368636425951
+    }
+  },
+  "foil_max_delta": 0.0,
+  "task_means": {
+    "simpleqa_verified_magentic-one_0266": {
+      "odds_diff": 3.7225698594745245,
+      "correction_diff": 0.9234148224501635
+    },
+    "simpleqa_verified_magentic-one_0156": {
+      "odds_diff": 2.948360104949337,
+      "correction_diff": 0.8223543206580688
+    },
+    "gaia_magentic-one_0248": {
+      "odds_diff": 2.056880879838871,
+      "correction_diff": 0.4291724337845612
+    },
+    "gaia_magentic-one_0265": {
+      "odds_diff": 2.362658885718407,
+      "correction_diff": 0.41399841060756615
+    },
+    "simpleqa_verified_magentic-one_0239": {
+      "odds_diff": 2.0305745500940606,
+      "correction_diff": 0.39182128228071406
+    },
+    "simpleqa_verified_magentic-one_0066": {
+      "odds_diff": 4.0078797715996135,
+      "correction_diff": 0.5409209810981064
+    },
+    "simpleqa_verified_magentic-one_0169": {
+      "odds_diff": 6.809365076577498,
+      "correction_diff": 1.181672667117983
+    },
+    "simpleqa_verified_magentic-one_0253": {
+      "odds_diff": 7.1833979776012615,
+      "correction_diff": 1.092880704925416
+    },
+    "simpleqa_verified_magentic-one_0492": {
+      "odds_diff": 5.281780155307461,
+      "correction_diff": 0.9603961498607765
+    }
+  },
+  "residuals_sha256": "9b4a6d4a29226b99f57faebd78439c507881e6141da2f760caca6c6ac7c019ac",
+  "script_sha256": "e62f69c3101120d4d470e9ae4a92fc35ad8089d60579130ff192e6c8333b5baf"
+}

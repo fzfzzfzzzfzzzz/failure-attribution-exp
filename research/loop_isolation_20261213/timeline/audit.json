@@ -1,0 +1,15 @@
+{
+  "sha256": {
+    "timeline_eval.py": "033a21efee9915b86d6f315f9b848ea905924ace0ea819a0695945fa1b5bc580",
+    "timeline\\predictions.jsonl": "47578f33180394af3b2e2abc1b9590311e5c7b2cf4c5937a898f207fe40375be",
+    "learned\\predictions.jsonl": "ca2b39d3162ec029a64d29a1ebb34a0ec2ac8dadddbb2c5075b9a2c97601b535",
+    "learned\\eval\\cases.csv": "60c8ceb8e052ab4340c4e85af3ee0fb603db4de56d66431d6a31b9ca141645f0",
+    "native_pro.jsonl": "0cdcfe8a6b84a3d7a8a6beabe7462aaf88ef0f17d91d6ffd5fc84d56738bcd87",
+    "timeline\\summary.csv": "e0c1e2f4887c6f6eac1b0e985c3aa8b2b2b69ea9d4db7988ad6273615e94b633",
+    "timeline\\contrasts.csv": "adc372c4bcb43fb1ba79d2fef22366c9692ff1bfda8435095fc8553f1a00528b",
+    "timeline\\cross_task.csv": "29015f9a34f57a297d10ea300491dd5cccc03dd6cfba9ed298b7337cc1949ba5"
+  },
+  "cross_task": "Within framework x original K, own accuracy minus expected accuracy using all different-group donors' ordinal predictions. Descriptive only, excludes no-donor rows.",
+  "native": "WW D actual native, other panels matched historical native. See native_pro_audit.json.",
+  "estimation": "Per-trace mean over seeds. 10000 paired task-group draws for contrasts, no multiplicity correction."
+}

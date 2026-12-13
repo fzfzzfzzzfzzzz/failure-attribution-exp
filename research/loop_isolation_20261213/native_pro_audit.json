@@ -1,0 +1,163 @@
+{
+  "script_sha256": "2483c418af9b59747656040f9df756db810ba3ddfbfa35798a26ab4355515cd6",
+  "p3_protocol_hash": "7ad62ef39c47349ddb05ba188d7a11e0175d6b2366321ff13f87d2399f34015b",
+  "delivery_manifest_sha256": "87f222ba86674912980e88597cc0d7bb8b60c82dbbfa3e43aa6a16351c31d2b8",
+  "splits": {
+    "dev": {
+      "source": "results/kev_unfinetuned_dev/base_predictions.jsonl",
+      "source_sha256": "f205c245827b2ee8fe35f049bef3aa36163bb6385362778e67a8352a9a0dc215",
+      "archived": 140,
+      "matched": 134,
+      "excluded": 6,
+      "process_isolation": {
+        "bubblewrap_readonly_allowlist_and_private_pid_namespace": 76,
+        "landlock_abi_4": 58
+      },
+      "public_inputs_sha256": "1cde18e7d79e4547cbb4d1aa92c64b21399e5a15308208c25a10d4eb44cd2976",
+      "matched_qids_sha256": "4fc2051456d873781e57d8c6e10dae48691daddd36ecfee352493e120e0871ee",
+      "max_tokens": 8189,
+      "rounded_probability_ties": 0
+    },
+    "test": {
+      "source": "results/p3_formal_v1/evaluation/zs_unmerged/test/predictions.jsonl",
+      "source_sha256": "57e29a37810cc4798bf3ea59f07a12c4a7c91ab655828b32d3244d5aa8460b1b",
+      "archived": 132,
+      "matched": 132,
+      "excluded": 0,
+      "process_isolation": {
+        "landlock_abi_4": 132
+      },
+      "public_inputs_sha256": "dfb0055a44f274d72338d3ef6b62afe7cd6a181de5bdd9e2197db30f03dba325",
+      "matched_qids_sha256": "a872fb033f75f06caf9f9452be6a7a5a50444b039b65ffeb071250df6dbebb6f",
+      "max_tokens": 8172,
+      "rounded_probability_ties": 0
+    },
+    "framework_holdout": {
+      "source": "results/p3_formal_v1/evaluation/zs_unmerged/framework_holdout/predictions.jsonl",
+      "source_sha256": "b4444edbb7d977d5499bd4739d53d1493cfe5d1faf56d4ce69ae153534128771",
+      "archived": 279,
+      "matched": 279,
+      "excluded": 0,
+      "process_isolation": {
+        "landlock_abi_4": 279
+      },
+      "public_inputs_sha256": "012d7cc2f0efb359296642ec49c039b63347223d3f6cd6abeb8f102f00d2ca75",
+      "matched_qids_sha256": "23ee22290a5c9fe67ddbf01e1f5b15b8f2ef53f013a4991657606300e7aae929",
+      "max_tokens": 8185,
+      "rounded_probability_ties": 0
+    }
+  },
+  "use": "Historical native KEV reference for full-menu top-1 only. No inference or scoring.",
+  "choice": "Keep the native service choice. The probability map was rounded to four decimals at source.",
+  "tokens": "P3 stored request hashes and token counts. Reconstructed token IDs from each matched public request hash to the F/G input_ids SHA-256. No P3 token ID vector was archived.",
+  "weights": "Match adapter and head SHA-256 plus base and initialization revisions in each archived response against F. Independently hash local head.pt. No adapter or backbone was loaded.",
+  "differences": [
+    "P3 used cuDNN allow_tf32=true. F disabled it in abcd_d_run.py. Both disabled TF32 matmul. No bitwise backend parity is claimed.",
+    "P3 used the native single-request service. F encoded the same IDs with isolated branches and reused the prefix. G reads frozen representations.",
+    "Dev uses a separate unfinetuned cache with the identical P3 checkpoint identity. It retains only the F/G subset. Test and framework_holdout use the formal P3 archive."
+  ],
+  "frozen": {
+    "protocol_sha256": "bf763ea5f4df3ddd49e2f0da5582d2303788912edadef9bb9686dd2bdecd6898",
+    "packed_sha256": "c95093a6f68626c50bc76120c90bc7ec730de700c9da7a721cc6c18e16264e5d",
+    "checkpoint": {
+      "precision": "torch.bfloat16",
+      "head": "fp32",
+      "revision": "6cfce5c2fa4b4bd64026336ab649c5ca78857d52",
+      "base_revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+      "weights": {
+        "head.pt": "dd633435998ecc751ac538717a3742e32149500fabf7d7276287dbf0693f347c",
+        "adapter_model.safetensors": "90e817356246e7f18bfa7ca3d31794cd4fbeb3332a66a84cb51d9ceae925f2b2"
+      },
+      "packages": {
+        "torch": "2.6.0+cu124",
+        "transformers": "5.22.1",
+        "peft": "0.21.2"
+      },
+      "scripts": {
+        "abcd_d_run.py": "bf46e88477de111f697ea4601639b71d644fea1809919ff8149511efd9163b56",
+        "kev_liu_tree.py": "25c51d6d87d44e60ec4e612ed633b55b863cb4423cae14fe4ddba8978a00469a",
+        "kev_liu_tree_who_run.py": "e0d17a3a37c2508e4cfc4152fc108461d7cc99b4451060085edf44944206b370",
+        "kev_mcq_deletion_run.py": "17235f2e20d8e55d478a707d3cb8b1b0e5dfb4c7b6160a3e219dea13fd918fee"
+      },
+      "vendor": {
+        "model.py": "2ff3b2e67c048e3bc5a0d1a32aafe50804ed315a5564fce06bb4b95697c5271c",
+        "api.py": "a6f53af5354f8ea17915abc78360fdf291a5108ce39a53a2d9135d48c603ae58",
+        "checkpoint.py": "02062399977ee0da316dd52e03a79fa5e10134aa49c0b5ed801598c52042dc32"
+      },
+      "attention": "sdpa",
+      "merge": false,
+      "fused": false
+    },
+    "prompt_projections": {
+      "part00.jsonl": {
+        "rows": 182,
+        "input_metadata_sha256": "20ada1d0bd3b31b953185f4f56521427966c5f8938df1d02ab51401c0001a767"
+      },
+      "part01.jsonl": {
+        "rows": 181,
+        "input_metadata_sha256": "94fdd04647d9b7328ff59fd856836d024b09d9792c416d0728e9c02c4e424628"
+      },
+      "part02.jsonl": {
+        "rows": 182,
+        "input_metadata_sha256": "84d6fa884804fd16939042d6d78543dfa51f586cf21a3e9b81694553c04e429d"
+      }
+    }
+  },
+  "delivery_files": {
+    "data/splits/p3_formal_v1_freeze.json": "5faada9a6833304bfbbe7fe6c965e4e3a8b356d138e38c6983ddc27619d95b4e",
+    "results/p3_formal_v1/input_audit.jsonl": "649091bde61ceb9390eb6ab085ff802189975177e230fff77e4ea90ed2e86b56",
+    "results/p3_formal_v1/evaluation/zs_unmerged/test/predictions.jsonl": "57e29a37810cc4798bf3ea59f07a12c4a7c91ab655828b32d3244d5aa8460b1b",
+    "results/p3_formal_v1/evaluation/zs_unmerged/test/run_manifest.json": "3d5203a8990f28275aa2d3fdc5920aa39fd2cf82ab3e9a39c66e9e8aab3f4073",
+    "results/p3_formal_v1/evaluation/zs_unmerged/test/completed.json": "756d8e7a41d9187cc893791dd8c95bd71b3e3f01a5442aab2386fd6ad056bcda",
+    "results/p3_formal_v1/evaluation/zs_unmerged/test/service_metadata.json": "2cdf82a3ff2516cc4f0f13d4381c9da9cdcff8c9b1d2d8beea569af08273b2e9",
+    "results/p3_formal_v1/evaluation/zs_unmerged/framework_holdout/predictions.jsonl": "b4444edbb7d977d5499bd4739d53d1493cfe5d1faf56d4ce69ae153534128771",
+    "results/p3_formal_v1/evaluation/zs_unmerged/framework_holdout/run_manifest.json": "e3b3393ad2a1ace15458cb999ce86ac9d4343fafa79a1e394eb124e5903eff7b",
+    "results/p3_formal_v1/evaluation/zs_unmerged/framework_holdout/completed.json": "005b09cd4912b5bea05491f5de6d7643e7114b68dfbe76a719614f47aa0ba71a",
+    "results/p3_formal_v1/evaluation/zs_unmerged/framework_holdout/service_metadata.json": "2cdf82a3ff2516cc4f0f13d4381c9da9cdcff8c9b1d2d8beea569af08273b2e9"
+  },
+  "tokenizer": {
+    "file": ".cache/huggingface/hub/models--Qwen--Qwen3.5-4B-Base/snapshots/1001bb4d826a52d1f399e183466143f4da7b741b/tokenizer.json",
+    "sha256": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+    "version": "0.22.2",
+    "specials": {
+      "<|fim_prefix|>": 248060,
+      "<|fim_middle|>": 248061,
+      "<|box_start|>": 248049,
+      "<|box_end|>": 248050,
+      "<|fim_suffix|>": 248062
+    }
+  },
+  "checkpoint_identity": {
+    "tag": "zs_unmerged",
+    "adapter_sha256": "90e817356246e7f18bfa7ca3d31794cd4fbeb3332a66a84cb51d9ceae925f2b2",
+    "head_sha256": "dd633435998ecc751ac538717a3742e32149500fabf7d7276287dbf0693f347c",
+    "base_revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+    "init_revision": "6cfce5c2fa4b4bd64026336ab649c5ca78857d52",
+    "protocol_hash": "7ad62ef39c47349ddb05ba188d7a11e0175d6b2366321ff13f87d2399f34015b",
+    "source_hash": "4252460c6d494ac68e27c9f57211f220b7a1231ff08571427d36f3ae4262bcce",
+    "merge": false,
+    "temperature": 1.0,
+    "checkpoint": ".cache/huggingface/hub/models--jaredpalmer--kev-4b/snapshots/6cfce5c2fa4b4bd64026336ab649c5ca78857d52"
+  },
+  "native_kernel_except_process_isolation": {
+    "packages": {
+      "torch": "2.6.0+cu124",
+      "transformers": "5.22.1",
+      "peft": "0.21.2",
+      "triton": "3.2.0"
+    },
+    "cuda": "12.4",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "merge": false,
+    "temperature": 1.0,
+    "fused": false,
+    "cuda_graphs": false,
+    "prefix_cache": false,
+    "tf32_matmul": false,
+    "tf32_cudnn": true
+  },
+  "rows": 545,
+  "predictions_sha256": "0cdcfe8a6b84a3d7a8a6beabe7462aaf88ef0f17d91d6ffd5fc84d56738bcd87"
+}

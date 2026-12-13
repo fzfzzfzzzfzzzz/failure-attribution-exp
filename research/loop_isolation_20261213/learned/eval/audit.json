@@ -1,0 +1,46 @@
+{
+  "script_sha256": "7ec026688ee1303607fd152d4083e34e277b34c4f0af4304d0cb3233e1b57824",
+  "protocol_sha256": "bf763ea5f4df3ddd49e2f0da5582d2303788912edadef9bb9686dd2bdecd6898",
+  "frozen_sha256": {
+    "part00.jsonl": "15b2c5b40b0e55db398f0666a2fdb92b2e5c94ea3d0c2aac7699f23aa574309e",
+    "part01.jsonl": "77379a9d62e854397854e377d33f13a93c6d2232a60e7cff432bc32d83af72a7",
+    "part02.jsonl": "503f41070aa5fde4275b77c3cce3cf0a5cc14cfd4556c4b9fef96d487d05696f"
+  },
+  "labels_sha256": {
+    "train": "90b0699cfae7527aafb7094b9b1adc2eccb38338a9482d893f506b687c1d92e5",
+    "ww": "2e428627b7036770763710d775eba9a9fde0792a7f81ae5b7baaca3694f3b04d",
+    "dev": "fd37da1ad741967eb8a1002f05723ed8fbddf0c28ebbfd47871875e750f92694",
+    "test": "237156dc02f579686211d2a2337a0168dc199d7f29de01c60bdca44c81009f29",
+    "framework_holdout": "24985b2ccf55589952451cbc5c55641563e1a77f2a4a7426f4a3ec23ba44f7f8"
+  },
+  "D_sha256": {
+    "shard00.jsonl": "206be6a05147c5ae3fd951035a70566f813603cb82e9ac340879f7682d47bd60",
+    "shard01.jsonl": "92a7b52a8bd714a70710ce119a95267e36a46df7498d279ec5a5afd1c63f5ad0"
+  },
+  "splits": [
+    "ww",
+    "dev",
+    "test",
+    "framework_holdout"
+  ],
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "bootstrap_seed": 20261213,
+  "replicates": 10000,
+  "numpy": "2.4.6",
+  "estimation": "Trace-wise mean of seed hit indicators. No voting. Same trace weights across seeds.",
+  "ci": "Original task groups sampled with replacement, all menus and seed predictions paired. Percentile intervals are descriptive, without multiplicity adjustment.",
+  "units": "accuracy, accuracy_low and accuracy_high are fractions. Deltas and paired limits are percentage points. Mean counts are averages, not totals across seeds.",
+  "pooled": "Four equally weighted selectors on the same traces, full menu excluded.",
+  "prediction": "Full-menu logits masked to chronological shortlist with earliest tie. D_native_C and D_tree_C are actual archive re-scores. D_tree_B masks original D tree logits.",
+  "position": "Train gold counts at (framework, menu size), then menu size, then all. Earliest tie.",
+  "predictions_sha256": "ca2b39d3162ec029a64d29a1ebb34a0ec2ac8dadddbb2c5075b9a2c97601b535",
+  "manifest_sha256": "1ccef8aef74fddd5a603f8d86fd60a6f938a0273a529b48328a91551832bc702",
+  "predictions": 679,
+  "cases_sha256": "60c8ceb8e052ab4340c4e85af3ee0fb603db4de56d66431d6a31b9ca141645f0",
+  "summary_sha256": "36c565c4b9fedb204eb2414e4c9852c9b4c7009354d9fcac5ce6e803c6980333",
+  "contrasts_sha256": "d67f91c7985032718cfd1fc0aae2b596a9d831fbc51dea9e6145887813e9ef3f"
+}

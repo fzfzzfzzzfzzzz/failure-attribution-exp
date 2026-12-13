@@ -1,0 +1,6 @@
+/weights/
+/*.log
+/eval/cases.csv
+/dev_stress/cases.csv
+/pairs/
+/oof/weights/

@@ -1,0 +1,16 @@
+# Local inputs, label-bearing intermediate files and weights remain in this workspace.
+/pro/*/*.jsonl
+/pro/review.jsonl
+/frozen/inputs.jsonl*
+/frozen/*.zip
+/frozen/part*.jsonl
+/frozen/eval/*/cases.csv
+/learned/eval/cases.csv
+/learned/weights/
+/timeline/weights/
+/*.log
+/extra/local/
+/extra/inputs.jsonl*
+/extra/part*.jsonl
+/extra/*.zip
+/routing/weights/

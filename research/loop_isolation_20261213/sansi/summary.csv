@@ -1,0 +1,9 @@
+﻿depth,original,original_correct_at_first,original_switched_since_first,reverse,reverse_switch,single,single_kept_switch,single_kept_n,single_common_switch,single_common_n
+1,14,14,0,9,108,13,28,117,26,104
+2,9,6,82,5,80,10,13,120,12,104
+3,17,9,90,6,82,14,11,121,10,104
+4,19,9,94,4,81,18,17,121,14,104
+5,19,9,95,6,80,17,16,123,13,104
+6,21,9,96,8,79,19,17,121,15,104
+7,19,9,97,8,76,20,17,122,13,104
+8,19,8,97,7,82,18,22,123,17,104

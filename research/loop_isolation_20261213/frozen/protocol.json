@@ -1,0 +1,59 @@
+{
+  "inputs": "c95093a6f68626c50bc76120c90bc7ec730de700c9da7a721cc6c18e16264e5d",
+  "extract": "9dea5dbf595e54e7fc5b0bd67fe35f2c7920f79fc28bd07811e1c53bc034cc14",
+  "checkpoint": {
+    "precision": "torch.bfloat16",
+    "head": "fp32",
+    "revision": "6cfce5c2fa4b4bd64026336ab649c5ca78857d52",
+    "base_revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+    "weights": {
+      "head.pt": "dd633435998ecc751ac538717a3742e32149500fabf7d7276287dbf0693f347c",
+      "adapter_model.safetensors": "90e817356246e7f18bfa7ca3d31794cd4fbeb3332a66a84cb51d9ceae925f2b2"
+    },
+    "packages": {
+      "torch": "2.6.0+cu124",
+      "transformers": "5.22.1",
+      "peft": "0.21.2"
+    },
+    "scripts": {
+      "abcd_d_run.py": "bf46e88477de111f697ea4601639b71d644fea1809919ff8149511efd9163b56",
+      "kev_liu_tree.py": "25c51d6d87d44e60ec4e612ed633b55b863cb4423cae14fe4ddba8978a00469a",
+      "kev_liu_tree_who_run.py": "e0d17a3a37c2508e4cfc4152fc108461d7cc99b4451060085edf44944206b370",
+      "kev_mcq_deletion_run.py": "17235f2e20d8e55d478a707d3cb8b1b0e5dfb4c7b6160a3e219dea13fd918fee"
+    },
+    "vendor": {
+      "model.py": "2ff3b2e67c048e3bc5a0d1a32aafe50804ed315a5564fce06bb4b95697c5271c",
+      "api.py": "a6f53af5354f8ea17915abc78360fdf291a5108ce39a53a2d9135d48c603ae58",
+      "checkpoint.py": "02062399977ee0da316dd52e03a79fa5e10134aa49c0b5ed801598c52042dc32"
+    },
+    "attention": "sdpa",
+    "merge": false,
+    "fused": false
+  },
+  "counts": {
+    "ww": 134,
+    "dev": 134,
+    "test": 132,
+    "framework_holdout": 279,
+    "train": 1068
+  },
+  "n": 1747,
+  "pro_manifest": "8787131bf24d44ae21d09fb3959293bc65fdff129a839556b03aa6731b96d00a",
+  "D": "40ade3d38a083e906f6efff8b84e6cbf7026b6fb3c03e348c4c094cb0b824c5c",
+  "loop": {
+    "location": "decision token",
+    "zero_indexed_layers": [
+      12,
+      19
+    ],
+    "passes": [
+      1,
+      2,
+      4
+    ],
+    "step_size": "1/K, plus undamped 2",
+    "prefix_and_branch_state": "unchanged at each layer and pass"
+  },
+  "independent": "exclude all peer options from readout: context only / singleton / margin to fixed other",
+  "control": "same prefix cache tree at 1 pass, and archived full D logits with input hash parity"
+}

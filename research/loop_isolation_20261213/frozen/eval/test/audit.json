@@ -1,0 +1,44 @@
+{
+  "split": "test",
+  "protocol_sha256": "bf763ea5f4df3ddd49e2f0da5582d2303788912edadef9bb9686dd2bdecd6898",
+  "script_sha256": "04448e48267cae560444153b5189039c3b96aa9a3997c115a80114839ac1ab60",
+  "parts": {
+    "part00.jsonl": {
+      "sha256": "15b2c5b40b0e55db398f0666a2fdb92b2e5c94ea3d0c2aac7699f23aa574309e",
+      "stage": "sealed",
+      "verified_identity": true,
+      "rows": 583
+    },
+    "part01.jsonl": {
+      "sha256": "77379a9d62e854397854e377d33f13a93c6d2232a60e7cff432bc32d83af72a7",
+      "stage": "sealed",
+      "verified_identity": true,
+      "rows": 582
+    },
+    "part02.jsonl": {
+      "sha256": "503f41070aa5fde4275b77c3cce3cf0a5cc14cfd4556c4b9fef96d487d05696f",
+      "stage": "sealed",
+      "verified_identity": true,
+      "rows": 582
+    }
+  },
+  "train_labels_sha256": "90b0699cfae7527aafb7094b9b1adc2eccb38338a9482d893f506b687c1d92e5",
+  "ci": "95% paired percentile by original task group. Pooled keeps all selectors together.",
+  "units": "accuracy is a fraction. delta_pp is method minus baseline in percentage points.",
+  "position": "Most hits at current menu size by training framework and K, then K, then globally. Earliest tie.",
+  "scoring": "Frozen logits masked at output only. D_native_C and D_tree_C use measured menu re-scores. D_tree_B masks the archived D full-tree logits.",
+  "repeats": 10000,
+  "seed": 20261213,
+  "labels_sha256": "237156dc02f579686211d2a2337a0168dc199d7f29de01c60bdca44c81009f29",
+  "n_forward_checks": 3,
+  "largest_checked_absolute_delta": {
+    "reference_max": 0.0,
+    "reverse_loop2_max": 0.02187061309814453,
+    "delete_reverse_context": 0.08356618881225586,
+    "delete_reverse_singleton": 0.08360528945922852,
+    "delete_reverse_anchor": 0.0941765308380127
+  },
+  "cases_sha256": "8184f6243ae3b6fa5527cce7899caee34574b5ac3a05a596b729b4c1e012069a",
+  "summary_sha256": "408f00825a6a96c3d764448490b0565ae50ded0fb35f7a1e4918989a09dc87c7",
+  "contrasts_sha256": "534fa7517e036258f54c43508da7f215876681bb8f2b98e7a456771ceaee36a2"
+}

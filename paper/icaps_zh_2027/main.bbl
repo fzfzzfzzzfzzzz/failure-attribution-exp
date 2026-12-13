@@ -1,0 +1,162 @@
+\begin{thebibliography}{27}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{{AG2}(2026)}]{whowhenrules}
+{AG2}. 2026.
+\newblock {Who\&When Pro} Evaluation Code.
+\newblock Revision 14369dcb. \url{https://github.com/ag2ai/whowhen_pro}.
+
+\bibitem[{Amit(2026)}]{amit}
+Amit, G. 2026.
+\newblock Permutation-Robust Decision Modeling with Candidate-Independent
+  Block-Causal Attention.
+\newblock \emph{arXiv:2610.01601}.
+
+\bibitem[{{Cloudflare}(2026{\natexlab{a}})}]{clefflash}
+{Cloudflare}. 2026{\natexlab{a}}.
+\newblock {Clef-Flash} Model Card.
+\newblock \url{https://huggingface.co/Cloudflare/clef-flash}.
+
+\bibitem[{{Cloudflare}(2026{\natexlab{b}})}]{clef}
+{Cloudflare}. 2026{\natexlab{b}}.
+\newblock {Clef} Model Card.
+\newblock \url{https://huggingface.co/Cloudflare/clef}.
+
+\bibitem[{de~Jonge, Roos, and Witteveen(2009)}]{dejonge}
+de~Jonge, F.; Roos, N.; and Witteveen, C. 2009.
+\newblock Primary and Secondary Diagnosis of Multi-Agent Plan Execution.
+\newblock \emph{Autonomous Agents and Multi-Agent Systems}, 18(2): 267--294.
+
+\bibitem[{Deng et~al.(2026)Deng, Zheng, Wei, Zhou, Tao, Liang, Chen, Guo, and
+  Zhang}]{defa}
+Deng, B.; Zheng, X.; Wei, Y.; Zhou, K.; Tao, C.; Liang, R.; Chen, X.; Guo, L.;
+  and Zhang, C. 2026.
+\newblock {DeFA}: Dependency-Guided Failure Attribution for {LLM} Agents.
+\newblock \emph{arXiv:2610.01256}.
+
+\bibitem[{Gan, Lee, and Kang(2026)}]{sansi}
+Gan, S.; Lee, Y.-J.; and Kang, D. 2026.
+\newblock {SanSi}: A Looped Typed Decision Model for {System} 1.5 Thinking.
+\newblock \emph{arXiv:2610.07730}.
+
+\bibitem[{Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen}]{lora}
+Hu, E.~J.; Shen, Y.; Wallis, P.; Allen-Zhu, Z.; Li, Y.; Wang, S.; Wang, L.; and
+  Chen, W. 2022.
+\newblock {LoRA}: Low-Rank Adaptation of Large Language Models.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Li and Wang(2026)}]{jeva}
+Li, Q.; and Wang, X. 2026.
+\newblock {Jeva}: {System One} Models from First Principles.
+\newblock \emph{arXiv:2610.18773}.
+
+\bibitem[{Ling et~al.(2017)Ling, Yogatama, Dyer, and Blunsom}]{aqua}
+Ling, W.; Yogatama, D.; Dyer, C.; and Blunsom, P. 2017.
+\newblock Program Induction by Rationale Generation: Learning to Solve and
+  Explain Algebraic Word Problems.
+\newblock In \emph{Proceedings of {ACL} 2017, Volume 1: Long Papers}, 158--167.
+  Association for Computational Linguistics.
+
+\bibitem[{Liu et~al.(2026{\natexlab{a}})Liu, Go, Zalouk, and Weinberger}]{tree}
+Liu, B.; Go, D.; Zalouk, S.; and Weinberger, K.~Q. 2026{\natexlab{a}}.
+\newblock Reducing Order Sensitivity in Decision Models.
+\newblock \emph{arXiv:2611.31174}.
+
+\bibitem[{Liu et~al.(2026{\natexlab{b}})Liu, Xi, Zhang, Zeng, Yue, Wang, Kang,
+  Wu, and Wang}]{whowhenpro}
+Liu, J.; Xi, H.; Zhang, S.; Zeng, Y.; Yue, T.; Wang, C.; Kang, J.; Wu, Q.; and
+  Wang, H. 2026{\natexlab{b}}.
+\newblock {Who\&When Pro}: Can {LLMs} Really Attribute Failures in {AI} Agents?
+\newblock \emph{arXiv:2607.09996}.
+
+\bibitem[{Liu(2026)}]{masprismdata}
+Liu, Y. 2026.
+\newblock {MASPrism ASE} 2026 Artifact.
+\newblock Zenodo, v1.0.0. \url{https://doi.org/10.5281/zenodo.19940111}.
+
+\bibitem[{Liu et~al.(2026{\natexlab{c}})Liu, Feng, Pu, and Chen}]{masprism}
+Liu, Y.; Feng, H.; Pu, J.; and Chen, Z. 2026{\natexlab{c}}.
+\newblock {MASPrism}: Lightweight Failure Attribution for Multi-Agent Systems
+  Using Prefill-Stage Signals.
+\newblock \emph{arXiv:2605.07509}.
+
+\bibitem[{Palmer(2026{\natexlab{a}})}]{kev27}
+Palmer, J. 2026{\natexlab{a}}.
+\newblock {Kev-27B} Model Card.
+\newblock Version 1, revision 01b81998.
+  \url{https://huggingface.co/jaredpalmer/kev-27b}.
+
+\bibitem[{Palmer(2026{\natexlab{b}})}]{kev}
+Palmer, J. 2026{\natexlab{b}}.
+\newblock {Kev-4B}: A Calibrated Decision Model on {Qwen3.5-4B}.
+\newblock \url{https://huggingface.co/jaredpalmer/kev-4b}.
+
+\bibitem[{Palmer(2026{\natexlab{c}})}]{kev9}
+Palmer, J. 2026{\natexlab{c}}.
+\newblock {Kev-9B}: A Calibrated Decision Model on {Qwen3.5-9B}.
+\newblock Version 2. \url{https://huggingface.co/jaredpalmer/kev-9b}.
+
+\bibitem[{{Qwen Team}(2025)}]{qwen3}
+{Qwen Team}. 2025.
+\newblock {Qwen3} Technical Report.
+\newblock \emph{arXiv:2505.09388}.
+
+\bibitem[{{Qwen Team}(2026{\natexlab{a}})}]{qwenbase}
+{Qwen Team}. 2026{\natexlab{a}}.
+\newblock {Qwen3.5-4B-Base} Model Card.
+\newblock \url{https://huggingface.co/Qwen/Qwen3.5-4B-Base}.
+
+\bibitem[{{Qwen Team}(2026{\natexlab{b}})}]{qwen35}
+{Qwen Team}. 2026{\natexlab{b}}.
+\newblock {Qwen3.5}: Towards Native Multimodal Agents.
+\newblock \url{https://qwen.ai/blog?id=qwen3.5}.
+
+\bibitem[{Rajput, Chauhan, and Kosaraju(2026)}]{rajput}
+Rajput, D.; Chauhan, N.; and Kosaraju, S. 2026.
+\newblock Does a Hosted Decision Model Respect Irrelevant Alternatives? A
+  Pre-Registered Test of Option-Set Dependence in {Jev}.
+\newblock \emph{arXiv:2610.16655}.
+
+\bibitem[{Seshadri, Peysakhovich, and Ugander(2019)}]{seshadri}
+Seshadri, A.; Peysakhovich, A.; and Ugander, J. 2019.
+\newblock Discovering Context Effects from Raw Choice Data.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine
+  Learning}, volume~97, 5660--5669. PMLR.
+
+\bibitem[{Talmor et~al.(2019)Talmor, Herzig, Lourie, and Berant}]{csqa}
+Talmor, A.; Herzig, J.; Lourie, N.; and Berant, J. 2019.
+\newblock {CommonsenseQA}: A Question Answering Challenge Targeting Commonsense
+  Knowledge.
+\newblock In \emph{Proceedings of {NAACL-HLT} 2019, Volume 1: Long and Short
+  Papers}, 4149--4158. Association for Computational Linguistics.
+
+\bibitem[{Wang(2026)}]{triage}
+Wang, X. 2026.
+\newblock {TRIAGE}: Severity-Ranked Multi-Agent Failure Attribution.
+\newblock In \emph{Proceedings of {IJCNLP-AACL} 2026, Volume 2: Short Papers},
+  376--397. Association for Computational Linguistics.
+
+\bibitem[{Yang, Kautz, and Hatamizadeh(2025)}]{gateddelta}
+Yang, S.; Kautz, J.; and Hatamizadeh, A. 2025.
+\newblock Gated Delta Networks: Improving {Mamba2} with Delta Rule.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Zaidins et~al.(2025)Zaidins, Goldman, Kuter, Nau, and
+  Roberts}]{zaidins}
+Zaidins, P.; Goldman, R.~P.; Kuter, U.; Nau, D.; and Roberts, M. 2025.
+\newblock {HTN} Plan Repair Algorithms Compared: Strengths and Weaknesses of
+  Different Methods.
+\newblock In \emph{Proceedings of the 35th International Conference on
+  Automated Planning and Scheduling}, 297--305. AAAI Press.
+
+\bibitem[{Zhang et~al.(2025)Zhang, Yin, Zhang, Liu, Han, Zhang, Li, Wang, Wang,
+  Chen, and Wu}]{whowhen}
+Zhang, S.; Yin, M.; Zhang, J.; Liu, J.; Han, Z.; Zhang, J.; Li, B.; Wang, C.;
+  Wang, H.; Chen, Y.; and Wu, Q. 2025.
+\newblock Which Agent Causes Task Failures and When? On Automated Failure
+  Attribution of {LLM} Multi-Agent Systems.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267, 76583--76599. PMLR.
+
+\end{thebibliography}

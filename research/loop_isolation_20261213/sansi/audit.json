@@ -1,0 +1,32 @@
+{
+  "c_inputs": "b75978938f3fe88de094ff998283efacc840b43a0625db871339a03bcdca16c3",
+  "c_labels": "5b513e715f2ef359ef07f73c5e4392809a639b996d4d448c5a466c75a1a7ea79",
+  "c_predictions": "373d9dd38b3c9002fe6f20809c1d5b59d6597bd56239ffd314f84811885d5afb",
+  "c_paired": "3542dad00c0be4117158d305e76953ab38df511a7d4196c53bada3f1f9560a2c",
+  "d_inputs": "40ade3d38a083e906f6efff8b84e6cbf7026b6fb3c03e348c4c094cb0b824c5c",
+  "d_labels": "2e428627b7036770763710d775eba9a9fde0792a7f81ae5b7baaca3694f3b04d",
+  "d_shards": {
+    "shard00.jsonl": "206be6a05147c5ae3fd951035a70566f813603cb82e9ac340879f7682d47bd60",
+    "shard01.jsonl": "92a7b52a8bd714a70710ce119a95267e36a46df7498d279ec5a5afd1c63f5ad0"
+  },
+  "model": "sansi-2.6b",
+  "revision": "ce08f611c01d8d7f25683071779dce04a6347f5e",
+  "raw_rows": 402,
+  "readouts": 3216,
+  "groups": 124,
+  "round_8_verified_against_c_paired": 268,
+  "common_survivors": 104,
+  "tree_correct": 26,
+  "seed": 20261213,
+  "replicates": 10000,
+  "unit": "original query group",
+  "formula": "This readout minus reference, percentile intervals in percentage points. Exploratory.",
+  "score_sha256": "b5116e6964e894a16c413650acc397e469c21ee912c9ae5769c2ddd6dc4ad629",
+  "numpy": "2.4.6",
+  "files": {
+    "paired.csv": "53156a657f7c741720c72ead8c16e9612f945d64ecf9947c82e100cba0886d0c",
+    "strata.csv": "98030e53fbef272d788a231fae3ba8890256ba2c38fd64db692a54727c2874e1",
+    "summary.csv": "287678623f226e454544f9591e89337e82456255f8a0a0ab9b85df5ee3974921",
+    "traces.csv": "e0a7f524f8255c88ffedca490dce90f84b2ca96d24986a81cc4833d50ef78578"
+  }
+}

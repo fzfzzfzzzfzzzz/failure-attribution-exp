@@ -1,0 +1,13 @@
+{
+  "seed": 41,
+  "implementation": "ba7be2e901231d14ab27197df75ff6d72326451d44241c7df7ff23d95fd61ec1",
+  "predictions_sha256": "ca2b39d3162ec029a64d29a1ebb34a0ec2ac8dadddbb2c5075b9a2c97601b535",
+  "weight": "045a11a5576f189848c73cd6046e340160f603ae5a05eb6ee477faf062bd7853",
+  "files": {
+    "ablate_cases.csv": "5621ede3c982313f88d54d072df7f102be875489310d967016971649acae1ace",
+    "ablate_summary.csv": "0c1bb4dcdea76ec52d63a7a8296fc770d4b2aa5616516dd03b8af0436873d516",
+    "recompute.csv": "f113d95177b2d806defa9bb15980b043c8965ce7acbe3788a365cc0705b5855d",
+    "recompute_summary.csv": "11ac5ad371e73a6fe8af2bc87d830e69143728a22d0293ca7dd71164b6ce3e11",
+    "single_cases.csv": "c0f046268c9c6457989871fd60a3d67588834425da154e7047d4a8752468a7a7"
+  }
+}

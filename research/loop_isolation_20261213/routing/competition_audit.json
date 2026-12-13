@@ -1,0 +1,12 @@
+{
+  "n_queries": 545,
+  "full_replay_max": 0.0,
+  "script": "f59f035a1366f6dbe223910a2f58ca5a62f807eadd687363933e51d85b861b7a",
+  "inputs": "611022de44d8813e7e920569d1ede1e9d12a182166111fdb802575a411bd933f",
+  "files": {
+    "competition.csv": "c8037c2aac9d500c0e0da645f8fea8393039ec3b39fbaf7133edb867115fb255",
+    "competition_contrasts.csv": "2195b100495f95dceaaf4d1b6265a150e3533bc19f3a66ca20dee399f4e8a1c7",
+    "competition_summary.csv": "938503be610d3b72b786f36e24c9651b62d266d2db5b53a449d6605a140c6ecd"
+  },
+  "units": "counts averaged by seed; protected conditions on the original winner remaining eligible"
+}

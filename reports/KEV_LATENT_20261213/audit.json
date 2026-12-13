@@ -1,0 +1,30 @@
+{
+  "checkpoints": 126,
+  "splits": {
+    "dev": {
+      "n": 134,
+      "models": 54,
+      "predictions": 19564,
+      "complete": "750beab9a9f74a7e5fab0cf5cee06909f24ed62dbb57e3acb7a15f9512b7d339"
+    },
+    "test": {
+      "n": 132,
+      "models": 54,
+      "predictions": 19272,
+      "complete": "a081af085f37b9682e23ad300e586fa84deeb86868dd15d9bcdde0c38900de9a"
+    },
+    "framework_holdout": {
+      "n": 279,
+      "models": 54,
+      "predictions": 40734,
+      "complete": "c4639c02aca55930df704ae5d4b97f40a38b1c2559831def0bc2cb42ae6c5ef4"
+    },
+    "ww": {
+      "n": 134,
+      "models": 54,
+      "predictions": 19564,
+      "complete": "15263d35ccefb444affc15229ff21716bdbad4243dc9b2c35e48e2f51fdd74e5"
+    }
+  },
+  "gpu_test_replay": 1188
+}
