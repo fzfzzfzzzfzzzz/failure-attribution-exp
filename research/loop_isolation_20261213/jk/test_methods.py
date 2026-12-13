@@ -14,7 +14,7 @@ def main():
     a,b=pairs_for(z[:3],np.array([True,False,True]),rng)
     for x in a.values(): np.testing.assert_allclose(x[:,1],[.5,0.,.5])
     z0=torch.tensor([list(z)+[-torch.inf]],requires_grad=True)
-    y=torch.tensor([list(gold)+[False]])
+    y=torch.tensor([gold.tolist()+[False]])
     v=torch.tensor([[1,1,1,1,1,0]],dtype=torch.bool)
     loss,_,rank=objective(z0,y,v,F.pad(torch.tensor(m["time"])[None],(0,1,0,1)))
     expected=sum(np.logaddexp(0,z[j]-z[i])*w for (i,j),w in np.ndenumerate(m["time"]))
